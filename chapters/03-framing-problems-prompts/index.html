@@ -1,0 +1,3400 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="How to turn a vague task into a well-posed engineering problem with givens, unknowns, assumptions, requirements, and constraints, and then into a prompt that states the goal, units, and format so an assistant's answer can be checked.">
+      
+      
+        <meta name="author" content="Dan McCreary">
+      
+      
+        <link rel="canonical" href="https://dmccreary.github.io/ai-for-mechanical-engineers/chapters/03-framing-problems-prompts/">
+      
+      
+        <link rel="prev" href="../02-how-ai-assistants-work/">
+      
+      
+        <link rel="next" href="../04-context-privacy-iteration/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../img/favicon.ico">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Framing Engineering Problems and Writing Prompts - AI for Mechanical Engineers</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../css/extra.css">
+    
+      <link rel="stylesheet" href="../../css/mascot.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#framing-engineering-problems-and-writing-prompts" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="AI for Mechanical Engineers" class="md-header__button md-logo" aria-label="AI for Mechanical Engineers" data-md-component="logo">
+      
+  <img src="../../img/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            AI for Mechanical Engineers
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Framing Engineering Problems and Writing Prompts
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="orange"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="orange"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Share" aria-label="Share" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/dmccreary/ai-for-mechanical-engineers" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub Repo
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="AI for Mechanical Engineers" class="md-nav__button md-logo" aria-label="AI for Mechanical Engineers" data-md-component="logo">
+      
+  <img src="../../img/logo.png" alt="logo">
+
+    </a>
+    AI for Mechanical Engineers
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/dmccreary/ai-for-mechanical-engineers" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub Repo
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../course-description/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Course Description
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapters
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Chapters
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-engineering-units-estimation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Engineering, Units, and Estimation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-how-ai-assistants-work/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. How AI Assistants Work and Where They Fail
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Framing Engineering Problems and Writing Prompts
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Framing Engineering Problems and Writing Prompts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#concepts-covered" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Concepts Covered
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#prerequisites" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prerequisites
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#structured-problem-solving" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Structured Problem Solving
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#givens-and-unknowns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Givens and Unknowns
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#engineering-assumption" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Engineering Assumption
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Engineering Assumption">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#diagram-assumption-sensitivity-explorer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagram: Assumption Sensitivity Explorer
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#requirement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Requirement
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#constraint" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Constraint
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Constraint">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#checking-the-frame" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Checking the Frame
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Checking the Frame">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#diagram-problem-frame-readiness-judge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagram: Problem Frame Readiness Judge
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#problem-decomposition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Problem Decomposition
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Problem Decomposition">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#diagram-decomposition-dependency-builder" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagram: Decomposition Dependency Builder
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#engineering-sketch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Engineering Sketch
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Engineering Sketch">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#diagram-arm-sketch-distance-reader" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagram: Arm Sketch Distance Reader
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#engineering-judgment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Engineering Judgment
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#from-problem-to-prompt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        From Problem to Prompt
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#prompt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prompt
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Prompt">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#prompt-goal-statement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prompt Goal Statement
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#givens-in-a-prompt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Givens in a Prompt
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#units-in-a-prompt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Units in a Prompt
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#assumptions-in-a-prompt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Assumptions in a Prompt
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#constraints-in-a-prompt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Constraints in a Prompt
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#output-format-request" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output Format Request
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#audience-and-level-setting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Audience and Level Setting
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#role-prompting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Role Prompting
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#worked-example-in-a-prompt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Worked Example in a Prompt
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-by-step-request" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step-by-Step Request
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#assembling-the-prompt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Assembling the Prompt
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Assembling the Prompt">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#diagram-prompt-element-diagnoser" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagram: Prompt Element Diagnoser
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#key-takeaways" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key Takeaways
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-context-privacy-iteration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Context, Privacy, and Prompt Iteration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-verifying-ai-output/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Verifying AI Output
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-learning-with-ai-integrity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Learning with AI and Academic Integrity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07-python-fundamentals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Python Fundamentals with Thonny
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08-errors-ai-code-debugging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Errors, AI-Generated Code, and Debugging
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../09-mechanics-models-ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Mechanics Models Checked with AI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../10-pico-micropython/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Raspberry Pi Pico and MicroPython
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../11-electricity-circuit-safety/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Electricity and Circuit Safety
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../12-sensors-actuators/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Sensors, Actuators, and Fault Isolation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../13-measurement-uncertainty/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Measurement, Uncertainty, and Calibration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../14-logging-plotting-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Logging, Plotting, and Comparing Predictions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../15-engineering-design-ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Engineering Design with AI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../16-robot-arms-safe-ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    16. Robot Arms and Safe AI Control
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../17-communication-capstone/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    17. Communicating Results and the Capstone Project
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../learning-graph/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Learning Graph
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../sims/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MicroSims
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../references/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    References
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../license/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    License
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contact/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contact
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#concepts-covered" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Concepts Covered
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#prerequisites" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prerequisites
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#structured-problem-solving" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Structured Problem Solving
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#givens-and-unknowns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Givens and Unknowns
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#engineering-assumption" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Engineering Assumption
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Engineering Assumption">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#diagram-assumption-sensitivity-explorer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagram: Assumption Sensitivity Explorer
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#requirement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Requirement
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#constraint" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Constraint
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Constraint">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#checking-the-frame" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Checking the Frame
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Checking the Frame">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#diagram-problem-frame-readiness-judge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagram: Problem Frame Readiness Judge
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#problem-decomposition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Problem Decomposition
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Problem Decomposition">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#diagram-decomposition-dependency-builder" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagram: Decomposition Dependency Builder
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#engineering-sketch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Engineering Sketch
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Engineering Sketch">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#diagram-arm-sketch-distance-reader" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagram: Arm Sketch Distance Reader
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#engineering-judgment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Engineering Judgment
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#from-problem-to-prompt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        From Problem to Prompt
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#prompt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prompt
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Prompt">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#prompt-goal-statement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prompt Goal Statement
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#givens-in-a-prompt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Givens in a Prompt
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#units-in-a-prompt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Units in a Prompt
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#assumptions-in-a-prompt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Assumptions in a Prompt
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#constraints-in-a-prompt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Constraints in a Prompt
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#output-format-request" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output Format Request
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#audience-and-level-setting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Audience and Level Setting
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#role-prompting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Role Prompting
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#worked-example-in-a-prompt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Worked Example in a Prompt
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-by-step-request" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step-by-Step Request
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#assembling-the-prompt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Assembling the Prompt
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Assembling the Prompt">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#diagram-prompt-element-diagnoser" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagram: Prompt Element Diagnoser
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#key-takeaways" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key Takeaways
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Chapters
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/dmccreary/ai-for-mechanical-engineers/blob/main/docs/chapters/03-framing-problems-prompts/index.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="framing-engineering-problems-and-writing-prompts">Framing Engineering Problems and Writing Prompts<a class="headerlink" href="#framing-engineering-problems-and-writing-prompts" title="Permanent link">&para;</a></h1>
+<h2 id="summary">Summary<a class="headerlink" href="#summary" title="Permanent link">&para;</a></h2>
+<p>This chapter turns a vague task into a well-posed engineering problem, with givens, unknowns, assumptions, requirements, and constraints, and then into a prompt that states the goal, units, and format. After it, students can write a prompt that gives an assistant what it needs and can judge their own engineering judgment against its answer.</p>
+<h2 id="concepts-covered">Concepts Covered<a class="headerlink" href="#concepts-covered" title="Permanent link">&para;</a></h2>
+<p>This chapter covers the following 19 concepts from the learning graph:</p>
+<table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Concept Impact Score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Engineering Assumption</td>
+<td>137</td>
+</tr>
+<tr>
+<td>Givens and Unknowns</td>
+<td>205</td>
+</tr>
+<tr>
+<td>Requirement</td>
+<td>81</td>
+</tr>
+<tr>
+<td>Problem Decomposition</td>
+<td>84</td>
+</tr>
+<tr>
+<td>Engineering Sketch</td>
+<td>107</td>
+</tr>
+<tr>
+<td>Constraint</td>
+<td>14</td>
+</tr>
+<tr>
+<td>Structured Problem Solving</td>
+<td>83</td>
+</tr>
+<tr>
+<td>Engineering Judgment</td>
+<td>14</td>
+</tr>
+<tr>
+<td>Prompt</td>
+<td>72</td>
+</tr>
+<tr>
+<td>Prompt Goal Statement</td>
+<td>21</td>
+</tr>
+<tr>
+<td>Output Format Request</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Audience and Level Setting</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Role Prompting</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Givens in a Prompt</td>
+<td>13</td>
+</tr>
+<tr>
+<td>Constraints in a Prompt</td>
+<td>6</td>
+</tr>
+<tr>
+<td>Worked Example in a Prompt</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Step-by-Step Request</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Units in a Prompt</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Assumptions in a Prompt</td>
+<td>7</td>
+</tr>
+</tbody>
+</table>
+<h2 id="prerequisites">Prerequisites<a class="headerlink" href="#prerequisites" title="Permanent link">&para;</a></h2>
+<p>This chapter builds on concepts from:</p>
+<ul>
+<li><a href="../01-engineering-units-estimation/">Chapter 1: Engineering, Units, and Estimation</a></li>
+<li><a href="../02-how-ai-assistants-work/">Chapter 2: How AI Assistants Work and Where They Fail</a></li>
+</ul>
+<hr />
+<div class="admonition mascot-welcome">
+<p class="admonition-title">Frame It Before You Ask It</p>
+<p><img alt="Gage waving welcome" class="mascot-admonition-img" src="../../img/mascot/welcome.png" />
+An assistant will happily solve whatever you hand it, including the wrong problem, so the best prompt you can write starts as a clear problem on paper. In this chapter you will turn a one-line task into a problem you can calculate by hand, and then into a prompt whose answer you can check against your own number. Trust, then measure!</p>
+</div>
+<p>Open the notebook of almost any student team and you will find a sentence like this one: "Make the arm lift the sensor pod." It sounds like a task. It is not yet a problem. How heavy is the pod? How far from the shoulder does it sit? What counts as "lift," and who decides that the arm is strong enough? Until someone answers those questions, nobody can calculate anything, and an AI assistant can only guess.</p>
+<p>This chapter has two halves that depend on each other. The first half teaches you to turn a vague task into a <strong>well-posed problem</strong>, one that states what is known, what is wanted, and what is allowed, so that a calculation can settle it. The second half teaches you to write that problem down as a prompt. The order matters, because the assistant can only work with what you write down. Chapter 2 showed what happens when the frame has gaps: the assistant fills them with plausible guesses and does not tell you which guesses it made.</p>
+<p>One example runs through the whole chapter. A two-link servo arm carries a small sensor pod at the end of its forearm, and the team must decide whether the shoulder servo can hold it. The numbers are illustrative. A real project would measure each one, and the servo's stall torque would come from its data sheet.</p>
+<h2 id="structured-problem-solving">Structured Problem Solving<a class="headerlink" href="#structured-problem-solving" title="Permanent link">&para;</a></h2>
+<p><strong>Structured problem solving</strong> is a fixed sequence of steps that carries a vague task to a checked answer, so that no step is skipped because the problem felt easy. The sequence does not make you smarter. It makes your thinking visible, which lets you and other people find the step where an error started.</p>
+<p>The table lists the steps in the order this chapter teaches them. Each step answers one question, and the answer is written down.</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Question it answers</th>
+<th>Taught in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Restate the task</td>
+<td>What are we asked to decide or find?</td>
+<td>This section</td>
+</tr>
+<tr>
+<td>2. List givens and unknowns</td>
+<td>What do we know, and what do we need?</td>
+<td>Givens and Unknowns</td>
+</tr>
+<tr>
+<td>3. State assumptions</td>
+<td>What are we pretending is true?</td>
+<td>Engineering Assumption</td>
+</tr>
+<tr>
+<td>4. State requirements and constraints</td>
+<td>What must the answer achieve, and what may we not change?</td>
+<td>Requirement, Constraint</td>
+</tr>
+<tr>
+<td>5. Decompose</td>
+<td>Can we split the task into pieces we can solve and check one at a time?</td>
+<td>Problem Decomposition</td>
+</tr>
+<tr>
+<td>6. Sketch</td>
+<td>What does the situation look like, with dimensions?</td>
+<td>Engineering Sketch</td>
+</tr>
+<tr>
+<td>7. Calculate and check</td>
+<td>What is the number, and does it survive units, estimation, and measurement?</td>
+<td>Chapter 1 and Chapter 5</td>
+</tr>
+<tr>
+<td>8. Judge</td>
+<td>Is the number good enough to act on?</td>
+<td>Engineering Judgment</td>
+</tr>
+</tbody>
+</table>
+<p>Real work loops back. A sketch often reveals a missing given, and a failed check often sends you back to an assumption. The sequence is a checklist you return to, not a straight road.</p>
+<p>Structured problem solving is also the front half of the course loop of <em>predict, ask, check, measure, explain</em>. Steps 1 through 6 let you predict, because you cannot estimate a problem you have not stated. Step 7 is the check, and the prompts later in this chapter are how you ask.</p>
+<p>The 3D Printing Course makes the same point about design work: a vague problem produces a vague solution, and solving the wrong problem elegantly is a common student mistake. Its section on <a href="https://dmccreary.github.io/3d-printing-course/chapters/03-engineering-design-process/#step-1-define-the-problem">defining the problem</a> shows a weak and a strong problem statement side by side. This chapter adds the numeric frame, which you need before a calculation or a prompt.</p>
+<p><strong>Worked example.</strong> Turn the sentence "Make the arm lift the sensor pod" into a problem card, which is a short written frame with one field per step.</p>
+<p><strong>Step 1: Restate the task as a decision.</strong> "Lift" is a verb for the arm, but the team's real question is whether the shoulder servo is strong enough. Restated: <em>decide whether the shoulder servo can hold the sensor pod with the arm stretched out.</em></p>
+<p><strong>Step 2: Ask the questions the task left open.</strong> The team measures the pod on a kitchen scale (50 g) and the forearm with a ruler (150 mm from the shoulder axis to the pod). The data sheet lists a stall torque of 0.18 N·m.</p>
+<p><strong>Step 3: Write the card.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Entry</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Task</td>
+<td>Decide whether the shoulder servo can hold the sensor pod with the arm stretched out</td>
+</tr>
+<tr>
+<td>Givens</td>
+<td>Pod mass 50 g; forearm length 150 mm; stall torque 0.18 N·m (illustrative, from the data sheet)</td>
+</tr>
+<tr>
+<td>Unknown</td>
+<td>The torque the shoulder servo must supply with the arm horizontal</td>
+</tr>
+<tr>
+<td>Assumptions</td>
+<td>To be chosen in the next sections</td>
+</tr>
+<tr>
+<td>Requirement</td>
+<td>To be written in the next sections</td>
+</tr>
+<tr>
+<td>Constraints</td>
+<td>To be listed in the next sections</td>
+</tr>
+</tbody>
+</table>
+<p>The card has gaps, and that is the point. It shows exactly which fields still need work before the problem is ready to calculate. The next sections fill them one by one.</p>
+<h2 id="givens-and-unknowns">Givens and Unknowns<a class="headerlink" href="#givens-and-unknowns" title="Permanent link">&para;</a></h2>
+<p><strong>Givens and unknowns</strong> are the two halves of the question every problem asks: what do we already have, and what do we want? A <strong>given</strong> is a value or fact stated about the situation. An <strong>unknown</strong> is a quantity the problem asks you to find. Chapter 1 sorted statements into these categories. This section teaches you to <em>extract</em> them from messy text and to test whether you have enough.</p>
+<p>Real descriptions are messy. Givens hide in casual words, mix units, and sit beside facts that do not matter. Use three habits when you extract them.</p>
+<ul>
+<li><strong>Write each given as a quantity.</strong> That means a symbol, a number, and a unit, such as <span class="arithmatex">\( m = 0.050 \)</span> kg. Chapter 1 showed why a number without a unit is not yet a given.</li>
+<li><strong>Record where each value came from.</strong> A value you measured, a value from a data sheet, and a value someone remembered have different reliability.</li>
+<li><strong>Look for givens in disguise.</strong> "Held still" means the acceleration is zero. "At the end" means the distance is the full link length. Constants such as <span class="arithmatex">\( g = 9.81 \)</span> m/s² are given too, even though no one states them.</li>
+</ul>
+<p>An unknown must be a <em>quantity</em>, not a yes-or-no question. "Is the servo strong enough?" is a decision. The unknown behind it is "the torque the servo must supply," and the decision follows when you compare that quantity with a requirement.</p>
+<p>You also need a test for having enough. For each unknown, ask: <em>Is there a relationship that links it to the givens?</em> For the pod, the relationship is <span class="arithmatex">\( \tau = m\,g\,d \)</span> from Chapter 1. It links the unknown torque <span class="arithmatex">\( \tau \)</span> to the mass <span class="arithmatex">\( m \)</span>, the constant <span class="arithmatex">\( g \)</span>, and the distance <span class="arithmatex">\( d \)</span>. If a symbol in the relationship has no value, you are missing a given. If you cannot find any relationship, you may be missing a physics idea, which is a good moment to ask for help.</p>
+<p><strong>Worked example.</strong> A teammate describes the arm in a chat message:</p>
+<blockquote>
+<p>"Our sensor pod weighs about 50 g, bolted on the end of a printed link that is 15 cm long. The servo is the one from the kit, rated 0.18 N·m stall I think. We're running it from the Pico's 3.3 V pin."</p>
+</blockquote>
+<p><strong>Step 1: Pull out every value, convert it, and note its source.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Symbol and value</th>
+<th>Source</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pod mass</td>
+<td><span class="arithmatex">\( m = 50\ \text{g} = 0.050\ \text{kg} \)</span></td>
+<td>"about 50 g," from the teammate</td>
+<td>Weigh it on a scale</td>
+</tr>
+<tr>
+<td>Distance to the pod</td>
+<td><span class="arithmatex">\( d = 15\ \text{cm} = 0.150\ \text{m} \)</span></td>
+<td>Teammate</td>
+<td>Measure from the axis, not from the link's end</td>
+</tr>
+<tr>
+<td>Stall torque</td>
+<td>0.18 N·m</td>
+<td>"I think," from memory</td>
+<td>Confirm on the data sheet</td>
+</tr>
+<tr>
+<td>Gravity</td>
+<td><span class="arithmatex">\( g = 9.81\ \text{m/s}^2 \)</span></td>
+<td>Constant</td>
+<td>Known</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Step 2: Name the unknown as a quantity.</strong> The unknown is the shoulder torque <span class="arithmatex">\( \tau \)</span> with the arm horizontal, in N·m.</p>
+<p><strong>Step 3: Check that we have enough.</strong> The relationship <span class="arithmatex">\( \tau = m\,g\,d \)</span> needs <span class="arithmatex">\( m \)</span>, <span class="arithmatex">\( g \)</span>, and <span class="arithmatex">\( d \)</span>. All three are in the table, so the problem is solvable, once the 50 g and 15 cm are confirmed.</p>
+<p><strong>Step 4: Flag what does not belong.</strong> "Running it from the Pico's 3.3 V pin" is not a given for the torque problem. It is a power question, and it is a risky one. Servos use a separate supply that shares ground with the Pico, so write it down as an open item to resolve before wiring anything, not as a fact to build on.</p>
+<p>The first three rows would normally go straight into a calculation. The fourth sentence is the kind of thing a quick reading, by a person or by an assistant, can carry along unnoticed.</p>
+<h2 id="engineering-assumption">Engineering Assumption<a class="headerlink" href="#engineering-assumption" title="Permanent link">&para;</a></h2>
+<p>An <strong>engineering assumption</strong> is a statement you take as true, without proof, so that a problem becomes simple enough to solve. Chapter 1 introduced assumptions as one of the four parts of a problem. Here we ask what makes one good, because every answer you compute is only as trustworthy as the assumptions underneath it.</p>
+<p>An assumption is a trade. You gain an easier calculation and pay with an answer that is true only if the assumption is. A good assumption has three properties:</p>
+<ul>
+<li><strong>It is written down.</strong> An unwritten assumption is a hidden given. It still shapes the answer, but nobody can check it.</li>
+<li><strong>It has a known direction of error.</strong> You can say whether it makes the answer too big, too small, or unpredictable.</li>
+<li><strong>It has a test.</strong> You can name a calculation or measurement that would show it is wrong.</li>
+</ul>
+<p>Engineers use two kinds. A <em>simplifying</em> assumption removes a detail, such as "the link has no mass" or "the arm is held still." A <em>filling</em> assumption supplies a value you do not have, such as "the printed link weighs 25 g until we weigh it." Both kinds go on the card.</p>
+<p>One rule of thumb protects you. If an assumption makes the demand on the design look <em>smaller</em>, it is the dangerous kind, because when it fails you will say yes when the answer is no. Prefer assumptions that make things look harder, or test the ones that make them look easier.</p>
+<p><strong>Worked example.</strong> The problem card from the last two sections assumes the link has no mass. Does the verdict survive when the link is given a realistic mass? The team's torque limit, which the next section writes up as a formal requirement, is 0.09 N·m, half the stall torque of 0.18 N·m.</p>
+<p><strong>Step 1: Calculate with the assumption.</strong> With the arm horizontal and a massless link, only the pod's weight matters:</p>
+<div class="arithmatex">\[ \tau_{\text{pod}} = 0.050\ \text{kg} \times 9.81\ \text{m/s}^2 \times 0.150\ \text{m} = 0.0736\ \text{N}\cdot\text{m} \]</div>
+<p>That is 82% of the 0.09 N·m limit, so the design passes.</p>
+<p><strong>Step 2: Replace the assumption with a filling value.</strong> A printed link of the same 150 mm length weighs 25 g (illustrative). Assume the link is uniform, so its weight acts at its midpoint, 0.075 m from the axis. Its torque is</p>
+<div class="arithmatex">\[ \tau_{\text{link}} = 0.025\ \text{kg} \times 9.81\ \text{m/s}^2 \times 0.075\ \text{m} = 0.0184\ \text{N}\cdot\text{m} \]</div>
+<p><strong>Step 3: Add and compare.</strong></p>
+<div class="arithmatex">\[ \tau = 0.0736 + 0.0184 = 0.092\ \text{N}\cdot\text{m} \]</div>
+<p>That is above the 0.09 N·m limit. The verdict flipped from pass to fail, and the unsafe assumption was the one that made the design look easier.</p>
+<p><strong>Step 4: Find the break-even point.</strong> Set the total equal to the limit and solve for the link mass <span class="arithmatex">\( m_L \)</span>:</p>
+<div class="arithmatex">\[ 0.0736 + m_L \times 9.81 \times 0.075 = 0.09 \quad\Rightarrow\quad m_L = \frac{0.09 - 0.0736}{0.736} = 0.022\ \text{kg} \]</div>
+<p>The massless-link assumption is safe only if the link weighs well under about 22 g. A kitchen scale can test that assumption in a minute.</p>
+<p>The calculation also assumed the arm is horizontal. That assumption has a known direction of error, and it is the safe one: tilting the arm upward lowers the torque, as the sketch section shows. Taking the worst case on purpose is a good way to choose an assumption.</p>
+<p>The simulation below lets you change the link mass and the arm angle and watch the verdict move.</p>
+<h4 id="diagram-assumption-sensitivity-explorer">Diagram: Assumption Sensitivity Explorer<a class="headerlink" href="#diagram-assumption-sensitivity-explorer" title="Permanent link">&para;</a></h4>
+<details>
+<summary>Assumption Sensitivity Explorer</summary>
+<p>Type: microsim
+<strong>sim-id:</strong> assumption-sensitivity-explorer<br/>
+<strong>Library:</strong> p5.js<br/>
+<strong>Status:</strong> Specified<br/>
+<strong>Bloom Level:</strong> Analyze<br/>
+<strong>Bloom Verb:</strong> examine<br/>
+<strong>Learning Objective:</strong> The learner will examine how the assumptions "the link has no mass" and "the arm is horizontal" change the required shoulder torque, by predicting the pass or fail verdict at a link mass of 25 g and then finding the largest link mass that still passes, within 3 g.</p>
+<p><strong>Prerequisites:</strong> engineering assumption, direction of error, torque, torque limit of 0.09 N·m, break-even link mass, worst-case angle (all defined in the section "Engineering Assumption" above).</p>
+<p><strong>Evidence of Mastery:</strong> The learner commits two predictions before any slider value is revealed. Prediction 1: the verdict (Pass or Fail) for a 25 g link with the arm horizontal. It is correct when it is Fail. Prediction 2: the largest link mass, in whole grams, that still passes with the arm horizontal. It is correct when it is within ±3 g of 22 g. Mastery is both predictions correct on the first commit. Moving the sliders afterwards is exploration and is not evidence.</p>
+<p><strong>Misconceptions:</strong> (1) Ignoring a small-looking mass is always harmless. (2) An assumption that makes the calculation easier cannot change the verdict. (3) A design that passes at one arm angle passes at every angle.</p>
+<p><strong>Instructional Rationale:</strong> Analyze-level examination needs the learner to see how one input changes an output. Predicting first, then moving the link-mass and angle controls, lets the learner compare their expectation with the model and discover that the assumption flips the verdict.</p>
+<p><strong>Content:</strong></p>
+<p>The model is the same one the chapter's worked example uses. Fixed values: pod mass 0.050 kg, link length 0.150 m with the pod at the tip, link weight acting at its midpoint (0.075 m from the axis), <span class="arithmatex">\( g = 9.81 \)</span> m/s², torque limit 0.09 N·m (half of an illustrative stall torque of 0.18 N·m). All values are labeled "illustrative".</p>
+<p>The learner can change two quantities:</p>
+<table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Min</th>
+<th>Max</th>
+<th>Step</th>
+<th>Default</th>
+<th>Unit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Link mass <span class="arithmatex">\( m_L \)</span></td>
+<td>0</td>
+<td>60</td>
+<td>5</td>
+<td>0</td>
+<td>g</td>
+</tr>
+<tr>
+<td>Arm angle above horizontal <span class="arithmatex">\( \theta \)</span></td>
+<td>0</td>
+<td>90</td>
+<td>15</td>
+<td>0</td>
+<td>degrees</td>
+</tr>
+</tbody>
+</table>
+<p>Reference values at <span class="arithmatex">\( \theta = 0^\circ \)</span>, computed from the Rules and rounded to 0.001 N·m:</p>
+<table>
+<thead>
+<tr>
+<th>Link mass (g)</th>
+<th>Required torque (N·m)</th>
+<th>Verdict against 0.09 N·m</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0.074</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>10</td>
+<td>0.081</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>20</td>
+<td>0.088</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>25</td>
+<td>0.092</td>
+<td>Fail</td>
+</tr>
+<tr>
+<td>30</td>
+<td>0.096</td>
+<td>Fail</td>
+</tr>
+<tr>
+<td>40</td>
+<td>0.103</td>
+<td>Fail</td>
+</tr>
+<tr>
+<td>60</td>
+<td>0.118</td>
+<td>Fail</td>
+</tr>
+</tbody>
+</table>
+<p>At 25 g the torque is 0.092 N·m. The break-even link mass at <span class="arithmatex">\( \theta = 0^\circ \)</span> is 22.3 g, shown to the learner after the predictions as "about 22 g".</p>
+<p><strong>Provenance:</strong> All values come from the chapter's worked example in the section "Engineering Assumption". The 25 g link mass and the 0.18 N·m stall torque are illustrative, and the sim says so.</p>
+<p><strong>Rules:</strong> Required torque <span class="arithmatex">\( \tau = g\cos\theta\,(0.050 \times 0.150 + m_L \times 0.075) \)</span> with <span class="arithmatex">\( m_L \)</span> in kilograms, <span class="arithmatex">\( \tau \)</span> in N·m. The verdict is Pass when <span class="arithmatex">\( \tau \le 0.09 \)</span> and Fail when <span class="arithmatex">\( \tau &gt; 0.09 \)</span>. The break-even link mass at angle <span class="arithmatex">\( \theta \)</span> is the <span class="arithmatex">\( m_L \)</span> at which <span class="arithmatex">\( \tau = 0.09 \)</span>, which is <span class="arithmatex">\( m_L = (0.09/(g\cos\theta) - 0.0075)/0.075 \)</span>. At <span class="arithmatex">\( \theta = 90^\circ \)</span> the torque is 0 for every link mass and every verdict is Pass, and the break-even mass is shown as "no limit".</p>
+<p><strong>Learner Activity:</strong></p>
+<ol>
+<li>The learner sees the arm with the link mass at 0 g and the verdict Pass. Before the sliders are enabled, the learner commits Prediction 1 (Pass or Fail at 25 g, horizontal) and presses Commit.</li>
+<li>The learner types Prediction 2, the largest passing link mass in whole grams, and presses Commit. The sim then reveals the break-even mass and the two verdicts.</li>
+<li>The sliders unlock. The learner sets the link mass to 25 g, and the torque, the limit, and the verdict update at once. The learner should notice that the verdict is Fail by a small margin.</li>
+<li>The learner raises the arm angle in 15-degree steps and watches the torque fall. The learner should notice that the horizontal pose is the worst case, so a design that passes there passes at every raised angle.</li>
+</ol>
+<p><strong>Feedback:</strong> Prediction 1, one attempt. Correct: "Fail: the torque is 0.092 N·m, above 0.09 N·m." Incorrect: "Not quite: with a 25 g link the torque is 0.092 N·m. A massless link hides 0.018 N·m." Prediction 2, one attempt. Correct: "Correct: the break-even link mass is about 22 g." Incorrect: "Not quite: the break-even link mass is about 22 g, where 0.0736 plus the link's torque reaches 0.09 N·m." Both reveals happen after the second commit. A line "Predictions correct: n of 2" is shown.</p>
+<p><strong>Starting State:</strong> The arm horizontal, the link mass at 0 g, the verdict Pass, and the question "If the link weighs 25 g, does the design still pass?"</p>
+<p><strong>Chapter Anchors:</strong> Pod 50 g, link 150 mm, link weight at 0.075 m, torque with massless link 0.0736 N·m, torque with a 25 g link 0.092 N·m, limit 0.09 N·m, break-even link mass about 22 g.</p>
+</details>
+<div class="admonition mascot-thinking">
+<p class="admonition-title">Surprise Means Look Here</p>
+<p><img alt="Gage thinking" class="mascot-admonition-img" src="../../img/mascot/thinking.png" />
+When an answer surprises you, read your assumption list before you redo the arithmetic. A surprise usually means one assumption was wrong, and the list tells you which one to test first.</p>
+</div>
+<h2 id="requirement">Requirement<a class="headerlink" href="#requirement" title="Permanent link">&para;</a></h2>
+<p>A <strong>requirement</strong> is a measurable statement of what the solution must achieve, written so that a test can say pass or fail. "The arm should be strong enough" is a wish. "With a 50 g pod and the arm horizontal, the shoulder torque is at most 0.09 N·m" is a requirement, because you can calculate it, measure it, and compare it with the number.</p>
+<p>Chapter 1 used the word constraint for any limit that the solution must meet. From here on we split that group in two, because the two parts behave differently when a check fails. A requirement describes the <em>result</em>. A constraint, taught in the next section, describes the <em>allowed choices</em>. Both stay on the problem card.</p>
+<p>A testable requirement has four parts:</p>
+<ul>
+<li><strong>The quantity</strong> being judged, such as shoulder torque.</li>
+<li><strong>The comparison and the number</strong>, with a unit, such as "at most 0.09 N·m."</li>
+<li><strong>The conditions</strong>, such as "arm horizontal, 50 g pod."</li>
+<li><strong>The test method</strong>, which says how you will find out.</li>
+</ul>
+<p>Requirements also come in two strengths. A <em>must-have</em> requirement rejects the design when it fails. A <em>nice-to-have</em> wish, often called a desire, improves the design when it is met but does not reject it. The 3D Printing Course explains this split and shows a well-formed specification table in its section on <a href="https://dmccreary.github.io/3d-printing-course/chapters/03-engineering-design-process/#step-4-design-specifications">design specifications</a>. Here, treat every requirement on the card as a must-have unless you label it otherwise.</p>
+<p><strong>Worked example.</strong> The team wrote four wishes for the sensor-pod arm. Turn each into a requirement.</p>
+<table>
+<thead>
+<tr>
+<th>Vague wish</th>
+<th>Testable requirement</th>
+<th>Test method</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"It should be strong enough."</td>
+<td>With a 50 g pod and the arm horizontal, the required shoulder torque is at most 0.09 N·m</td>
+<td>Calculate, then hold a 50 g mass on the real arm and watch for sagging or servo heat</td>
+</tr>
+<tr>
+<td>"It should be accurate."</td>
+<td>The pod returns to the same position within ±5 mm over 10 trials</td>
+<td>Mark the position, measure the 10 end positions with a ruler</td>
+</tr>
+<tr>
+<td>"It should be quick."</td>
+<td>The arm moves from rest to the held pose in at most 2 s</td>
+<td>Time 10 moves with a stopwatch and use the longest</td>
+</tr>
+<tr>
+<td>"It should be cheap."</td>
+<td>Parts added to the kit cost at most 10 US dollars</td>
+<td>Add up the receipts</td>
+</tr>
+</tbody>
+</table>
+<p>The numbers in the second, third, and fourth rows are the team's choices for this example, not rules of engineering.</p>
+<p><strong>Step 1: Choose the quantity.</strong> For "strong enough," the quantity is the required shoulder torque, which is the unknown from the problem card.</p>
+<p><strong>Step 2: Choose the number, and say where it comes from.</strong> The limit of 0.09 N·m is half of the 0.18 N·m stall torque, a margin of two. Stall torque is the most the servo can produce for a moment, and holding a load at the limit for a long time can overheat a servo, so the team keeps a margin. The margin is a team decision. Check the data sheet for what the maker says about continuous holding.</p>
+<p><strong>Step 3: State the conditions.</strong> The arm horizontal is the worst case for the pod, as the next sections show, so the requirement is written there.</p>
+<p><strong>Step 4: Check that it can fail.</strong> The pod-only torque is 0.0736 N·m, which is below the limit, and the 25 g link pushed it to 0.092 N·m, which is above. A requirement that no design could fail would test nothing. This one can fail, so it does its job.</p>
+<h2 id="constraint">Constraint<a class="headerlink" href="#constraint" title="Permanent link">&para;</a></h2>
+<p>A <strong>constraint</strong> is a limit on the choices or resources you may use to meet the requirements. Constraints come from the situation: the equipment you own, the money and time you have, the rules you must follow, and the safety limits you may not cross. A requirement says what the result must do. A constraint says what you are not free to change.</p>
+<p>A quick test separates the two. Ask whether the statement describes the <em>outcome</em> or the <em>allowed choices</em>. "Shoulder torque at most 0.09 N·m" describes the outcome, so it is a requirement. "The lab has only this one servo model" describes a choice you cannot make, so it is a constraint.</p>
+<p>Constraints matter because they fix the knobs. When a requirement fails, the useful question is <em>which parameter may we change?</em> The constraint list answers it.</p>
+<table>
+<thead>
+<tr>
+<th>Kind of constraint</th>
+<th>Example for the sensor-pod arm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Equipment</td>
+<td>Only the lab's kit servo (stall torque 0.18 N·m) is available</td>
+</tr>
+<tr>
+<td>Electrical safety</td>
+<td>The servo runs from a separate supply that shares ground with the Pico, and never from a Pico pin</td>
+</tr>
+<tr>
+<td>Material and process</td>
+<td>The link is printed in PLA on the lab printer (heavier materials are not an option)</td>
+</tr>
+<tr>
+<td>Time</td>
+<td>The arm must work within the four-week project</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Worked example.</strong> The 25 g link failed the requirement. The servo is fixed by the equipment constraint, so the team must change the geometry. How long may a link be if only the pod's weight counts?</p>
+<p><strong>Step 1: Start from the requirement.</strong> The required torque <span class="arithmatex">\( m\,g\,d \)</span> must not exceed 0.09 N·m.</p>
+<p><strong>Step 2: Solve for the knob we may change, the distance <span class="arithmatex">\( d \)</span>.</strong></p>
+<div class="arithmatex">\[ d \le \frac{0.09\ \text{N}\cdot\text{m}}{0.050\ \text{kg} \times 9.81\ \text{m/s}^2} = \frac{0.09}{0.4905}\ \text{m} = 0.183\ \text{m} \]</div>
+<p><strong>Step 3: State what that means.</strong> With the servo fixed, the pod can sit at most about 183 mm from the shoulder axis, and only if the link has no mass. Any link mass reduces the allowed reach, which the earlier break-even calculation showed for 150 mm.</p>
+<p><strong>Step 4: Choose a design inside the constraints.</strong> One option is a shorter link, say 120 mm, which gives a pod-only torque of <span class="arithmatex">\( 0.4905 \times 0.120 = 0.059 \)</span> N·m. Another is a lighter link. A bigger servo is off the table, because the constraint forbids it.</p>
+<p>Notice that the answer came from the constraint list, not from the calculation alone. This is the reason to write constraints on the card, and the reason to put them in a prompt, as a later section shows.</p>
+<h3 id="checking-the-frame">Checking the Frame<a class="headerlink" href="#checking-the-frame" title="Permanent link">&para;</a></h3>
+<p>With all the fields defined, you can state when a problem is ready to calculate. A frame is <strong>ready to decide</strong> when its unknown is a named quantity, every given has a number and a unit, every assumption is written down and consistent with the unknown, and each requirement is testable. The next simulation gives you eight problem cards and asks whether each one is ready, and if not, which field is the problem.</p>
+<h4 id="diagram-problem-frame-readiness-judge">Diagram: Problem Frame Readiness Judge<a class="headerlink" href="#diagram-problem-frame-readiness-judge" title="Permanent link">&para;</a></h4>
+<details>
+<summary>Problem Frame Readiness Judge</summary>
+<p>Type: microsim
+<strong>sim-id:</strong> problem-frame-readiness-judge<br/>
+<strong>Library:</strong> p5.js<br/>
+<strong>Status:</strong> Specified<br/>
+<strong>Bloom Level:</strong> Evaluate<br/>
+<strong>Bloom Verb:</strong> judge<br/>
+<strong>Learning Objective:</strong> The learner will judge whether each of 8 problem cards is ready to decide, and name the faulty field of each card that is not, with at least 7 of the 8 judgments correct.</p>
+<p><strong>Prerequisites:</strong> given, unknown, engineering assumption, requirement, ready to decide, problem card (all defined in the sections "Structured Problem Solving" through "Checking the Frame" above).</p>
+<p><strong>Evidence of Mastery:</strong> For each of the 8 cards the learner commits one of five judgments: "Ready to decide", "Problem is in the givens", "Problem is in the unknown", "Problem is in the assumptions", or "Problem is in the requirement". A judgment is correct when it matches the Answer column in Content. Mastery is 7 of 8 correct on the first commit. Reading the reason after a judgment is feedback and not evidence.</p>
+<p><strong>Misconceptions:</strong> (1) A card with numbers is ready, whatever its units. (2) "Is it strong enough?" is a valid unknown. (3) A requirement with the word "strong" in it is testable. (4) Any assumption is acceptable as long as it is stated.</p>
+<p><strong>Instructional Rationale:</strong> Evaluate-level judgment needs a criterion applied to a case the learner has not seen. Eight cards that each differ in one field force the learner to apply the four-part "ready to decide" test and to say which field fails, instead of reciting the definitions.</p>
+<p><strong>Content:</strong></p>
+<p>Every card has four fields: Givens, Unknown, Assumptions, Requirement. The task on every card is the sensor-pod arm: "Decide whether the shoulder servo can hold the sensor pod with the arm stretched out." All values are labeled "illustrative". Cards are shown in this fixed order.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Givens</th>
+<th>Unknown</th>
+<th>Assumptions</th>
+<th>Requirement</th>
+<th>Answer</th>
+<th>Why (shown as feedback)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Pod mass 50 g; link length 150 mm; stall torque 0.18 N·m</td>
+<td>Shoulder torque with the arm horizontal</td>
+<td>Link has no mass; arm held still</td>
+<td>Shoulder torque at most 0.09 N·m</td>
+<td>Ready to decide</td>
+<td>Every field is a quantity or a testable statement, with units and a number.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>A small pod on a short link; a fairly strong servo</td>
+<td>Shoulder torque with the arm horizontal</td>
+<td>Link has no mass; arm held still</td>
+<td>Shoulder torque at most 0.09 N·m</td>
+<td>Problem is in the givens</td>
+<td>The givens have no numbers or units, so the relationship <span class="arithmatex">\( \tau = m\,g\,d \)</span> cannot be evaluated.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Pod mass 50 g; link length 150 mm; stall torque 0.18 N·m</td>
+<td>Whether the arm works well</td>
+<td>Link has no mass; arm held still</td>
+<td>Shoulder torque at most 0.09 N·m</td>
+<td>Problem is in the unknown</td>
+<td>"Works well" is a judgment and not a quantity. The unknown is the torque.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Pod mass 50 g; link length 150 mm; stall torque 0.18 N·m</td>
+<td>Shoulder torque with the arm horizontal</td>
+<td>(none stated)</td>
+<td>Shoulder torque at most 0.09 N·m</td>
+<td>Problem is in the assumptions</td>
+<td>With no assumptions written down, the calculation still uses some, and nobody can check them.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Pod mass 50 g; link length 150 mm; stall torque 0.18 N·m</td>
+<td>Shoulder torque with the arm horizontal</td>
+<td>Link has no mass; arm held still</td>
+<td>The arm should be strong enough</td>
+<td>Problem is in the requirement</td>
+<td>"Strong enough" has no number, unit, or test, so no result can pass or fail it.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Pod mass 80 g; link length 100 mm; stall torque 0.18 N·m</td>
+<td>Shoulder torque with the arm horizontal</td>
+<td>Link has no mass; arm held still</td>
+<td>Shoulder torque at most 0.09 N·m</td>
+<td>Ready to decide</td>
+<td>All fields are complete. The torque would be 0.080 × 9.81 × 0.100 = 0.078 N·m.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Pod mass 50; link length 150; stall torque 0.18</td>
+<td>Shoulder torque with the arm horizontal</td>
+<td>Link has no mass; arm held still</td>
+<td>Shoulder torque at most 0.09 N·m</td>
+<td>Problem is in the givens</td>
+<td>The numbers have no units, so grams could be read as kilograms and the answer would be off by a factor of 1000.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Pod mass 50 g; link length 150 mm; stall torque 0.18 N·m</td>
+<td>The largest shoulder torque the pod can cause</td>
+<td>The arm is held pointing straight up</td>
+<td>Shoulder torque at most 0.09 N·m</td>
+<td>Problem is in the assumptions</td>
+<td>Pointing straight up makes the pod's torque zero, which hides the largest torque the unknown asks for.</td>
+</tr>
+</tbody>
+</table>
+<p>The answer key has 2 "Ready to decide", 2 "Problem is in the givens", 1 "Problem is in the unknown", 2 "Problem is in the assumptions", and 1 "Problem is in the requirement".</p>
+<p><strong>Provenance:</strong> The cards are written for this sim from the chapter's problem card. The values (50 g, 80 g, 150 mm, 100 mm, 0.18 N·m, 0.09 N·m) are the chapter's illustrative values, and the sim labels them "illustrative".</p>
+<p><strong>Rules:</strong> Each card has exactly one answer, as in the Answer column. A judgment is correct when it equals that column. The score counts correct first commits only. There is no partial credit.</p>
+<p><strong>Learner Activity:</strong></p>
+<ol>
+<li>The learner reads a card and its four fields, and chooses one of the five judgments.</li>
+<li>The sim reveals whether the judgment is correct and shows the Why sentence for that card.</li>
+<li>The learner moves to the next card. This repeats until all 8 are judged.</li>
+<li>A summary shows the count correct out of 8 and lists each missed card with its correct answer and Why sentence.</li>
+</ol>
+<p><strong>Feedback:</strong> Eight cards, fixed order, one attempt each. Correct: "Correct: <answer>. <Why>". Incorrect: "Not quite: <answer>. <Why>". A running count "Correct: n of 8" is shown. The summary says "Mastery reached" when the count is 7 or more, and otherwise shows the four-part "ready to decide" test again with "Review the test and try again". Trying again restarts with all 8 cards.</p>
+<p><strong>Starting State:</strong> Card 1 with its four fields and the five judgments, and the question "Is this card ready to decide? If not, which field is the problem?"</p>
+<p><strong>Chapter Anchors:</strong> The "ready to decide" test has four parts (a named unknown quantity, givens with numbers and units, written and consistent assumptions, testable requirements). The card values are 50 g, 150 mm, 0.18 N·m, and 0.09 N·m, with the 80 g and 100 mm variant giving 0.078 N·m.</p>
+</details>
+<h2 id="problem-decomposition">Problem Decomposition<a class="headerlink" href="#problem-decomposition" title="Permanent link">&para;</a></h2>
+<p><strong>Problem decomposition</strong> is the practice of splitting a task into smaller subproblems that you can solve and check one at a time, and then putting the answers back together. Engineers decompose because a big question hides its own errors. A small question can be checked against a data sheet, compared with an estimate, or measured on the bench.</p>
+<p>A good decomposition has two properties. Each piece is <em>small enough to check on its own</em>, and the pieces have clear <em>interfaces</em>: the output of one subproblem is the input of another, and you can say exactly what it is. The links between pieces form a <em>dependency order</em>. A subproblem that needs another's answer must wait for it, and two subproblems with no link between them can be done in any order, or by two people at the same time.</p>
+<p>The task "Will the Pico-controlled arm hold the sensor pod at a set angle?" has too many parts to answer in one step. It mixes mechanics, data sheets, wiring, and code.</p>
+<p><strong>Worked example.</strong> Decompose the task and find the dependency order.</p>
+<p><strong>Step 1: List the subproblems.</strong> Each one should have a checkable answer.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Subproblem</th>
+<th>Needs the answer from</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Calculate the torque the shoulder needs to hold the pod and link with the arm horizontal</td>
+<td>Nothing (uses the givens)</td>
+</tr>
+<tr>
+<td>S2</td>
+<td>Read the servo data sheet for stall torque, supply voltage, and stall current</td>
+<td>Nothing</td>
+</tr>
+<tr>
+<td>S3</td>
+<td>Compare the calculated torque with the requirement of half the stall torque, and decide pass or fail</td>
+<td>S1, S2</td>
+</tr>
+<tr>
+<td>S4</td>
+<td>Choose a separate servo supply that matches the data sheet voltage and shares ground with the Pico</td>
+<td>S2</td>
+</tr>
+<tr>
+<td>S5</td>
+<td>Write and run the Pico program that moves the servo to the held angle</td>
+<td>S3, S4</td>
+</tr>
+<tr>
+<td>S6</td>
+<td>Measure the torque the real arm holds and compare it with the calculated value</td>
+<td>S1, S5</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Step 2: Assign each subproblem to a round.</strong> A subproblem goes in round 1 if it needs nothing. Otherwise it goes one round after the latest round of anything it needs. S1 and S2 are round 1. S3 and S4 are round 2, because each needs a round 1 answer. S5 is round 3, because it needs S3 and S4. S6 is round 4, because it needs S5.</p>
+<p><strong>Step 3: Read the plan.</strong> Round 1 holds two independent tasks, so two teammates can work in parallel. If S3 fails, the team stops before writing any program, which saves the time of S5 and S6. The plan also shows where the course loop fits: S1 is the prediction, S6 is the measurement, and the comparison between them is the explanation.</p>
+<p>Decomposition has a second payoff for this course. Each subproblem is small enough to ask an assistant about in one prompt, and small enough to check. One giant prompt that asks for the whole plan returns one giant answer that is hard to check, and an error early in the chain contaminates everything after it, as Chapter 2 showed with long chains of steps.</p>
+<div class="admonition mascot-thinking">
+<p class="admonition-title">Small Enough to Check</p>
+<p><img alt="Gage thinking" class="mascot-admonition-img" src="../../img/mascot/thinking.png" />
+Here is a test for "small enough": can you guess the size of the answer before anyone computes it? If you cannot, split the subproblem again.</p>
+</div>
+<p>The next simulation gives you the six subproblems and asks you to place each in its round.</p>
+<h4 id="diagram-decomposition-dependency-builder">Diagram: Decomposition Dependency Builder<a class="headerlink" href="#diagram-decomposition-dependency-builder" title="Permanent link">&para;</a></h4>
+<details>
+<summary>Decomposition Dependency Builder</summary>
+<p>Type: microsim
+<strong>sim-id:</strong> decomposition-dependency-builder<br/>
+<strong>Library:</strong> p5.js<br/>
+<strong>Status:</strong> Specified<br/>
+<strong>Bloom Level:</strong> Analyze<br/>
+<strong>Bloom Verb:</strong> organize<br/>
+<strong>Learning Objective:</strong> The learner will organize 6 subproblems of the sensor-pod arm task into four rounds by their dependencies, placing at least 5 of the 6 in the correct round.</p>
+<p><strong>Prerequisites:</strong> problem decomposition, subproblem, interface, dependency order, round (all defined in the section "Problem Decomposition" above).</p>
+<p><strong>Evidence of Mastery:</strong> For each of the 6 subproblems the learner commits a round number from 1 to 4 before the correct round is shown. A placement is correct when it equals the Round column in Content. Mastery is 5 of 6 correct on the first commit. Dragging a subproblem between rounds before committing is exploration and is not evidence.</p>
+<p><strong>Misconceptions:</strong> (1) Subproblems should be solved in the order they are written. (2) A subproblem that needs two answers can go in the same round as one of them. (3) Everything depends on everything.</p>
+<p><strong>Instructional Rationale:</strong> Analyze-level organization means finding the structure of how parts depend on each other. Placing items into rounds forces the learner to read each "needs" link and apply the round rule, which is the reasoning that decomposition teaches.</p>
+<p><strong>Content:</strong></p>
+<p>The task shown: "Will the Pico-controlled arm hold the sensor pod at a set angle?" The learner sees the six subproblems below with their "Needs" lists, and four rounds numbered 1 to 4.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Subproblem</th>
+<th>Needs</th>
+<th>Round</th>
+<th>Why (shown as feedback)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Calculate the torque the shoulder needs to hold the pod and link with the arm horizontal</td>
+<td>Nothing</td>
+<td>1</td>
+<td>It uses only the givens, so it can start at once.</td>
+</tr>
+<tr>
+<td>S2</td>
+<td>Read the servo data sheet for stall torque, supply voltage, and stall current</td>
+<td>Nothing</td>
+<td>1</td>
+<td>It needs no other answer, so it runs in the same round as S1.</td>
+</tr>
+<tr>
+<td>S3</td>
+<td>Compare the calculated torque with the requirement of half the stall torque, and decide pass or fail</td>
+<td>S1, S2</td>
+<td>2</td>
+<td>It needs the torque from S1 and the stall torque from S2, both round 1.</td>
+</tr>
+<tr>
+<td>S4</td>
+<td>Choose a separate servo supply that matches the data sheet voltage and shares ground with the Pico</td>
+<td>S2</td>
+<td>2</td>
+<td>It needs only the voltage and current from S2, so it is one round after S2.</td>
+</tr>
+<tr>
+<td>S5</td>
+<td>Write and run the Pico program that moves the servo to the held angle</td>
+<td>S3, S4</td>
+<td>3</td>
+<td>It needs the pass decision from S3 and the supply and wiring from S4, both round 2.</td>
+</tr>
+<tr>
+<td>S6</td>
+<td>Measure the torque the real arm holds and compare it with the calculated value</td>
+<td>S1, S5</td>
+<td>4</td>
+<td>It needs the calculated torque from S1 and the working arm from S5, which is round 3.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Provenance:</strong> The six subproblems and their "Needs" lists come from the chapter's worked example in the section "Problem Decomposition".</p>
+<p><strong>Rules:</strong> The round of a subproblem is 1 if its Needs is "Nothing", and otherwise 1 plus the largest round among the subproblems it needs. The rounds in the table follow this rule. A placement is correct when it equals the Round column. After all six are committed, the sim shows that S1 and S2 can be done at the same time.</p>
+<p><strong>Learner Activity:</strong></p>
+<ol>
+<li>The learner reads S1 with its Needs list and places it in a round from 1 to 4, then presses Commit.</li>
+<li>The sim shows whether the round is correct and the Why sentence, and the next subproblem appears. S1 to S6 are shown in order.</li>
+<li>After the sixth, the sim draws the six subproblems in their rounds with arrows from each needed answer, and highlights the two that can run in parallel.</li>
+<li>The learner can then move any subproblem to see which later ones lose their inputs, which shows why order matters.</li>
+</ol>
+<p><strong>Feedback:</strong> Six subproblems, fixed order, one attempt each. Correct: "Correct: round <n>. <Why>". Incorrect: "Not quite: round <n>. <Why>". A running count "Correct: n of 6" is shown. The summary says "Mastery reached" when the count is 5 or more, and otherwise restates the round rule with "Try again". Trying again restarts at S1.</p>
+<p><strong>Starting State:</strong> S1 and the four empty rounds, with the question "Which round can this subproblem first be solved in?"</p>
+<p><strong>Chapter Anchors:</strong> Six subproblems, four rounds, S1 and S2 in round 1, S3 and S4 in round 2, S5 in round 3, S6 in round 4.</p>
+</details>
+<h2 id="engineering-sketch">Engineering Sketch<a class="headerlink" href="#engineering-sketch" title="Permanent link">&para;</a></h2>
+<p>An <strong>engineering sketch</strong> is a quick, labeled drawing of the physical situation made before any equation, showing the geometry, the directions of the forces, and the dimensions with their units. It is not art. A sketch that takes thirty seconds on scrap paper and shows the right things beats a tidy CAD model that shows the wrong ones.</p>
+<p>A useful sketch answers four questions:</p>
+<ul>
+<li><strong>What is the geometry?</strong> Draw the parts as simple shapes: a line for a link, a dot for the shoulder axis.</li>
+<li><strong>Which way do the forces act?</strong> Draw the weight of the pod as an arrow pointing straight down.</li>
+<li><strong>Which dimensions matter, measured from where to where?</strong> Label each with a value, a unit, and its two end points.</li>
+<li><strong>Where is the unknown?</strong> Mark it, such as the shoulder torque at the axis.</li>
+</ul>
+<p>The sketch earns its time by catching mistakes. In Chapter 1, the torque equation used the <em>horizontal</em> distance from the axis to the weight, not the length of the link. When the arm is level the two are equal, and that hides the difference. When the arm tilts up by an angle <span class="arithmatex">\( \theta \)</span>, the horizontal distance becomes the link length times <span class="arithmatex">\( \cos\theta \)</span>. A sketch with the arrow and the horizontal dimension drawn makes the right distance obvious. A calculation started without a sketch is how a student uses 0.150 m at every angle.</p>
+<p>The 3D Printing Course covers the habit of sketching in design work in its section on <a href="https://dmccreary.github.io/3d-printing-course/chapters/03-engineering-design-process/#step-3-ideation-and-sketching">ideation and sketching</a>. It treats sketches as a way to generate ideas. Here we use them to <em>state</em> a problem, the job a sketch does in front of a calculation.</p>
+<p><strong>Worked example.</strong> Describe the sketch for the sensor-pod arm and use it to compute the pod's torque at two angles. The link is 150 mm long, the pod is 50 g at its tip, and the link's weight is ignored for now.</p>
+<p><strong>Step 1: Read the sketch as a list of labeled parts.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Sketch element</th>
+<th>Label</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Shoulder axis</td>
+<td>Point O</td>
+<td>Origin of all distances</td>
+</tr>
+<tr>
+<td>Link</td>
+<td>From O to the pod</td>
+<td>0.150 m long, at angle <span class="arithmatex">\( \theta \)</span> above horizontal</td>
+</tr>
+<tr>
+<td>Pod's weight</td>
+<td>Arrow straight down from the tip</td>
+<td><span class="arithmatex">\( m g = 0.050 \times 9.81 = 0.4905 \)</span> N</td>
+</tr>
+<tr>
+<td>Horizontal distance <span class="arithmatex">\( d \)</span></td>
+<td>From O to the arrow's line</td>
+<td><span class="arithmatex">\( d = 0.150\cos\theta \)</span> m</td>
+</tr>
+<tr>
+<td>Unknown</td>
+<td>Torque at O</td>
+<td><span class="arithmatex">\( \tau = m g d \)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Step 2: Use the sketch with the arm horizontal, <span class="arithmatex">\( \theta = 0^\circ \)</span>.</strong> Then <span class="arithmatex">\( d = 0.150 \)</span> m and</p>
+<div class="arithmatex">\[ \tau = 0.4905\ \text{N} \times 0.150\ \text{m} = 0.0736\ \text{N}\cdot\text{m} \]</div>
+<p><strong>Step 3: Use the sketch with the arm raised, <span class="arithmatex">\( \theta = 30^\circ \)</span>.</strong> Then <span class="arithmatex">\( d = 0.150 \times \cos 30^\circ = 0.150 \times 0.866 = 0.130 \)</span> m, and</p>
+<div class="arithmatex">\[ \tau = 0.4905\ \text{N} \times 0.130\ \text{m} = 0.0637\ \text{N}\cdot\text{m} \]</div>
+<p><strong>Step 4: Read what the sketch shows.</strong> The torque is largest when the arm is horizontal and falls as the arm rises. That is why the requirement in this chapter is written for the horizontal pose, the worst case. The sketch gave you that fact before any numbers did.</p>
+<div class="admonition mascot-tip">
+<p class="admonition-title">Type Out Your Sketch</p>
+<p><img alt="Gage giving a tip" class="mascot-admonition-img" src="../../img/mascot/tip.png" />
+Before you paste a sketch into a chat, type its labels as text: each dimension with its value, unit, and the two points it runs between. Typed labels are what you and the assistant can both check, and they work even when the assistant misreads the image.</p>
+</div>
+<p>The simulation below shows the arm at three angles and asks you to read the distance and compute the torque.</p>
+<h4 id="diagram-arm-sketch-distance-reader">Diagram: Arm Sketch Distance Reader<a class="headerlink" href="#diagram-arm-sketch-distance-reader" title="Permanent link">&para;</a></h4>
+<details>
+<summary>Arm Sketch Distance Reader</summary>
+<p>Type: microsim
+<strong>sim-id:</strong> arm-sketch-distance-reader<br/>
+<strong>Library:</strong> p5.js<br/>
+<strong>Status:</strong> Specified<br/>
+<strong>Bloom Level:</strong> Apply<br/>
+<strong>Bloom Verb:</strong> calculate<br/>
+<strong>Learning Objective:</strong> The learner will calculate the horizontal distance and the pod torque from an engineering sketch of the arm at three angles, with at least 5 of the 6 answers within tolerance.</p>
+<p><strong>Prerequisites:</strong> engineering sketch, horizontal distance, torque <span class="arithmatex">\( \tau = m g d \)</span>, <span class="arithmatex">\( d = L\cos\theta \)</span> (all defined in the section "Engineering Sketch" above; the torque relationship is from Chapter 1).</p>
+<p><strong>Evidence of Mastery:</strong> For each of three sketches the learner types two numbers before any answer is shown: the horizontal distance <span class="arithmatex">\( d \)</span> from the shoulder axis to the pod's weight line, in meters, and the pod's torque, in N·m. An answer is correct when it is within the tolerance in Content. Mastery is 5 of 6 answers correct on the first commit. Looking at the sketch before typing is not evidence until an answer is committed.</p>
+<p><strong>Misconceptions:</strong> (1) The distance in the torque equation is the link length at every angle. (2) Torque depends on the angle in a way that has nothing to do with distance. (3) A raised arm needs more torque than a level one.</p>
+<p><strong>Instructional Rationale:</strong> An Apply-level calculation needs a case to apply the formula to. Reading the distance off a labeled sketch and then calculating forces the learner to use the sketch as a source of givens, which is its job.</p>
+<p><strong>Content:</strong></p>
+<p>Each sketch shows: the shoulder axis O; a straight link of length 0.150 m at the stated angle above horizontal; the pod (mass 0.050 kg) at the tip; a downward arrow for the pod's weight; and a horizontal dimension line from O to the arrow's line, left unlabeled for the learner. The link's own weight is ignored in these three sketches. Values use <span class="arithmatex">\( g = 9.81 \)</span> m/s². All values are labeled "illustrative".</p>
+<table>
+<thead>
+<tr>
+<th>Sketch</th>
+<th>Angle <span class="arithmatex">\( \theta \)</span></th>
+<th>Correct <span class="arithmatex">\( d \)</span> (m)</th>
+<th>Tolerance on <span class="arithmatex">\( d \)</span></th>
+<th>Correct <span class="arithmatex">\( \tau \)</span> (N·m)</th>
+<th>Tolerance on <span class="arithmatex">\( \tau \)</span></th>
+<th>Why (shown as feedback)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>0°</td>
+<td>0.150</td>
+<td>±0.002 m</td>
+<td>0.074</td>
+<td>±0.002 N·m</td>
+<td>The link is horizontal, so <span class="arithmatex">\( d = 0.150 \)</span> m and <span class="arithmatex">\( \tau = 0.4905 \times 0.150 = 0.0736 \)</span> N·m.</td>
+</tr>
+<tr>
+<td>B</td>
+<td>30°</td>
+<td>0.130</td>
+<td>±0.002 m</td>
+<td>0.064</td>
+<td>±0.002 N·m</td>
+<td><span class="arithmatex">\( d = 0.150 \cos 30^\circ = 0.1299 \)</span> m, so <span class="arithmatex">\( \tau = 0.4905 \times 0.1299 = 0.0637 \)</span> N·m.</td>
+</tr>
+<tr>
+<td>C</td>
+<td>60°</td>
+<td>0.075</td>
+<td>±0.002 m</td>
+<td>0.037</td>
+<td>±0.002 N·m</td>
+<td><span class="arithmatex">\( d = 0.150 \cos 60^\circ = 0.075 \)</span> m, so <span class="arithmatex">\( \tau = 0.4905 \times 0.075 = 0.0368 \)</span> N·m.</td>
+</tr>
+</tbody>
+</table>
+<p>For each sketch, the likely wrong answer for <span class="arithmatex">\( d \)</span> is 0.150 m (the link length) and the sim names it in the feedback.</p>
+<p><strong>Provenance:</strong> The values come from the chapter's worked example in the section "Engineering Sketch". The pod mass, link length, and angles are illustrative.</p>
+<p><strong>Rules:</strong> <span class="arithmatex">\( d = 0.150\cos\theta \)</span> in meters and <span class="arithmatex">\( \tau = 0.050 \times 9.81 \times d \)</span> in N·m. An answer is correct when its absolute difference from the correct value is at most the tolerance. The torque is checked against the correct <span class="arithmatex">\( d \)</span> for that sketch, not against the learner's own <span class="arithmatex">\( d \)</span>, so one wrong distance does not cause a second wrong answer.</p>
+<p><strong>Learner Activity:</strong></p>
+<ol>
+<li>The learner sees sketch A with its dimension line unlabeled, types the horizontal distance <span class="arithmatex">\( d \)</span>, and types the torque, then presses Check.</li>
+<li>The sim shows both answers as correct or incorrect and displays the Why sentence.</li>
+<li>Sketches B and C follow in the same way.</li>
+<li>A summary compares the three distances and torques. The learner should notice that the torque falls as the angle rises, although the link length never changes.</li>
+</ol>
+<p><strong>Feedback:</strong> Three sketches, fixed order (A, B, C), one attempt per answer. Correct: "Correct: <value>. <Why>". Incorrect for <span class="arithmatex">\( d \)</span> equal to 0.150 at B or C: "Not quite: 0.150 m is the link length. The weight acts straight down, so use the horizontal distance." Other incorrect answers show the correct value and the Why sentence. A running count "Correct: n of 6" is shown. The summary says "Mastery reached" at 5 or more.</p>
+<p><strong>Starting State:</strong> Sketch A with the arm horizontal, an empty answer for <span class="arithmatex">\( d \)</span>, and the question "How far, horizontally, is the pod's weight from the shoulder axis?"</p>
+<p><strong>Chapter Anchors:</strong> Pod 50 g, link 150 mm, torques 0.0736 N·m at 0°, 0.0637 N·m at 30°, and 0.0368 N·m at 60°, with the horizontal distance <span class="arithmatex">\( d = 0.150\cos\theta \)</span>.</p>
+</details>
+<h2 id="engineering-judgment">Engineering Judgment<a class="headerlink" href="#engineering-judgment" title="Permanent link">&para;</a></h2>
+<p><strong>Engineering judgment</strong> is the ability to decide what a result means and what to do about it, using experience, physics, and the evidence you have, when the calculation alone does not settle the question. A calculation returns a number. Judgment decides whether the number is believable, whether it is far enough from the limit to trust, and what action follows.</p>
+<p>Judgment is not a gut feeling. It is built from checks: the units and estimates of Chapter 1, the assumption list you wrote, and the uncertainty of each input. It also includes knowing what you do not know. This matters more with AI in the loop. An assistant can produce a number, but it cannot be held accountable for what happens when the arm drops the pod. As the section on professional responsibility in Chapter 1 put it, the accountability lands on you.</p>
+<p><strong>Worked example.</strong> The link torque calculation gave 0.092 N·m against a limit of 0.09 N·m. That is only 2% over. Is it a fail?</p>
+<p><strong>Step 1: Ask how well we know each input.</strong> The pod mass is measured on a scale, so we trust it. The link mass of 25 g was a filling assumption, and printed parts vary with infill and layer settings. Suppose it could be off by ±20%, which is a plausible, illustrative allowance.</p>
+<p><strong>Step 2: Find the range of the answer.</strong> A link mass of 20 g gives a link torque of <span class="arithmatex">\( 0.020 \times 9.81 \times 0.075 = 0.0147 \)</span> N·m. A link mass of 30 g gives <span class="arithmatex">\( 0.030 \times 9.81 \times 0.075 = 0.0221 \)</span> N·m. Adding the pod's 0.0736 N·m gives a total between 0.088 and 0.096 N·m.</p>
+<p><strong>Step 3: Compare the range with the limit.</strong> The range straddles the 0.09 N·m limit. The calculation cannot tell us which side the real arm is on.</p>
+<p><strong>Step 4: Decide.</strong> The calculation does not give a verdict, so judgment does. Treat the design as not yet acceptable, because failing here means a servo held near its limit and a real risk of overheating. Then change the situation so the answer is clear. Shorten the link or reduce its mass, weigh the real printed link, and recalculate. A 120 mm link, for example, has a pod-only torque of 0.059 N·m, well inside the limit.</p>
+<p>Notice that judgment used a calculation, a measurement plan, and a safety attitude together. It did not replace any of them, and an assistant that simply says "PASS" at 0.092 N·m has left all of that out.</p>
+<h2 id="from-problem-to-prompt">From Problem to Prompt<a class="headerlink" href="#from-problem-to-prompt" title="Permanent link">&para;</a></h2>
+<p>You now have a framed problem: a card with givens, an unknown, assumptions, requirements, and constraints, a decomposition, and a sketch. The second half of the chapter turns that card into text an assistant can use. The skills are the same. What changes is the reader.</p>
+<h2 id="prompt">Prompt<a class="headerlink" href="#prompt" title="Permanent link">&para;</a></h2>
+<p>A <strong>prompt</strong> is the input you give an AI assistant, made of your message, anything you paste into it, and the earlier messages of the conversation that the assistant receives along with it. In Chapter 2's terms, the prompt is what lands in the <a href="../02-how-ai-assistants-work/#context-window">context window</a>. It is the only information the model has about your situation.</p>
+<div class="admonition mascot-thinking">
+<p class="admonition-title">A Reader With No Bench</p>
+<p><img alt="Gage thinking" class="mascot-admonition-img" src="../../img/mascot/thinking.png" />
+The assistant cannot see your lab, your data sheet, or the sketch on your desk. A good prompt is your problem card, written for a reader who starts with nothing.</p>
+</div>
+<p>That has a practical consequence. Whatever your prompt leaves out, the assistant fills in from patterns in its training data, and because output is probabilistic, the fill-in can differ from one reply to the next. The assistant does not label its guesses. It also prefers common defaults. Chapter 2 noted that assistants lean toward common units, popular boards, and the most widely used approach, which may not be yours.</p>
+<p><strong>Worked example.</strong> Compare a weak prompt with the problem card.</p>
+<p>Weak prompt:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Will my servo lift my arm with a sensor on it?
+</span></code></pre></div>
+<p><strong>Step 1: List what the assistant must guess.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Missing information</th>
+<th>What the assistant might assume</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Which servo, and its stall torque</td>
+<td>A common hobby servo, with a number from memory</td>
+</tr>
+<tr>
+<td>Pod mass</td>
+<td>100 g, 200 g, or "a typical sensor"</td>
+</tr>
+<tr>
+<td>Arm length</td>
+<td>200 mm, or a typical value</td>
+</tr>
+<tr>
+<td>Arm angle and link mass</td>
+<td>Horizontal or not, massless or not</td>
+</tr>
+<tr>
+<td>What "lift" means</td>
+<td>Raise slowly, hold, or lift quickly</td>
+</tr>
+<tr>
+<td>The limit or margin</td>
+<td>None, so no pass or fail</td>
+</tr>
+<tr>
+<td>Units and format</td>
+<td>Whatever its training text used most</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Step 2: See how far two reasonable guesses diverge.</strong> Suppose one reply assumes a 100 g pod at 200 mm. Its torque is</p>
+<div class="arithmatex">\[ 0.100\ \text{kg} \times 9.81\ \text{m/s}^2 \times 0.200\ \text{m} = 0.196\ \text{N}\cdot\text{m} \]</div>
+<p>and our card gives 0.0736 N·m. The assumed answer is about 2.7 times ours, and it would "show" that the servo fails when the team's actual arm passes. The reply is not stupid. It answered a different problem.</p>
+<p><strong>Step 3: Draw the conclusion.</strong> The weak prompt does not fail because the assistant is bad. It fails because the question is under-framed. The remaining sections teach the parts of a prompt one at a time. The 10 parts, listed with the section that teaches each, are collected in a table in "Assembling the Prompt" at the end of this half.</p>
+<p>The Learning MicroPython book has a short guide to <a href="https://dmccreary.github.io/learning-micropython/chapters/22-advanced-hardware-ai/#prompt-engineering-basics">prompt basics for hardware code</a>. It gives four rules for the Pico: name the hardware, name the pins, describe what should happen, and ask for an explanation. Those rules are a good start. This chapter adds what an engineer needs on top of them: units, assumptions, constraints, a format that is easy to check, and a way to compare the reply with your own estimate.</p>
+<h3 id="prompt-goal-statement">Prompt Goal Statement<a class="headerlink" href="#prompt-goal-statement" title="Permanent link">&para;</a></h3>
+<p>A <strong>prompt goal statement</strong> is a sentence at the start of a prompt that says exactly what you want the assistant to produce. It names the deliverable (a number, a table, an explanation, a program, a critique), the quantity or topic, and the condition. It is the one line you cannot leave out, because without it the assistant picks a goal for you.</p>
+<p>Compare the verbs. "Tell me about torque" asks for an essay. "Explain why torque falls as the arm rises" asks for an explanation. "Calculate the shoulder torque for the card below and say whether it meets the requirement" asks for a number and a verdict. Each goal produces a different reply, and only the third can be checked against your estimate.</p>
+<p>Write the goal in one sentence with one main verb, and keep a single goal per prompt. When you need three things, you probably have three subproblems, as the decomposition section showed.</p>
+<p><strong>Worked example.</strong> Rewrite a weak goal for the sensor-pod problem.</p>
+<p><strong>Step 1: Start with the weak goal.</strong> "Help me with the arm."</p>
+<p><strong>Step 2: Name the deliverable.</strong> A number and a verdict, not general help.</p>
+<p><strong>Step 3: Name the quantity and the condition.</strong> The shoulder torque, with the arm horizontal.</p>
+<p><strong>Step 4: Write the result.</strong> "Calculate the torque the shoulder servo must supply to hold a sensor pod with the arm horizontal, and say whether it meets my requirement." The goal now fits on one line, has one verb, and says what a correct reply looks like, which is a torque in N·m and a pass or fail.</p>
+<h3 id="givens-in-a-prompt">Givens in a Prompt<a class="headerlink" href="#givens-in-a-prompt" title="Permanent link">&para;</a></h3>
+<p><strong>Givens in a prompt</strong> are the facts and values from your problem card that you state in the prompt, each with a number, a unit, and, where it matters, its source. They are the part of your problem card that the assistant cannot know and must not invent.</p>
+<p>State every value the assistant needs and nothing it does not. A prompt padded with irrelevant detail hides the useful values, and Chapter 2 noted that models can use information in the middle of a long input less reliably than at the ends. Give each given on its own line or as a short list so that you can check it against your card.</p>
+<p>Mark how sure you are. "Pod mass 50 g, weighed on a kitchen scale" and "stall torque 0.18 N·m, from memory, please flag if this looks wrong" tell the assistant which values to treat as solid and which to question. Never paste a number you invented and let it pass as measured.</p>
+<p><strong>Worked example.</strong> Write the givens for the card.</p>
+<p><strong>Step 1: Copy the givens from the card, with sources.</strong></p>
+<ul>
+<li>Pod mass: 50 g, weighed on a scale.</li>
+<li>Forearm length: 150 mm from the shoulder axis to the pod, measured with a ruler, pod at the end.</li>
+<li>Servo stall torque: 0.18 N·m, from the data sheet, to be confirmed.</li>
+</ul>
+<p><strong>Step 2: Remove what does not help.</strong> The teammate's remark about the Pico's 3.3 V pin does not belong in a torque prompt. It would send the assistant to answer a power question you have not asked, and you will ask that question separately as the S4 subproblem.</p>
+<p><strong>Step 3: Write the line.</strong> "Givens: pod mass 50 g; link length 150 mm, with the pod at the end; servo stall torque 0.18 N·m (from the data sheet, which I will confirm)."</p>
+<h3 id="units-in-a-prompt">Units in a Prompt<a class="headerlink" href="#units-in-a-prompt" title="Permanent link">&para;</a></h3>
+<p><strong>Units in a prompt</strong> are the unit system and unit rules you state, so the assistant interprets every number correctly and answers in the units you want. Name the system ("use SI units"), give a unit for every number you state, and ask for a unit in every result.</p>
+<p>Without units, the assistant guesses, and a guess can be off by a large factor. Suppose the prompt says only "mass 50, length 150," and the assistant reads the 50 as kilograms and the 150 as millimeters. It calculates <span class="arithmatex">\( 50 \times 9.81 \times 0.150 = 73.6 \)</span> N·m, which is 1000 times the correct 0.0736 N·m. The trap works the other way too. The correct answer is also 73.6 N·mm, so a bare "73.6" is right in one unit and 1000 times too large in the other. State the unit you want back: "Give the torque in N·m."</p>
+<h3 id="assumptions-in-a-prompt">Assumptions in a Prompt<a class="headerlink" href="#assumptions-in-a-prompt" title="Permanent link">&para;</a></h3>
+<p><strong>Assumptions in a prompt</strong> are the simplifications you state on purpose so that the assistant works the problem you framed and not another one. They are the assumption list from your card, copied into the prompt. If you do not write them, the assistant still makes some, and it may not say which.</p>
+<p>For the sensor-pod arm, the list is short: the link has no mass, the arm is held still, and the pod's weight acts at the end of the link. If you do want the assistant to propose assumptions, say so, and treat each one as a suggestion to check.</p>
+<p><strong>Worked example.</strong> Two replies to the same prompt, labeled illustrative and not output from any particular assistant.</p>
+<ul>
+<li><strong>Reply A:</strong> "Result: 0.074 N·m, PASS."</li>
+<li><strong>Reply B:</strong> "Result: 0.092 N·m, FAIL."</li>
+</ul>
+<p><strong>Step 1: Compare with your own number.</strong> Your hand calculation with the stated assumptions is 0.0736 N·m, so Reply A matches.</p>
+<p><strong>Step 2: Investigate the difference.</strong> Reply B differs by 0.018 N·m. Reading its steps shows that it added a 25 g link, an assumption the prompt never gave. Its arithmetic is correct, and its answer is more realistic than A's, but it solved a different problem than the one stated.</p>
+<p><strong>Step 3: Decide what to do.</strong> Neither reply is a mistake by itself. The prompt left a door open. The fix is to state "the link has no mass" or to state "the link has a mass of 25 g," depending on which problem you want answered.</p>
+<div class="admonition mascot-warning">
+<p class="admonition-title">Silent Assumptions</p>
+<p><img alt="Gage warning" class="mascot-admonition-img" src="../../img/mascot/warning.png" />
+An assistant uses assumptions even when you give none, and it often does not say so. Add the line "List every assumption you used," then compare that list with yours; any difference explains a difference in the answer.</p>
+</div>
+<h3 id="constraints-in-a-prompt">Constraints in a Prompt<a class="headerlink" href="#constraints-in-a-prompt" title="Permanent link">&para;</a></h3>
+<p><strong>Constraints in a prompt</strong> are the requirements and limits from your card that you state so the assistant stays inside them. They cover both parts of the earlier split: the requirement the answer must meet and the constraints on what you may change.</p>
+<p>Without constraints, the assistant solves the problem in the easiest way, which is often the way you cannot use. Ask it to make the pod arm strong enough with no limits, and it may suggest a larger servo, a gear train, or a metal link. Each is a fine idea that the equipment constraint rules out. State the limit once and the replies stay in the space you can build.</p>
+<p>Write constraints as short, testable statements. "The required torque must be at most half the stall torque." "I cannot change the servo." "The link is printed in PLA on the lab printer." When the work involves the Pico, include the electrical rules, and name the board: "Board: Raspberry Pi Pico 2 W. The servo runs from a separate supply that matches its data sheet voltage, with its ground shared with the Pico. Never power the servo from a Pico pin."</p>
+<p><strong>Worked example.</strong> Add constraints to the torque prompt.</p>
+<p><strong>Step 1: Copy the requirement.</strong> "Requirement: the required torque must be at most half the stall torque."</p>
+<p><strong>Step 2: Copy the equipment constraint.</strong> "Constraint: I cannot change the servo."</p>
+<p><strong>Step 3: Check what each one does.</strong> The requirement tells the assistant what pass and fail mean, so it can return a verdict instead of a number alone. The constraint keeps it from solving a failure by recommending a bigger servo. In the earlier worked example, a failed check led the team to shorten the link, because the servo was fixed. The prompt now tells the assistant the same thing.</p>
+<h3 id="output-format-request">Output Format Request<a class="headerlink" href="#output-format-request" title="Permanent link">&para;</a></h3>
+<p>An <strong>output format request</strong> is a line that tells the assistant what shape the reply must take: a table, a numbered list, a fixed last line, a code block, or a length limit. A reply in a shape you chose is far faster to check, to compare with your hand calculation, and to paste into your notes.</p>
+<p>Choose a format by asking what you will do with the reply. If you will compare a number, ask for a fixed last line. If you will check units, ask for a table of givens in SI units. If you will reuse it in a report, ask for the headings you want. Fixed words help. A reply that ends with "Result: <value> N·m, PASS or FAIL" can be scanned at a glance, and ten replies to ten variations can be compared in a minute.</p>
+<p><strong>Worked example.</strong> Add a format request to the torque prompt.</p>
+<p><strong>Step 1: Decide what you need to check.</strong> The unit conversions, each step, and the final number.</p>
+<p><strong>Step 2: Write the request.</strong> "Format: a table of the givens in SI units, then the numbered steps, then one last line that reads 'Result: <value> N·m, PASS or FAIL'."</p>
+<p><strong>Step 3: Predict what you will see.</strong> The table should show 0.050 kg and 0.150 m, the steps should name <span class="arithmatex">\( \tau = m\,g\,d \)</span>, and the last line should hold a number close to your 0.074 N·m. If the table shows 50 kg, the error is in the first rows, and you found it without reading a paragraph.</p>
+<h3 id="audience-and-level-setting">Audience and Level Setting<a class="headerlink" href="#audience-and-level-setting" title="Permanent link">&para;</a></h3>
+<p><strong>Audience and level setting</strong> tells the assistant who the reply is for and how much background to assume, so it picks vocabulary and detail that fit the reader. A level setting is only a hint, but it measurably changes the answer: terms are defined or skipped, steps are spelled out or merged.</p>
+<p>State the reader and the gaps: "I am a first-year engineering student who has not taken statics. Define any term you use." That sentence does two jobs. It asks for plain language, and it makes unfamiliar terms visible, so you can look them up and check them. Without it, the assistant may reach for words such as "moment arm" and "free-body diagram" with no definition.</p>
+<p>You can also set the audience to someone else. A reply meant for a teammate who will build the arm, for a lab report, or for a client with no engineering background needs a different level each time.</p>
+<p><strong>Worked example.</strong> Set the level for the torque prompt.</p>
+<p><strong>Step 1: Name the reader.</strong> The reader is a first-year student who knows <span class="arithmatex">\( \tau = m\,g\,d \)</span> from Chapter 1 but not statics.</p>
+<p><strong>Step 2: Name the unfamiliar words you want defined.</strong> Any word that is not in Chapter 1.</p>
+<p><strong>Step 3: Write the line.</strong> "Audience: a first-year engineering student who has not taken statics. Define any term you use." If the first reply is too simple or too long, change the line and ask again rather than arguing with the reply.</p>
+<h3 id="role-prompting">Role Prompting<a class="headerlink" href="#role-prompting" title="Permanent link">&para;</a></h3>
+<p><strong>Role prompting</strong> asks the assistant to answer as a stated kind of person, such as a tutor, a reviewer, or a skeptical checker. A role shifts the tone, the focus, and the kind of checks the reply includes. It is a quick way to change <em>how</em> the assistant helps without changing the facts you gave it.</p>
+<p>Three roles are useful in this course. A <em>tutor</em> explains each step patiently. A <em>reviewer</em> reads your problem card and looks for missing fields. A <em>skeptic</em> tries to find where an answer could be wrong. You can start a conversation with a tutor and later ask the same assistant to switch to reviewer for the same card.</p>
+<p><strong>Worked example.</strong> Use a reviewer role on the problem card.</p>
+<p><strong>Step 1: Paste the card and name the role.</strong> "Act as a skeptical reviewer. Here is my problem card. Find the weakest assumption and the most likely missing given."</p>
+<p><strong>Step 2: Predict the reply.</strong> You expect it to mention the link mass, since you found that gap yourself in the assumption section.</p>
+<p><strong>Step 3: Read the reply as a claim.</strong> If it names the link mass, the role found what you found. If it names something new, such as the servo's torque at different angles, check that against the data sheet before you accept it.</p>
+<div class="admonition mascot-warning">
+<p class="admonition-title">A Role Is Not a Credential</p>
+<p><img alt="Gage warning" class="mascot-admonition-img" src="../../img/mascot/warning.png" />
+"Act as a senior engineer" changes the voice of a reply, not its accuracy, and a wrong number in a confident voice is still wrong. Check a role-played answer with the same estimate and units you would use on any other.</p>
+</div>
+<h3 id="worked-example-in-a-prompt">Worked Example in a Prompt<a class="headerlink" href="#worked-example-in-a-prompt" title="Permanent link">&para;</a></h3>
+<p>A <strong>worked example in a prompt</strong> is a short solved case that you include to show the assistant the method and the layout you want. The assistant matches the pattern. Use a <em>different</em> case from your real one, with different numbers, and label it "example." If you reuse your real numbers, the assistant may copy the example's answer.</p>
+<p>For the torque prompt, the Chapter 1 marker works well: "For a different case, a 20 g marker at 150 mm needs <span class="arithmatex">\( 0.020 \times 9.81 \times 0.150 = 0.029 \)</span> N·m." It shows the formula, the unit conversions, and the rounding in one line.</p>
+<h3 id="step-by-step-request">Step-by-Step Request<a class="headerlink" href="#step-by-step-request" title="Permanent link">&para;</a></h3>
+<p>A <strong>step-by-step request</strong> asks the assistant to show its working in numbered steps and to name each formula before using it. It does not make the reasoning correct. It makes the reasoning <em>visible</em>, so you can find which step is wrong, which a bare final number never lets you do. Chapter 2 noted that long chains of reasoning have more places to fail, so ask for short steps and check each one.</p>
+<h3 id="assembling-the-prompt">Assembling the Prompt<a class="headerlink" href="#assembling-the-prompt" title="Permanent link">&para;</a></h3>
+<p>Put the parts together. The table collects the ten parts of a prompt, the question each answers, and the line it takes in the torque prompt.</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Question it answers</th>
+<th>Taught in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Role</td>
+<td>How should the assistant help?</td>
+<td>Role Prompting</td>
+</tr>
+<tr>
+<td>Audience and level</td>
+<td>Who is the reply for, and how much background?</td>
+<td>Audience and Level Setting</td>
+</tr>
+<tr>
+<td>Goal</td>
+<td>What exactly should it produce?</td>
+<td>Prompt Goal Statement</td>
+</tr>
+<tr>
+<td>Givens</td>
+<td>What values, with units and sources?</td>
+<td>Givens in a Prompt</td>
+</tr>
+<tr>
+<td>Assumptions</td>
+<td>What may it pretend is true?</td>
+<td>Assumptions in a Prompt</td>
+</tr>
+<tr>
+<td>Constraints</td>
+<td>What must it meet, and what may it not change?</td>
+<td>Constraints in a Prompt</td>
+</tr>
+<tr>
+<td>Units</td>
+<td>In what units should it work and answer?</td>
+<td>Units in a Prompt</td>
+</tr>
+<tr>
+<td>Method</td>
+<td>Should it show steps?</td>
+<td>Step-by-Step Request</td>
+</tr>
+<tr>
+<td>Example</td>
+<td>What does a solved case look like?</td>
+<td>Worked Example in a Prompt</td>
+</tr>
+<tr>
+<td>Format</td>
+<td>What shape should the reply take?</td>
+<td>Output Format Request</td>
+</tr>
+</tbody>
+</table>
+<p>Here is the whole prompt for the sensor-pod problem.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Role: Act as a patient mechanical engineering tutor.
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>Audience: I am a first-year engineering student who has not taken statics. Define any term you use.
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>Goal: Calculate the torque the shoulder servo must supply to hold a sensor pod with the arm horizontal, and say whether it meets my requirement.
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>Givens: pod mass 50 g; link length 150 mm, with the pod at the end; servo stall torque 0.18 N·m (from the data sheet, which I will confirm).
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>Assumptions: the link has no mass; the arm is held still; the weight of the pod acts at the end of the link.
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>Requirement: the required torque must be at most half the stall torque.
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>Constraint: I cannot change the servo.
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>Units: Use SI units. Convert grams to kilograms and millimeters to meters, and show the unit in every step.
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>Method: Work step by step. Name the formula before you use it.
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>Example: For a different case, a 20 g marker at 150 mm needs 0.020 kg × 9.81 m/s² × 0.150 m = 0.029 N·m.
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>Format: A table of the givens in SI units, then the numbered steps, then one last line that reads "Result: &lt;value&gt; N·m, PASS or FAIL".
+</span></code></pre></div>
+<div class="admonition mascot-tip">
+<p class="admonition-title">Keep the Card as a Template</p>
+<p><img alt="Gage giving a tip" class="mascot-admonition-img" src="../../img/mascot/tip.png" />
+Save your problem card as a text file whose field names match the prompt lines above. Next time you only change the numbers, and an empty field shows up before you press send.</p>
+</div>
+<p><strong>Worked example.</strong> Run the course loop on this prompt.</p>
+<p><strong>Step 1: Predict.</strong> Before you send anything, you already have the hand calculation: <span class="arithmatex">\( 0.050 \times 9.81 \times 0.150 = 0.0736 \)</span> N·m, which is 82% of the 0.09 N·m limit, so PASS.</p>
+<p><strong>Step 2: Ask.</strong> Send the prompt.</p>
+<p><strong>Step 3: Check.</strong> Read the table first. It should show 0.050 kg and 0.150 m. Read the steps for the formula and the units. Compare the last line with 0.0736. A reply of "0.0736 N·m, PASS" matches. A reply of "0.736 N·m, FAIL" is ten times too large, and the steps will show where the decimal moved. Ask the assistant to recheck only that step, and verify it yourself.</p>
+<p><strong>Step 4: Measure.</strong> On the bench, weigh the pod and the link, measure the length, and hold the pod on the real arm. <a href="../05-verifying-ai-output/">Chapter 5</a> covers a full routine for checking answers.</p>
+<p><strong>Step 5: Explain.</strong> If the real arm sags or the servo runs hot at a load the calculation allowed, trace the gap to an assumption: link mass, friction, or the servo's real torque.</p>
+<p>The last simulation gives you eight altered prompts and asks which part of the prompt each one weakens.</p>
+<h4 id="diagram-prompt-element-diagnoser">Diagram: Prompt Element Diagnoser<a class="headerlink" href="#diagram-prompt-element-diagnoser" title="Permanent link">&para;</a></h4>
+<details>
+<summary>Prompt Element Diagnoser</summary>
+<p>Type: microsim
+<strong>sim-id:</strong> prompt-element-diagnoser<br/>
+<strong>Library:</strong> p5.js<br/>
+<strong>Status:</strong> Specified<br/>
+<strong>Bloom Level:</strong> Analyze<br/>
+<strong>Bloom Verb:</strong> differentiate<br/>
+<strong>Learning Objective:</strong> The learner will differentiate the ten parts of a prompt by naming which part is weakened or missing in each of 8 altered prompts, with at least 7 of the 8 correct.</p>
+<p><strong>Prerequisites:</strong> prompt, prompt goal statement, givens in a prompt, units in a prompt, assumptions in a prompt, constraints in a prompt, output format request, audience and level setting, role prompting, worked example in a prompt, step-by-step request (all defined in the section "Prompt" and its subsections above).</p>
+<p><strong>Evidence of Mastery:</strong> For each of the 8 altered prompts the learner commits one of ten part names before the answer is shown. A choice is correct when it matches the Part column in Content. Mastery is 7 of 8 correct on the first commit. Reading the "what the assistant must guess" text after a choice is feedback and not evidence.</p>
+<p><strong>Misconceptions:</strong> (1) Any detail added to a prompt improves it. (2) Units can be left to the assistant. (3) If the goal is clear, the other parts do not matter. (4) A requirement and a constraint are the same prompt part.</p>
+<p><strong>Instructional Rationale:</strong> Analyze-level differentiation means telling similar things apart by their function. Each altered prompt differs from the base prompt in exactly one line, so the learner must find the changed line and say what job it did, which is the skill of reading a prompt critically.</p>
+<p><strong>Content:</strong></p>
+<p>The base prompt (shown to the learner, unaltered, before the first item) is the 11-line prompt written out in the chapter section "Assembling the Prompt":</p>
+<ul>
+<li>Role: Act as a patient mechanical engineering tutor.</li>
+<li>Audience: I am a first-year engineering student who has not taken statics. Define any term you use.</li>
+<li>Goal: Calculate the torque the shoulder servo must supply to hold a sensor pod with the arm horizontal, and say whether it meets my requirement.</li>
+<li>Givens: pod mass 50 g; link length 150 mm, with the pod at the end; servo stall torque 0.18 N·m (from the data sheet, which I will confirm).</li>
+<li>Assumptions: the link has no mass; the arm is held still; the weight of the pod acts at the end of the link.</li>
+<li>Requirement: the required torque must be at most half the stall torque.</li>
+<li>Constraint: I cannot change the servo.</li>
+<li>Units: Use SI units. Convert grams to kilograms and millimeters to meters, and show the unit in every step.</li>
+<li>Method: Work step by step. Name the formula before you use it.</li>
+<li>Example: For a different case, a 20 g marker at 150 mm needs 0.020 kg × 9.81 m/s² × 0.150 m = 0.029 N·m.</li>
+<li>Format: A table of the givens in SI units, then the numbered steps, then one last line that reads "Result: <value> N·m, PASS or FAIL".</li>
+</ul>
+<p>The ten part names offered as choices: Role Prompting, Audience and Level Setting, Prompt Goal Statement, Givens in a Prompt, Assumptions in a Prompt, Constraints in a Prompt, Units in a Prompt, Step-by-Step Request, Worked Example in a Prompt, Output Format Request. Requirement and Constraint lines both belong to "Constraints in a Prompt".</p>
+<p>The 8 altered prompts, in this fixed order. Each is the base prompt with the one change shown, and all other lines unchanged.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>The change</th>
+<th>Part</th>
+<th>What the assistant must guess (shown as feedback)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Givens line replaced by "Givens: a small pod on a short link; the servo is fairly strong."</td>
+<td>Givens in a Prompt</td>
+<td>It must invent a mass, a length, and a stall torque, so its answer solves a different problem.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Units line replaced by "Units: whatever is convenient."</td>
+<td>Units in a Prompt</td>
+<td>It may answer in N·mm or lbf·in, or read 50 as kilograms, which gives 73.6 N·m instead of 0.074 N·m.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Goal line replaced by "Goal: tell me about torque on a robot arm."</td>
+<td>Prompt Goal Statement</td>
+<td>It must choose a deliverable, so it may write an essay and give no number to check.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Assumptions line removed.</td>
+<td>Assumptions in a Prompt</td>
+<td>It may add a link mass or a motion without saying so, which changes the answer from 0.074 N·m.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Constraint line "I cannot change the servo." removed.</td>
+<td>Constraints in a Prompt</td>
+<td>It may solve a failure by recommending a bigger servo, which the equipment does not allow.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Format line replaced by "Format: answer however you like."</td>
+<td>Output Format Request</td>
+<td>It may write a long paragraph with the number buried in it, which is slow to check.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Audience line replaced by "Audience: an experienced engineer; skip the basics."</td>
+<td>Audience and Level Setting</td>
+<td>It may use terms like "moment arm" with no definition, so a first-year reader cannot check them.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Method line replaced by "Method: give only the final answer."</td>
+<td>Step-by-Step Request</td>
+<td>It shows no working, so a wrong step cannot be found and only the last number can be checked.</td>
+</tr>
+</tbody>
+</table>
+<p>The Role and Example parts are never altered, so they appear only as wrong choices.</p>
+<p><strong>Provenance:</strong> The base prompt is the one in the chapter section "Assembling the Prompt". The values (50 g, 150 mm, 0.18 N·m, 20 g marker, 0.029 N·m) are the chapter's illustrative values and come from Chapter 1 and this chapter's worked examples. The sim labels them "illustrative".</p>
+<p><strong>Rules:</strong> Each altered prompt has exactly one answer, as in the Part column. A choice is correct when it equals that column. The score counts correct first commits only. There is no partial credit.</p>
+<p><strong>Learner Activity:</strong></p>
+<ol>
+<li>The learner reads the base prompt, then sees altered prompt 1 with the changed line highlighted as "changed".</li>
+<li>The learner chooses one of the ten part names for the changed line and presses Commit.</li>
+<li>The sim reveals whether the choice is correct and shows the "what the assistant must guess" sentence.</li>
+<li>This repeats for prompts 2 to 8. A summary shows the count correct, and each missed item with its correct part name and feedback sentence.</li>
+</ol>
+<p><strong>Feedback:</strong> Eight altered prompts, fixed order, one attempt each. Correct: "Correct: <part>. <What the assistant must guess>". Incorrect: "Not quite: this is <part>. <What the assistant must guess>". A running count "Correct: n of 8" is shown. The summary says "Mastery reached" when the count is 7 or more, and otherwise lists the ten parts again with "Review these and try again". Trying again restarts at prompt 1.</p>
+<p><strong>Starting State:</strong> The base prompt with its eleven lines, and a button to begin with altered prompt 1.</p>
+<p><strong>Chapter Anchors:</strong> The prompt has ten parts (eleven lines, because requirement and constraint are two lines of one part). The base prompt text, the 20 g marker example (0.029 N·m), and the 73.6 N·m versus 0.074 N·m unit mistake match the chapter.</p>
+</details>
+<h2 id="key-takeaways">Key Takeaways<a class="headerlink" href="#key-takeaways" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Structured problem solving</strong> is a written sequence: restate, list givens and unknowns, state assumptions, state requirements and constraints, decompose, sketch, calculate and check, then judge.</li>
+<li><strong>Givens and unknowns</strong>: write each given as a symbol, number, unit, and source. The unknown is a quantity, never a yes-or-no question.</li>
+<li>An <strong>engineering assumption</strong> must be written down, have a known direction of error, and have a test. Be most careful with assumptions that make the design look easier.</li>
+<li>A <strong>requirement</strong> is measurable and testable. A <strong>constraint</strong> limits the choices you may make. A requirement describes the result, and a constraint tells you which knobs you may turn.</li>
+<li><strong>Problem decomposition</strong> splits a task into subproblems small enough to estimate and check, with a dependency order.</li>
+<li>An <strong>engineering sketch</strong> shows geometry, force directions, dimensions, and the unknown. It catches errors such as using the link length where the horizontal distance belongs.</li>
+<li><strong>Engineering judgment</strong> decides what a number means when it sits close to a limit, using the uncertainty of each input.</li>
+<li>A <strong>prompt</strong> is the only information the assistant has about your situation, so write your problem card into it.</li>
+<li>Give the assistant a <strong>prompt goal statement</strong>, <strong>givens in a prompt</strong>, <strong>units in a prompt</strong>, <strong>assumptions in a prompt</strong>, and <strong>constraints in a prompt</strong>.</li>
+<li>Shape the reply with an <strong>output format request</strong>, <strong>audience and level setting</strong>, and, where useful, <strong>role prompting</strong>, a <strong>worked example in a prompt</strong>, and a <strong>step-by-step request</strong>.</li>
+<li>Predict first with a hand calculation, then compare the reply with it.</li>
+</ul>
+<div class="admonition mascot-celebration">
+<p class="admonition-title">You Can Frame a Problem and Prompt It</p>
+<p><img alt="Gage celebrating" class="mascot-admonition-img" src="../../img/mascot/celebration.png" />
+You can now turn a vague task such as "make the arm lift the pod" into a problem card with givens, unknowns, assumptions, requirements, and constraints, and then into a prompt whose answer you can check against your own 0.074 N·m. That is the skill every later chapter relies on.</p>
+</div>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../02-how-ai-assistants-work/" class="md-footer__link md-footer__link--prev" aria-label="Previous: 2. How AI Assistants Work and Where They Fail">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                2. How AI Assistants Work and Where They Fail
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../04-context-privacy-iteration/" class="md-footer__link md-footer__link--next" aria-label="Next: 4. Context, Privacy, and Prompt Iteration">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                4. Context, Privacy, and Prompt Iteration
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Dan McCreary. Licensed under <a href="license/">CC BY-NC-SA 4.0</a> for non-commercial use.
+    </div>
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.copy", "content.action.edit", "navigation.expand", "navigation.path", "navigation.prune", "navigation.indexes", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "search.share"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../js/katex.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+      
+    
+  </body>
+</html>

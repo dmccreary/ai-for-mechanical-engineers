@@ -1,0 +1,1394 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="An interactive intelligent textbook that teaches first-year mechanical engineering students to use AI to think, check, and design like better engineers.">
+      
+      
+        <meta name="author" content="Dan McCreary">
+      
+      
+        <link rel="canonical" href="https://dmccreary.github.io/ai-for-mechanical-engineers/references/">
+      
+      
+        <link rel="prev" href="../sims/graph-viewer/">
+      
+      
+        <link rel="next" href="../license/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../img/favicon.ico">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>References - AI for Mechanical Engineers</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../css/extra.css">
+    
+      <link rel="stylesheet" href="../css/mascot.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#references" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="AI for Mechanical Engineers" class="md-header__button md-logo" aria-label="AI for Mechanical Engineers" data-md-component="logo">
+      
+  <img src="../img/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            AI for Mechanical Engineers
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              References
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="orange"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="orange"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Share" aria-label="Share" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/dmccreary/ai-for-mechanical-engineers" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub Repo
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="AI for Mechanical Engineers" class="md-nav__button md-logo" aria-label="AI for Mechanical Engineers" data-md-component="logo">
+      
+  <img src="../img/logo.png" alt="logo">
+
+    </a>
+    AI for Mechanical Engineers
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/dmccreary/ai-for-mechanical-engineers" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub Repo
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../course-description/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Course Description
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../chapters/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapters
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../learning-graph/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Learning Graph
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../sims/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MicroSims
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    References
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    References
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#companion-textbooks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Companion Textbooks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Python
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#micropython-and-electronics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MicroPython and Electronics
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#robot-arms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Robot Arms
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3d-printing-cad-and-design" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3D Printing, CAD, and Design
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../license/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    License
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../contact/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contact
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#companion-textbooks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Companion Textbooks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Python
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#micropython-and-electronics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MicroPython and Electronics
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#robot-arms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Robot Arms
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3d-printing-cad-and-design" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3D Printing, CAD, and Design
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/dmccreary/ai-for-mechanical-engineers/blob/main/docs/references.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="references">References<a class="headerlink" href="#references" title="Permanent link">&para;</a></h1>
+<h2 id="companion-textbooks">Companion Textbooks<a class="headerlink" href="#companion-textbooks" title="Permanent link">&para;</a></h2>
+<p>This course uses four of the author's intelligent textbooks. This book does not
+repeat what they already explain. You will find a short recap and a link there,
+followed by what is specific to using and checking AI.</p>
+<table>
+<thead>
+<tr>
+<th>Textbook</th>
+<th>We use it for</th>
+<th>Written for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>McCreary, Dan. <a href="https://dmccreary.github.io/learning-python/"><em>Learning Python</em></a></td>
+<td>Python fundamentals</td>
+<td>Elementary and middle school students</td>
+</tr>
+<tr>
+<td>McCreary, Dan. <a href="https://dmccreary.github.io/learning-micropython/"><em>Learning MicroPython</em></a></td>
+<td>Programming the Pico, electronics, sensors, motors</td>
+<td>Grades 5-12 and adult beginners</td>
+</tr>
+<tr>
+<td>McCreary, Dan. <a href="https://dmccreary.github.io/robot-arm/"><em>Controlling a Robot Arm</em></a></td>
+<td>Robot arms, kinematics, safety, AI agents on hardware</td>
+<td>Ages 12 and up who know Python</td>
+</tr>
+<tr>
+<td>McCreary, Dan. <a href="https://dmccreary.github.io/3d-printing-course/"><em>3D Printing Course</em></a></td>
+<td>3D printing, CAD, materials, design, measurement</td>
+<td>High school students earning college credit</td>
+</tr>
+</tbody>
+</table>
+<p>Several of these start at a younger level than this course. Use them for the
+mechanics of a topic, and expect this course to ask more of your calculations
+and verification.</p>
+<div class="admonition warning">
+<p class="admonition-title">Before you run companion code on our lab boards</p>
+<p>Our lab has both the original Pico and the Pico 2 W. Some examples were
+written for the original Pico only.</p>
+<ul>
+<li><strong>Ultrasonic sensor:</strong> a classic HC-SR04 powered from 5 V sends a 5 V echo
+  signal. Always put a voltage divider between echo and the Pico pin, even
+  where a lab shows a direct wire.</li>
+<li><strong>Onboard LED:</strong> use <code>Pin("LED", Pin.OUT)</code>. Code that uses <code>Pin(25)</code> does
+  not light the LED on a Pico 2 W.</li>
+<li><strong>Buttons:</strong> wire the button to ground and use <code>Pin.PULL_UP</code>. Some Pico 2
+  family chips can misread inputs that use <code>Pin.PULL_DOWN</code>.</li>
+<li><strong>Motors and servos:</strong> power them from a separate supply that shares ground
+  with the Pico.</li>
+</ul>
+</div>
+<h2 id="python">Python<a class="headerlink" href="#python" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Read</th>
+<th>Try</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Installing and running Python</td>
+<td><a href="https://dmccreary.github.io/learning-python/running-python/">Running Python</a>, <a href="https://dmccreary.github.io/learning-python/chapters/28-python-dev-tools/">development tools</a></td>
+<td>&mdash;</td>
+</tr>
+<tr>
+<td>Variables and numbers</td>
+<td><a href="https://dmccreary.github.io/learning-python/chapters/03-variables-and-numbers/">Variables and numbers</a></td>
+<td><a href="https://dmccreary.github.io/learning-python/sims/variable-memory-model/">Variable Memory Model</a></td>
+</tr>
+<tr>
+<td>Decisions and loops</td>
+<td><a href="https://dmccreary.github.io/learning-python/chapters/09-decisions-if-else/">if and else</a>, <a href="https://dmccreary.github.io/learning-python/chapters/07-for-loops-and-shapes/">for loops</a>, <a href="https://dmccreary.github.io/learning-python/chapters/10-while-loops-and-animation/">while loops</a></td>
+<td><a href="https://dmccreary.github.io/learning-python/sims/code-stepper/">Code Stepper</a></td>
+</tr>
+<tr>
+<td>Functions and modules</td>
+<td><a href="https://dmccreary.github.io/learning-python/chapters/04-functions-and-objects/">Functions</a>, <a href="https://dmccreary.github.io/learning-python/chapters/17-modules-and-random/">modules</a></td>
+<td><a href="https://dmccreary.github.io/learning-python/sims/function-call-flow/">Function Call Flow</a></td>
+</tr>
+<tr>
+<td>Lists</td>
+<td><a href="https://dmccreary.github.io/learning-python/chapters/15-lists-basics/">List basics</a></td>
+<td><a href="https://dmccreary.github.io/learning-python/sims/list-index-explorer/">List Index Explorer</a></td>
+</tr>
+<tr>
+<td>Errors and debugging</td>
+<td><a href="https://dmccreary.github.io/learning-python/chapters/23-error-handling-debugging/#reading-a-traceback">Reading a traceback</a></td>
+<td>&mdash;</td>
+</tr>
+<tr>
+<td>Saving data to CSV files</td>
+<td><a href="https://dmccreary.github.io/learning-python/chapters/26-file-input-output/#csv-files">CSV files</a></td>
+<td>&mdash;</td>
+</tr>
+<tr>
+<td>Plotting measurements</td>
+<td><a href="https://dmccreary.github.io/learning-python/chapters/32-data-visualization-matplotlib/">Plotting with matplotlib</a></td>
+<td>&mdash;</td>
+</tr>
+<tr>
+<td>Thonny as a Python editor</td>
+<td><a href="https://dmccreary.github.io/learning-python/chapters/28-python-dev-tools/#thonny-best-for-beginners">Thonny, best for beginners</a></td>
+<td>&mdash;</td>
+</tr>
+<tr>
+<td>Printing and comments</td>
+<td><a href="https://dmccreary.github.io/learning-python/chapters/01-welcome-to-python/#your-first-python-line-print">Your first Python line</a>, <a href="https://dmccreary.github.io/learning-python/chapters/01-welcome-to-python/#writing-comments-with">writing comments</a></td>
+<td>&mdash;</td>
+</tr>
+<tr>
+<td>Naming variables, integers, and floats</td>
+<td><a href="https://dmccreary.github.io/learning-python/chapters/03-variables-and-numbers/#naming-your-variables">Naming your variables</a>, <a href="https://dmccreary.github.io/learning-python/chapters/03-variables-and-numbers/#integers-whole-numbers">integers</a>, <a href="https://dmccreary.github.io/learning-python/chapters/03-variables-and-numbers/#floats-decimal-numbers">floats</a>, <a href="https://dmccreary.github.io/learning-python/chapters/03-variables-and-numbers/#what-type-tells-you">what type tells you</a></td>
+<td><a href="https://dmccreary.github.io/learning-python/sims/variable-memory-model/">Variable Memory Model</a></td>
+</tr>
+<tr>
+<td>Comparisons and if blocks</td>
+<td><a href="https://dmccreary.github.io/learning-python/chapters/09-decisions-if-else/#the-ifelse-block">The if/else block</a>, <a href="https://dmccreary.github.io/learning-python/chapters/09-decisions-if-else/#comparison-operators">comparison operators</a></td>
+<td><a href="https://dmccreary.github.io/learning-python/sims/code-stepper/">Code Stepper</a></td>
+</tr>
+<tr>
+<td>Loops: for, range, and while</td>
+<td><a href="https://dmccreary.github.io/learning-python/chapters/07-for-loops-and-shapes/#the-for-loop">The for loop</a>, <a href="https://dmccreary.github.io/learning-python/chapters/07-for-loops-and-shapes/#understanding-range">range</a>, <a href="https://dmccreary.github.io/learning-python/chapters/10-while-loops-and-animation/#the-while-loop">the while loop</a>, <a href="https://dmccreary.github.io/learning-python/chapters/10-while-loops-and-animation/#infinite-loops-to-avoid">infinite loops</a></td>
+<td><a href="https://dmccreary.github.io/learning-python/sims/code-stepper/">Code Stepper</a></td>
+</tr>
+<tr>
+<td>Defining functions, return values, and docstrings</td>
+<td><a href="https://dmccreary.github.io/learning-python/chapters/04-functions-and-objects/#defining-a-function-with-def">Defining a function</a>, <a href="https://dmccreary.github.io/learning-python/chapters/04-functions-and-objects/#the-return-statement">return</a>, <a href="https://dmccreary.github.io/learning-python/chapters/04-functions-and-objects/#docstrings">docstrings</a></td>
+<td><a href="https://dmccreary.github.io/learning-python/sims/function-call-flow/">Function Call Flow</a></td>
+</tr>
+<tr>
+<td>List indexing</td>
+<td><a href="https://dmccreary.github.io/learning-python/chapters/15-lists-basics/#list-indexing">List indexing</a></td>
+<td><a href="https://dmccreary.github.io/learning-python/sims/list-index-explorer/">List Index Explorer</a></td>
+</tr>
+<tr>
+<td>The import statement</td>
+<td><a href="https://dmccreary.github.io/learning-python/chapters/17-modules-and-random/#the-import-statement">The import statement</a>, <a href="https://dmccreary.github.io/learning-python/chapters/17-modules-and-random/#fromimport-grab-specific-names">from-import</a></td>
+<td>&mdash;</td>
+</tr>
+</tbody>
+</table>
+<h2 id="micropython-and-electronics">MicroPython and Electronics<a class="headerlink" href="#micropython-and-electronics" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Read</th>
+<th>Try</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Setting up Thonny and firmware</td>
+<td><a href="https://dmccreary.github.io/learning-micropython/chapters/03-micropython-environment/#setting-up-thonny-ide">Thonny</a>, <a href="https://dmccreary.github.io/learning-micropython/chapters/03-micropython-environment/#flashing-the-micropython-firmware">firmware</a></td>
+<td><a href="https://dmccreary.github.io/learning-micropython/sims/repl-workflow/">REPL Workflow</a></td>
+</tr>
+<tr>
+<td>Pico boards and pins</td>
+<td><a href="https://dmccreary.github.io/learning-micropython/chapters/04-microcontrollers-hardware/#the-raspberry-pi-pico-family">The Pico family</a></td>
+<td><a href="https://dmccreary.github.io/learning-micropython/sims/pico-pinout-explorer/">Pinout Explorer</a></td>
+</tr>
+<tr>
+<td>Voltage limits</td>
+<td><a href="https://dmccreary.github.io/learning-micropython/chapters/04-microcontrollers-hardware/#33-v-vs-5-v-logic-levels">3.3 V and 5 V logic</a></td>
+<td>&mdash;</td>
+</tr>
+<tr>
+<td>Circuits, breadboards, multimeters</td>
+<td><a href="https://dmccreary.github.io/learning-micropython/chapters/05-electronics-fundamentals/">Electronics fundamentals</a></td>
+<td><a href="https://dmccreary.github.io/learning-micropython/sims/breadboard/">Breadboard</a>, <a href="https://dmccreary.github.io/learning-micropython/sims/ohms-law-calculator/">Ohm's Law Calculator</a></td>
+</tr>
+<tr>
+<td>LEDs and buttons</td>
+<td><a href="https://dmccreary.github.io/learning-micropython/chapters/06-digital-io-interrupts/">Digital input and output</a></td>
+<td><a href="https://dmccreary.github.io/learning-micropython/sims/digital-io-explorer/">Digital I/O Explorer</a></td>
+</tr>
+<tr>
+<td>Analog readings and PWM</td>
+<td><a href="https://dmccreary.github.io/learning-micropython/chapters/07-analog-adc-pwm/">ADC and PWM</a></td>
+<td><a href="https://dmccreary.github.io/learning-micropython/sims/adc-potentiometer-explorer/">ADC Explorer</a></td>
+</tr>
+<tr>
+<td>Temperature and distance sensors</td>
+<td><a href="https://dmccreary.github.io/learning-micropython/chapters/09-temp-distance-sensors/">Temperature and distance</a></td>
+<td><a href="https://dmccreary.github.io/learning-micropython/sims/ultrasonic-ranging/">Ultrasonic Ranging</a></td>
+</tr>
+<tr>
+<td>Speed of sound and echo timing (HC-SR04)</td>
+<td><a href="https://dmccreary.github.io/learning-micropython/chapters/09-temp-distance-sensors/#hc-sr04-ultrasonic-distance-sensor">HC-SR04 ultrasonic distance sensor</a></td>
+<td><a href="https://dmccreary.github.io/learning-micropython/sims/ultrasonic-ranging/">Ultrasonic Ranging</a></td>
+</tr>
+<tr>
+<td>Accelerometers</td>
+<td><a href="https://dmccreary.github.io/learning-micropython/chapters/10-motion-light-sensors/#accelerometers-sensing-motion-and-tilt">Motion sensing</a></td>
+<td><a href="https://dmccreary.github.io/learning-micropython/sims/accelerometer-axes/">Accelerometer Axes</a></td>
+</tr>
+<tr>
+<td>DC and servo motors</td>
+<td><a href="https://dmccreary.github.io/learning-micropython/chapters/12-motors-servos-steppers/">Motors and servos</a></td>
+<td><a href="https://dmccreary.github.io/learning-micropython/sims/servo-pwm-explorer/">Servo PWM Explorer</a></td>
+</tr>
+<tr>
+<td>Timing without blocking</td>
+<td><a href="https://dmccreary.github.io/learning-micropython/chapters/20-timers-multicore/">Timers</a></td>
+<td><a href="https://dmccreary.github.io/learning-micropython/sims/blocking-vs-nonblocking/">Blocking vs Non-Blocking</a></td>
+</tr>
+<tr>
+<td>Wi-Fi (Pico 2 W)</td>
+<td><a href="https://dmccreary.github.io/learning-micropython/chapters/19-wireless-iot/">Wireless and IoT</a></td>
+<td>&mdash;</td>
+</tr>
+<tr>
+<td>Hardware debugging</td>
+<td><a href="https://dmccreary.github.io/learning-micropython/chapters/21-file-systems-debugging/#debugging-strategy-finding-bugs-systematically">Finding bugs systematically</a></td>
+<td>&mdash;</td>
+</tr>
+<tr>
+<td>Pasting an error message and code into an assistant</td>
+<td><a href="https://dmccreary.github.io/learning-micropython/chapters/22-advanced-hardware-ai/#debugging-with-ai">Debugging with AI</a></td>
+<td>&mdash;</td>
+</tr>
+<tr>
+<td>AI-assisted coding on hardware</td>
+<td><a href="https://dmccreary.github.io/learning-micropython/chapters/22-advanced-hardware-ai/#ai-assisted-coding-a-new-kind-of-partner">AI as a coding partner</a></td>
+<td><a href="https://dmccreary.github.io/learning-micropython/sims/prompt-engineering-workshop/">Prompt Engineering Workshop</a></td>
+</tr>
+<tr>
+<td>Prompt basics for hardware code</td>
+<td><a href="https://dmccreary.github.io/learning-micropython/chapters/22-advanced-hardware-ai/#prompt-engineering-basics">Prompt engineering basics</a></td>
+<td><a href="https://dmccreary.github.io/learning-micropython/sims/prompt-engineering-workshop/">Prompt Engineering Workshop</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="robot-arms">Robot Arms<a class="headerlink" href="#robot-arms" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Read</th>
+<th>Try</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Parts of a robot arm</td>
+<td><a href="https://dmccreary.github.io/robot-arm/chapters/02-anatomy-of-a-robot-arm/">Anatomy of a robot arm</a></td>
+<td><a href="https://dmccreary.github.io/robot-arm/sims/robot-arm-part-identifier/">Part Identifier</a></td>
+</tr>
+<tr>
+<td>Degrees of freedom and reach</td>
+<td><a href="https://dmccreary.github.io/robot-arm/chapters/02-anatomy-of-a-robot-arm/#degrees-of-freedom">Degrees of freedom</a></td>
+<td><a href="https://dmccreary.github.io/robot-arm/sims/degrees-of-freedom-counter/">DOF Counter</a>, <a href="https://dmccreary.github.io/robot-arm/sims/two-link-workspace-explorer/">Two-Link Workspace</a></td>
+</tr>
+<tr>
+<td>Accuracy and repeatability</td>
+<td><a href="https://dmccreary.github.io/robot-arm/chapters/02-anatomy-of-a-robot-arm/#specifications-payload-repeatability-and-accuracy">Arm specifications</a></td>
+<td><a href="https://dmccreary.github.io/robot-arm/sims/accuracy-repeatability-targets/">Accuracy Targets</a></td>
+</tr>
+<tr>
+<td>Motor power and fusing</td>
+<td><a href="https://dmccreary.github.io/robot-arm/chapters/03-electricity-power-and-safety/">Electricity, power, and safety</a></td>
+<td><a href="https://dmccreary.github.io/robot-arm/sims/power-budget-sizer/">Power Budget Sizer</a></td>
+</tr>
+<tr>
+<td>Robot safety and emergency stops</td>
+<td><a href="https://dmccreary.github.io/robot-arm/chapters/03-electricity-power-and-safety/#robot-safety">Robot safety</a>, <a href="https://dmccreary.github.io/robot-arm/chapters/03-electricity-power-and-safety/#emergency-stop">emergency stop</a></td>
+<td><a href="https://dmccreary.github.io/robot-arm/sims/workcell-hazard-spotter/">Hazard Spotter</a></td>
+</tr>
+<tr>
+<td>Torque, gears, and servos</td>
+<td><a href="https://dmccreary.github.io/robot-arm/chapters/05-actuators-and-sensors/#gears-and-torque">Gears and torque</a>, <a href="https://dmccreary.github.io/robot-arm/chapters/05-actuators-and-sensors/#servo-motors">servo motors</a></td>
+<td><a href="https://dmccreary.github.io/robot-arm/sims/gear-ratio-explorer/">Gear Ratio Explorer</a>, <a href="https://dmccreary.github.io/robot-arm/sims/joint-limit-chooser/">Joint Limit Chooser</a></td>
+</tr>
+<tr>
+<td>Smooth motion</td>
+<td><a href="https://dmccreary.github.io/robot-arm/chapters/11-moving-the-arm/">Moving the arm</a></td>
+<td><a href="https://dmccreary.github.io/robot-arm/sims/trapezoid-profile-calculator/">Motion Profile Calculator</a></td>
+</tr>
+<tr>
+<td>Forward and inverse kinematics</td>
+<td><a href="https://dmccreary.github.io/robot-arm/chapters/12-kinematics/#forward-kinematics">Forward kinematics</a>, <a href="https://dmccreary.github.io/robot-arm/chapters/12-kinematics/#inverse-kinematics">inverse kinematics</a></td>
+<td><a href="https://dmccreary.github.io/robot-arm/sims/ik-target-classifier/">Target Classifier</a></td>
+</tr>
+<tr>
+<td>AI agents that move hardware</td>
+<td><a href="https://dmccreary.github.io/robot-arm/chapters/15-agents-and-openclaw-skills/#language-models-and-agents">Agents and tools</a>, <a href="https://dmccreary.github.io/robot-arm/chapters/17-agent-safety-and-evaluation/#layers-of-safety">layers of safety</a></td>
+<td><a href="https://dmccreary.github.io/robot-arm/sims/plan-checker/">Plan Checker</a></td>
+</tr>
+<tr>
+<td>Our two lab arms: Feetech and Hiwonder kits</td>
+<td><a href="https://dmccreary.github.io/robot-arm/appendices/hiwonder/#the-two-kits-side-by-side">The Hiwonder SO-ARM101 kit</a></td>
+<td><a href="https://dmccreary.github.io/robot-arm/appendices/hiwonder/#the-two-kits-side-by-side">Side-by-side MicroSim</a></td>
+</tr>
+<tr>
+<td>Mixing power supplies between arms</td>
+<td><a href="https://dmccreary.github.io/robot-arm/appendices/hiwonder/#power-the-difference-that-can-destroy-a-servo">Power: the difference that can destroy a servo</a></td>
+<td>&mdash;</td>
+</tr>
+<tr>
+<td>Practice labs before a full arm</td>
+<td><a href="https://dmccreary.github.io/robot-arm/labs/">Hands-on labs (in development)</a></td>
+<td>&mdash;</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3d-printing-cad-and-design">3D Printing, CAD, and Design<a class="headerlink" href="#3d-printing-cad-and-design" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Read</th>
+<th>Try</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Engineering design process</td>
+<td><a href="https://dmccreary.github.io/3d-printing-course/chapters/03-engineering-design-process/#why-engineers-need-a-process">The design process</a>, <a href="https://dmccreary.github.io/3d-printing-course/chapters/03-engineering-design-process/#the-iteration-cycle">the iteration cycle</a></td>
+<td><a href="https://dmccreary.github.io/3d-printing-course/sims/iteration-cycle-simulator/">Iteration Cycle Simulator</a></td>
+</tr>
+<tr>
+<td>Defining a problem</td>
+<td><a href="https://dmccreary.github.io/3d-printing-course/chapters/03-engineering-design-process/#step-1-define-the-problem">Step 1: Define the problem</a></td>
+<td>&mdash;</td>
+</tr>
+<tr>
+<td>Requirements, desires, and specifications</td>
+<td><a href="https://dmccreary.github.io/3d-printing-course/chapters/03-engineering-design-process/#step-4-design-specifications">Design specifications</a></td>
+<td>&mdash;</td>
+</tr>
+<tr>
+<td>Ideation and sketching</td>
+<td><a href="https://dmccreary.github.io/3d-printing-course/chapters/03-engineering-design-process/#step-3-ideation-and-sketching">Ideation and sketching</a></td>
+<td><a href="https://dmccreary.github.io/3d-printing-course/sims/ideation-sketch-canvas/">Ideation Sketch Canvas</a></td>
+</tr>
+<tr>
+<td>Choosing between concepts</td>
+<td><a href="https://dmccreary.github.io/3d-printing-course/chapters/03-engineering-design-process/#step-5-concept-selection">Concept selection</a></td>
+<td><a href="https://dmccreary.github.io/3d-printing-course/sims/concept-selection-matrix/">Decision Matrix</a></td>
+</tr>
+<tr>
+<td>Prototyping and testing</td>
+<td><a href="https://dmccreary.github.io/3d-printing-course/chapters/03-engineering-design-process/#step-6-prototyping">Prototyping</a>, <a href="https://dmccreary.github.io/3d-printing-course/chapters/03-engineering-design-process/#testing-and-validation">testing and validation</a></td>
+<td>&mdash;</td>
+</tr>
+<tr>
+<td>Engineering notebook</td>
+<td><a href="https://dmccreary.github.io/3d-printing-course/chapters/03-engineering-design-process/#the-engineering-notebook">The engineering notebook</a></td>
+<td><a href="https://dmccreary.github.io/3d-printing-course/sims/notebook-page-anatomy/">Notebook Page Anatomy</a></td>
+</tr>
+<tr>
+<td>Computer-aided design</td>
+<td><a href="https://dmccreary.github.io/3d-printing-course/chapters/04-cad-and-modeling/">CAD and modeling</a>, <a href="https://dmccreary.github.io/3d-printing-course/chapters/04-cad-and-modeling/#parametric-modeling">parametric modeling</a></td>
+<td><a href="https://dmccreary.github.io/3d-printing-course/sims/sketch-constraint-explorer/">Sketch Constraint States</a></td>
+</tr>
+<tr>
+<td>AI inside CAD tools</td>
+<td><a href="https://dmccreary.github.io/3d-printing-course/chapters/04-cad-and-modeling/#ai-assisted-cad">AI-assisted CAD</a></td>
+<td>&mdash;</td>
+</tr>
+<tr>
+<td>Material properties and data sheets</td>
+<td><a href="https://dmccreary.github.io/3d-printing-course/chapters/06-materials-science/#mechanical-properties-that-matter">Mechanical properties</a>, <a href="https://dmccreary.github.io/3d-printing-course/chapters/06-materials-science/#reading-a-material-data-sheet">reading a data sheet</a></td>
+<td><a href="https://dmccreary.github.io/3d-printing-course/sims/material-data-sheet-explorer/">Material Data Sheet Explorer</a></td>
+</tr>
+<tr>
+<td>File formats and meshes</td>
+<td><a href="https://dmccreary.github.io/3d-printing-course/chapters/05-file-formats-and-mesh/">File formats and mesh</a></td>
+<td>&mdash;</td>
+</tr>
+<tr>
+<td>Slicing and printer settings</td>
+<td><a href="https://dmccreary.github.io/3d-printing-course/chapters/07-slicing-and-toolpaths/">Slicing and toolpaths</a></td>
+<td><a href="https://dmccreary.github.io/3d-printing-course/sims/slicer-pipeline-overview/">Slicer Pipeline Overview</a></td>
+</tr>
+<tr>
+<td>Printer hardware</td>
+<td><a href="https://dmccreary.github.io/3d-printing-course/chapters/08-fdm-printer-hardware/">FDM printer hardware</a></td>
+<td><a href="https://dmccreary.github.io/3d-printing-course/sims/fdm-printer-anatomy-explorer/">Printer Anatomy Explorer</a></td>
+</tr>
+<tr>
+<td>3D printing safety</td>
+<td><a href="https://dmccreary.github.io/3d-printing-course/chapters/09-safety-ethics-sustainability/#workshop-safety-the-foundation-of-every-session">Workshop safety</a></td>
+<td><a href="https://dmccreary.github.io/3d-printing-course/sims/print-session-safety-checklist/">Print Session Safety Checklist</a></td>
+</tr>
+<tr>
+<td>Intellectual property and licenses</td>
+<td><a href="https://dmccreary.github.io/3d-printing-course/chapters/09-safety-ethics-sustainability/#intellectual-property-in-3d-printing">Intellectual property</a>, <a href="https://dmccreary.github.io/3d-printing-course/chapters/09-safety-ethics-sustainability/#open-source-and-creative-commons-licensing">open licensing</a></td>
+<td>&mdash;</td>
+</tr>
+<tr>
+<td>Design for manufacturing</td>
+<td><a href="https://dmccreary.github.io/3d-printing-course/chapters/11-dfam-and-metrology/#what-is-dfam-and-why-does-it-matter">Design for additive manufacturing</a></td>
+<td><a href="https://dmccreary.github.io/3d-printing-course/sims/dfam-rules-explorer/">DfAM Rules Explorer</a></td>
+</tr>
+<tr>
+<td>Tolerances, calipers, and calibration parts</td>
+<td><a href="https://dmccreary.github.io/3d-printing-course/chapters/11-dfam-and-metrology/#wall-thickness-rules-and-hole-tolerances">Hole tolerances</a>, <a href="https://dmccreary.github.io/3d-printing-course/chapters/11-dfam-and-metrology/#measuring-what-you-made-introduction-to-metrology">metrology and calipers</a></td>
+<td><a href="https://dmccreary.github.io/3d-printing-course/sims/calibration-measurement-sim/">Calibration and Measurement</a></td>
+</tr>
+<tr>
+<td>Failed prints</td>
+<td><a href="https://dmccreary.github.io/3d-printing-course/chapters/12-troubleshooting-and-postprocessing/">Troubleshooting and post-processing</a></td>
+<td><a href="https://dmccreary.github.io/3d-printing-course/sims/fdm-failure-diagnosis/">Failure Diagnosis Tree</a></td>
+</tr>
+<tr>
+<td>AI in additive manufacturing</td>
+<td><a href="https://dmccreary.github.io/3d-printing-course/chapters/15-ai-and-machine-learning/">AI and machine learning</a>, <a href="https://dmccreary.github.io/3d-printing-course/chapters/15-ai-and-machine-learning/#ai-hallucination-risks">hallucination risks</a></td>
+<td><a href="https://dmccreary.github.io/3d-printing-course/sims/ai-in-am-pipeline/">AI in AM Pipeline</a></td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../sims/graph-viewer/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Learning Graph Viewer">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Learning Graph Viewer
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../license/" class="md-footer__link md-footer__link--next" aria-label="Next: License">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                License
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Dan McCreary. Licensed under <a href="license/">CC BY-NC-SA 4.0</a> for non-commercial use.
+    </div>
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.code.copy", "content.action.edit", "navigation.expand", "navigation.path", "navigation.prune", "navigation.indexes", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "search.share"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../js/katex.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+      
+    
+  </body>
+</html>

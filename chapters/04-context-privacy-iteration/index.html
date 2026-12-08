@@ -1,0 +1,2729 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="How to choose what an assistant sees, what to keep private, and how to improve a reply one checked revision at a time, using templates, follow-up questions, fresh starts, and comparisons.">
+      
+      
+        <meta name="author" content="Dan McCreary">
+      
+      
+        <link rel="canonical" href="https://dmccreary.github.io/ai-for-mechanical-engineers/chapters/04-context-privacy-iteration/">
+      
+      
+        <link rel="prev" href="../03-framing-problems-prompts/">
+      
+      
+        <link rel="next" href="../05-verifying-ai-output/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../img/favicon.ico">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Context, Privacy, and Prompt Iteration - AI for Mechanical Engineers</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../css/extra.css">
+    
+      <link rel="stylesheet" href="../../css/mascot.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#context-privacy-and-prompt-iteration" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="AI for Mechanical Engineers" class="md-header__button md-logo" aria-label="AI for Mechanical Engineers" data-md-component="logo">
+      
+  <img src="../../img/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            AI for Mechanical Engineers
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Context, Privacy, and Prompt Iteration
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="orange"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="orange"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Share" aria-label="Share" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/dmccreary/ai-for-mechanical-engineers" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub Repo
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="AI for Mechanical Engineers" class="md-nav__button md-logo" aria-label="AI for Mechanical Engineers" data-md-component="logo">
+      
+  <img src="../../img/logo.png" alt="logo">
+
+    </a>
+    AI for Mechanical Engineers
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/dmccreary/ai-for-mechanical-engineers" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub Repo
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../course-description/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Course Description
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapters
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Chapters
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-engineering-units-estimation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Engineering, Units, and Estimation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-how-ai-assistants-work/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. How AI Assistants Work and Where They Fail
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-framing-problems-prompts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Framing Engineering Problems and Writing Prompts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Context, Privacy, and Prompt Iteration
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Context, Privacy, and Prompt Iteration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#concepts-covered" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Concepts Covered
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#prerequisites" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prerequisites
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#context-engineering" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Context Engineering
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Context Engineering">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#attaching-source-documents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Attaching Source Documents
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#device-context-in-a-prompt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Device Context in a Prompt
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#prompt-template" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prompt Template
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#data-privacy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Data Privacy
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Data Privacy">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#confidential-information" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Confidential Information
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#intellectual-property" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Intellectual Property
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-one-minute-privacy-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A One-Minute Privacy Check
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="A One-Minute Privacy Check">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#diagram-privacy-check-sorter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagram: Privacy Check Sorter
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#iterative-refinement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Iterative Refinement
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Iterative Refinement">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#diagram-prompt-revision-stepper" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagram: Prompt Revision Stepper
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#follow-up-question" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Follow-Up Question
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ask-before-answering" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ask Before Answering
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#leading-question-bias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Leading Question Bias
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fresh-conversation-reset" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fresh Conversation Reset
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#prompt-comparison" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prompt Comparison
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#assistant-comparison" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Assistant Comparison
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#choosing-the-next-move" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choosing the Next Move
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Choosing the Next Move">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#diagram-next-move-chooser" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagram: Next Move Chooser
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#key-takeaways" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key Takeaways
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-verifying-ai-output/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Verifying AI Output
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-learning-with-ai-integrity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Learning with AI and Academic Integrity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07-python-fundamentals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Python Fundamentals with Thonny
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08-errors-ai-code-debugging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Errors, AI-Generated Code, and Debugging
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../09-mechanics-models-ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Mechanics Models Checked with AI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../10-pico-micropython/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Raspberry Pi Pico and MicroPython
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../11-electricity-circuit-safety/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Electricity and Circuit Safety
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../12-sensors-actuators/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Sensors, Actuators, and Fault Isolation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../13-measurement-uncertainty/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Measurement, Uncertainty, and Calibration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../14-logging-plotting-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Logging, Plotting, and Comparing Predictions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../15-engineering-design-ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Engineering Design with AI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../16-robot-arms-safe-ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    16. Robot Arms and Safe AI Control
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../17-communication-capstone/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    17. Communicating Results and the Capstone Project
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../learning-graph/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Learning Graph
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../sims/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MicroSims
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../references/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    References
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../license/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    License
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contact/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contact
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#concepts-covered" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Concepts Covered
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#prerequisites" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prerequisites
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#context-engineering" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Context Engineering
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Context Engineering">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#attaching-source-documents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Attaching Source Documents
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#device-context-in-a-prompt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Device Context in a Prompt
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#prompt-template" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prompt Template
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#data-privacy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Data Privacy
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Data Privacy">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#confidential-information" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Confidential Information
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#intellectual-property" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Intellectual Property
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-one-minute-privacy-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A One-Minute Privacy Check
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="A One-Minute Privacy Check">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#diagram-privacy-check-sorter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagram: Privacy Check Sorter
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#iterative-refinement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Iterative Refinement
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Iterative Refinement">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#diagram-prompt-revision-stepper" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagram: Prompt Revision Stepper
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#follow-up-question" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Follow-Up Question
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ask-before-answering" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ask Before Answering
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#leading-question-bias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Leading Question Bias
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fresh-conversation-reset" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fresh Conversation Reset
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#prompt-comparison" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prompt Comparison
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#assistant-comparison" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Assistant Comparison
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#choosing-the-next-move" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choosing the Next Move
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Choosing the Next Move">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#diagram-next-move-chooser" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagram: Next Move Chooser
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#key-takeaways" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key Takeaways
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Chapters
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/dmccreary/ai-for-mechanical-engineers/blob/main/docs/chapters/04-context-privacy-iteration/index.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="context-privacy-and-prompt-iteration">Context, Privacy, and Prompt Iteration<a class="headerlink" href="#context-privacy-and-prompt-iteration" title="Permanent link">&para;</a></h1>
+<h2 id="summary">Summary<a class="headerlink" href="#summary" title="Permanent link">&para;</a></h2>
+<p>This chapter covers how to manage the information an assistant sees: context, source documents, the device being used, follow-up questions, and fresh starts. It also covers leading questions, prompt templates, and comparing assistants, and sets rules for private and confidential information and intellectual property.</p>
+<h2 id="concepts-covered">Concepts Covered<a class="headerlink" href="#concepts-covered" title="Permanent link">&para;</a></h2>
+<p>This chapter covers the following 14 concepts from the learning graph:</p>
+<table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Concept Impact Score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Intellectual Property</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Data Privacy</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Iterative Refinement</td>
+<td>26</td>
+</tr>
+<tr>
+<td>Confidential Information</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Ask Before Answering</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Follow-Up Question</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Fresh Conversation Reset</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Prompt Comparison</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Context Engineering</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Leading Question Bias</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Assistant Comparison</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Device Context in a Prompt</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Attaching Source Documents</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Prompt Template</td>
+<td>5</td>
+</tr>
+</tbody>
+</table>
+<h2 id="prerequisites">Prerequisites<a class="headerlink" href="#prerequisites" title="Permanent link">&para;</a></h2>
+<p>This chapter builds on concepts from:</p>
+<ul>
+<li><a href="../01-engineering-units-estimation/">Chapter 1: Engineering, Units, and Estimation</a></li>
+<li><a href="../02-how-ai-assistants-work/">Chapter 2: How AI Assistants Work and Where They Fail</a></li>
+<li><a href="../03-framing-problems-prompts/">Chapter 3: Framing Engineering Problems and Writing Prompts</a></li>
+</ul>
+<hr />
+<div class="admonition mascot-welcome">
+<p class="admonition-title">Your First Prompt Is a Draft</p>
+<p><img alt="Gage waving welcome" class="mascot-admonition-img" src="../../img/mascot/welcome.png" />
+Good help from an assistant rarely arrives with the first message. It arrives with the second or third, after you have chosen what to show the assistant, what to keep private, and what to change. By the end of this chapter you will own a reusable prompt template, a one-minute privacy check, and a revision routine that tells you when to stop. Trust, then measure!</p>
+</div>
+<p>Two students ask an assistant why a servo twitches when it should hold still. The first types one line, "Why does my servo shake?", and gets a long, generic list of causes. The second names the board and the wiring, pastes the six lines of code that drive the servo, and describes the twitch with a number. Before sending, the second student also deletes the Wi-Fi password that sits in the same file. The second reply is shorter, specific, and testable. It is still only a claim, and the second student knows that, so the next step is a measurement and not an argument.</p>
+<p>Chapter 3 taught you to write one good prompt. This chapter covers everything around it. It answers three questions: what should the assistant see, what must it never see, and what do you do when the first reply is not right? The examples return to the sensor-pod arm from Chapter 3 and add a Pico 2 W driving a servo. Numbers marked illustrative are for practice, and a real project would measure them.</p>
+<h2 id="context-engineering">Context Engineering<a class="headerlink" href="#context-engineering" title="Permanent link">&para;</a></h2>
+<p><strong>Context engineering</strong> is the deliberate choice of what goes into the assistant's context window, in what form, and in what order, so that the assistant has what it needs and nothing that misleads it. Writing the prompt, which Chapter 3 taught, is one part of it. The <a href="../02-how-ai-assistants-work/#context-window">context window</a> holds more than your message, and you control some of its parts better than others.</p>
+<table>
+<thead>
+<tr>
+<th>Part of the context</th>
+<th>Who sets it</th>
+<th>Your lever</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>System instructions</td>
+<td>The product's maker</td>
+<td>None. Assume they exist and use up tokens</td>
+</tr>
+<tr>
+<td>Saved memory, if the product has it and it is on</td>
+<td>Earlier chats</td>
+<td>View, edit, or switch it off in settings</td>
+</tr>
+<tr>
+<td>The conversation so far</td>
+<td>You and the assistant</td>
+<td>Correct it, restate key facts, or start a new conversation</td>
+</tr>
+<tr>
+<td>Attached documents</td>
+<td>You</td>
+<td>Choose which document and which part of it</td>
+</tr>
+<tr>
+<td>Your message</td>
+<td>You</td>
+<td>The prompt-writing skills of Chapter 3</td>
+</tr>
+</tbody>
+</table>
+<p>Every item you add costs tokens and competes for attention, so test each one with three questions. Is it <em>relevant</em>, so that the answer would change without it? Is it <em>correct</em>, meaning you have checked it? Is it <em>allowed</em>, meaning it is safe to send? The third question gets its own sections below. Put the goal and the key givens where the model uses them most reliably, at the start and the end of the input, as Chapter 2 noted, and leave the rest out.</p>
+<p><strong>Worked example.</strong> The team wants help reading the servo's data sheet. They use the 8,000-token window from Chapter 2 so the arithmetic stays easy. The conversation so far holds 3,000 tokens, the hidden system instructions use 500, the question is 100, and the team wants room for an 800-token reply.</p>
+<p><strong>Step 1: Price the whole data sheet.</strong> It has 4,500 words, which is 4,500 / 0.75 = 6,000 tokens. The total is 500 + 3,000 + 6,000 + 100 + 800 = 10,400 tokens, which is 2,400 over the window. The product would drop the oldest messages or refuse the request.</p>
+<p><strong>Step 2: Price the excerpt.</strong> The torque table is 150 words, or 150 / 0.75 = 200 tokens. The total is 500 + 3,000 + 200 + 100 + 800 = 4,600 tokens, with 3,400 to spare.</p>
+<p><strong>Step 3: Check the excerpt.</strong> Real windows are larger than 8,000 tokens, so size alone is rarely the problem. The excerpt still wins, because the model has less to search and you have less to check. Copy the table's title, units, and test conditions along with the numbers. A stall torque listed without its supply voltage can mislead, and the data sheet says which voltage applies.</p>
+<h3 id="attaching-source-documents">Attaching Source Documents<a class="headerlink" href="#attaching-source-documents" title="Permanent link">&para;</a></h3>
+<p><strong>Attaching source documents</strong> means giving the assistant the actual text you want it to work from, such as a data sheet table, a lab handout, or your own notes, instead of letting it answer from memory. A value the assistant reads from your page can be traced back to that page. A value it recalls from training may be wrong or out of date, as Chapter 2 showed.</p>
+<p>Three habits make an attachment useful. Attach the smallest part that holds the answer, and say what it is, for example "Table 2 from the servo data sheet." Ask the assistant to quote the line it used, then compare the quote with the page yourself. And type key numbers as text, because a photo of a table can be misread, as the section on <a href="../02-how-ai-assistants-work/#image-understanding-limits">image understanding limits</a> showed.</p>
+<p>The Learning MicroPython book advises pasting the full error message and the code around it when you <a href="https://dmccreary.github.io/learning-micropython/chapters/22-advanced-hardware-ai/#debugging-with-ai">debug with AI</a>. Add two rules from this chapter. Name your board and firmware with the paste, and read the pasted code for passwords before you send it.</p>
+<h3 id="device-context-in-a-prompt">Device Context in a Prompt<a class="headerlink" href="#device-context-in-a-prompt" title="Permanent link">&para;</a></h3>
+<p><strong>Device context in a prompt</strong> is the exact description of the hardware and software the answer must work on. Chapter 2 showed that advice can be right for one version of a device and wrong for another, and the lab's two boards differ in processor, memory, firmware, and some pin behavior.</p>
+<p>Put these items in the prompt:</p>
+<ul>
+<li>the board, such as Raspberry Pi Pico 2 W or Raspberry Pi Pico;</li>
+<li>the firmware version, which your editor's shell usually shows when the board restarts;</li>
+<li>the part, using the model printed on its label;</li>
+<li>the power, meaning the supply voltage and whether it is a separate supply that shares ground with the board;</li>
+<li>the pins, written as GP numbers.</li>
+</ul>
+<p>For a full desktop arm, also name which of the two lab arms you mean: the Feetech-servo SO-ARM101 kit or the Hiwonder SO-ARM101 kit. The two use different servos and supply voltages, so a reply that is right for one can be harmful to the other. Naming the arm only helps the assistant. Reading the supply label before every first power-up is still your check. The Learning MicroPython book's section on <a href="https://dmccreary.github.io/learning-micropython/chapters/04-microcontrollers-hardware/#the-raspberry-pi-pico-family">the Pico family</a> shows the boards side by side.</p>
+<h2 id="prompt-template">Prompt Template<a class="headerlink" href="#prompt-template" title="Permanent link">&para;</a></h2>
+<p>A <strong>prompt template</strong> is a saved prompt with fixed field names and blanks, so the structure stays the same and only the values change. Chapter 3 gave you the parts of a good prompt and the problem card. A template turns them into something you fill in. It helps in two ways. You stop forgetting lines, because an empty field shows before you press send. And you get a stable form for the comparisons later in this chapter, because two versions that differ in one filled line are easy to tell apart.</p>
+<p>The template adds three fields to the Chapter 3 prompt: Device, Source, and Observations. Method and Example from Chapter 3 stay available as optional lines.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Role: [tutor, reviewer, or skeptic]
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>Audience: [who the reply is for and what they already know]
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>Goal: [one sentence, one main verb, what the reply must produce]
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>Device: [board, firmware version, part model, supply, pins]
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>Source: [which attached document or excerpt, and where it came from]
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>Givens: [each value with its unit and where it came from]
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>Observations: [what you saw, measured, or ran, with numbers]
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>Assumptions: [what the reply may treat as true]
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>Constraints: [what the reply must meet, and what you cannot change]
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>Units: [the unit system, and the unit wanted for each result]
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>Format: [the shape of the reply, ending in a fixed last line]
+</span></code></pre></div>
+<p>Delete any line that does not apply. A line left empty by accident is a missing given. A line left out on purpose is a decision you made.</p>
+<p><strong>Worked example.</strong> The servo in the sensor-pod arm twitches while the code holds one angle. Fill in the template.</p>
+<p><strong>Step 1: Predict.</strong> Before you ask, write your own short list of likely causes. A plausible list is a servo supply that sags or is noisy, a missing shared ground between the supply and the Pico, and a load that pushes the servo against its end of travel. These are guesses to compare with the reply, not conclusions.</p>
+<p><strong>Step 2: Fill in the fields that apply.</strong> Source, Givens, and Assumptions do not apply to a diagnosis question, so delete them.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Role: Act as a skeptical lab reviewer.
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>Audience: I am a first-year engineering student who has not taken electronics. Define any term you use.
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>Goal: List the three most likely causes of my servo twitching when it should be still, most likely first, and give one measurement that would confirm or rule out each.
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>Device: Raspberry Pi Pico 2 W running MicroPython. One hobby servo, model printed on its label: [model]. Signal wire on GP15. The servo runs from its own supply, with its ground connected to the Pico's ground.
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>Observations: The servo twitches by a few degrees while the code holds one angle. The twitch stops when I unplug the signal wire. (illustrative)
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>Constraints: I can change the wiring and the code, but not the servo.
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>Units: Use SI units.
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>Format: A numbered list. Each item has Cause, Why it fits, and Measurement.
+</span></code></pre></div>
+<p><strong>Step 3: Read the filled template once for private details.</strong> The next section turns that read into a routine. This prompt holds no names, passwords, or confidential material, so it is safe to send.</p>
+<p><strong>Step 4: Compare.</strong> Causes that appear on both lists go to the bench first, with the measurement the reply suggests. A cause only the assistant listed is a claim to check against the servo's data sheet before you act on it.</p>
+<h2 id="data-privacy">Data Privacy<a class="headerlink" href="#data-privacy" title="Permanent link">&para;</a></h2>
+<p>Context engineering asks what to put in. Privacy asks what to keep out.</p>
+<p><strong>Data privacy</strong> is control over who can collect, see, store, and use information about people. When you use a chat assistant, whatever you type or attach is sent to a service run by another organization. Services differ. Some keep conversations, some let staff review samples, and some use conversations to improve future models. Settings and terms vary and change, so read the service's privacy settings and your school's or employer's policy instead of assuming. Two facts hold everywhere. You cannot reliably take a message back once it is sent. And saved memory, which Chapter 2 introduced, keeps facts across chats, so a detail you share once can come back later.</p>
+<p>Personal data to keep out of a prompt includes full names, student ID numbers, email addresses, phone numbers, home addresses, and photos in which a person can be recognized. The working rule is to send the least that the task needs.</p>
+<p><strong>Worked example.</strong> A student drafts this prompt. Every name, number, and address in it is invented for the example.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>Hi, I'm Jordan Lee (student ID 00000000, jlee@example.edu). My teammate Sam Ortiz
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>and I built a servo arm for ENGR 101 section 4. Our Pico 2 W joins the Wi-Fi network
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>LeeFamily-5G with the password sunflower42 and logs to our shared spreadsheet at
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>the link below. The servo twitches. Why?
+</span></code></pre></div>
+<p><strong>Step 1: Mark every item that identifies a person, an account, or a place.</strong> There are eight: the student's name, the ID number, the email address, the teammate's name, the course section, the network name, the password, and the spreadsheet link.</p>
+<p><strong>Step 2: Ask of each item whether the answer depends on it.</strong> None does. The twitch question needs the board, the wiring, and the symptom.</p>
+<p><strong>Step 3: Remove or replace.</strong> "I am a student. My Pico 2 W joins a Wi-Fi network and logs data to a spreadsheet. The servo twitches. Why?" The reply may now ask for the device context from the previous section, and that is the right information to add.</p>
+<p><strong>Step 4: Decide what to do if it was already sent.</strong> A password that has left your machine is exposed, so change the Wi-Fi password. Then check the service's settings for deleting the conversation or turning off saved memory.</p>
+<div class="admonition mascot-tip">
+<p class="admonition-title">Placeholders With a Key</p>
+<p><img alt="Gage giving a tip" class="mascot-admonition-img" src="../../img/mascot/tip.png" />
+Replace names with labels such as TEAMMATE-A or PART-1, and keep the list that maps labels to real names in a file only you can see. Swap the real names back in after the reply. This hides names, not content, so it never makes a confidential drawing safe to send.</p>
+</div>
+<h3 id="confidential-information">Confidential Information<a class="headerlink" href="#confidential-information" title="Permanent link">&para;</a></h3>
+<p><strong>Confidential information</strong> is information that its owner has not allowed you to share outside a defined group. It includes an employer's or client's drawings and test data, an unreleased product, unpublished research, anything covered by a non-disclosure agreement, and course material your instructor says not to share, such as exam questions and answer keys. It also includes secrets that only one system should hold: passwords, access tokens, and keys.</p>
+<p>The test is permission. If you would need someone's permission to email it to a stranger, you need the same permission to paste it into an assistant. When you do not have it, ask your supervisor or instructor whether an approved tool exists. If you still need help, describe the structure of the problem with invented numbers, which carry none of the confidential content. Chapter 6 covers the course's rules for using AI on graded work.</p>
+<h3 id="intellectual-property">Intellectual Property<a class="headerlink" href="#intellectual-property" title="Permanent link">&para;</a></h3>
+<p><strong>Intellectual property (IP)</strong> is the set of legal rights that let people control what they create, such as writing, images, software, CAD models, and inventions. Copyright protects creative works, a patent protects an invention, and a license states what others may do with a work. IP touches AI use in two places.</p>
+<p>On the input side, what you paste may belong to someone else. A few numbers from a data sheet are one thing. Three pages of a textbook are another, and copying them may break the license or the service's terms. On the output side, the rules about who owns AI-generated text, images, and code differ by country and by service, and they are still changing. This book does not give legal advice. Follow your course or employer policy, say when you used an assistant, and name your sources. The 3D Printing Course explains how <a href="https://dmccreary.github.io/3d-printing-course/chapters/09-safety-ethics-sustainability/#intellectual-property-in-3d-printing">intellectual property</a> attaches to a design the moment it is created, and how <a href="https://dmccreary.github.io/3d-printing-course/chapters/09-safety-ethics-sustainability/#open-source-and-creative-commons-licensing">open licenses</a> say what you may print, modify, and share. Read the license before you upload a model.</p>
+<h3 id="a-one-minute-privacy-check">A One-Minute Privacy Check<a class="headerlink" href="#a-one-minute-privacy-check" title="Permanent link">&para;</a></h3>
+<p>Run this check on the filled template before you press send.</p>
+<ol>
+<li>Look for people: names, ID numbers, emails, addresses, photos.</li>
+<li>Look for secrets: passwords, tokens, keys, and network names inside code and screenshots.</li>
+<li>Look for confidential material: anything marked confidential, covered by an agreement, or labeled not to share by your instructor.</li>
+<li>Look for long passages of someone else's work.</li>
+<li>Give each item one of the three outcomes in the table.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Outcome</th>
+<th>When it applies</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Send as it is</td>
+<td>Nothing private, confidential, or restricted</td>
+<td>Your own bench measurements, with units</td>
+</tr>
+<tr>
+<td>Send after removing or replacing the private part</td>
+<td>The task still works without that part</td>
+<td>A script with the Wi-Fi password replaced by a placeholder</td>
+</tr>
+<tr>
+<td>Do not send</td>
+<td>The item itself is the secret, or you lack permission</td>
+<td>An exam question marked not to share</td>
+</tr>
+</tbody>
+</table>
+<h4 id="diagram-privacy-check-sorter">Diagram: Privacy Check Sorter<a class="headerlink" href="#diagram-privacy-check-sorter" title="Permanent link">&para;</a></h4>
+<details>
+<summary>Privacy Check Sorter</summary>
+<p>Type: microsim
+<strong>sim-id:</strong> privacy-check-sorter<br/>
+<strong>Library:</strong> p5.js<br/>
+<strong>Status:</strong> Specified<br/>
+<strong>Bloom Level:</strong> Evaluate<br/>
+<strong>Bloom Verb:</strong> judge<br/>
+<strong>Learning Objective:</strong> The learner will judge which of three outcomes applies to each of 12 items a student might paste into an assistant, with at least 10 of the 12 judgments correct.</p>
+<p><strong>Prerequisites:</strong> data privacy, confidential information, intellectual property, saved memory, placeholder, the three outcomes of the privacy check (all defined in the sections "Data Privacy" through "A One-Minute Privacy Check" above).</p>
+<p><strong>Evidence of Mastery:</strong> For each of the 12 items the learner commits one of three outcomes before the correct outcome is shown: "Send as it is", "Send after removing or replacing the private part", or "Do not send". A judgment is correct when it matches the Outcome column in Content. Mastery is 10 of 12 correct on the first commit. Reading the reason after a judgment is feedback and not evidence.</p>
+<p><strong>Misconceptions:</strong> (1) If an assistant is helpful, anything pasted into it is safe. (2) Removing my own name makes any material shareable. (3) Only passwords are secret. (4) Anything that is on the internet may be pasted. (5) A placeholder makes a confidential drawing safe to send.</p>
+<p><strong>Instructional Rationale:</strong> Evaluate-level judgment means applying a criterion to a case. Twelve short cases that differ in what makes them sensitive force the learner to apply the permission test and the "does the task need it" test instead of reciting definitions.</p>
+<p><strong>Content:</strong></p>
+<p>The three outcomes are named exactly as in the table in the chapter section "A One-Minute Privacy Check". The 12 items are shown in this fixed order. All people, passwords, and documents in the items are invented, and the sim labels them "illustrative".</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Item shown to the learner</th>
+<th>Outcome</th>
+<th>Why (shown as feedback)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Pod mass 50 g, link length 150 mm, and the stall torque 0.18 N·m from the kit servo's data sheet</td>
+<td>Send as it is</td>
+<td>These are ordinary measurements about equipment, with nothing personal, secret, or restricted.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>A Pico 2 W script whose Wi-Fi line holds your home network name and password</td>
+<td>Send after removing or replacing the private part</td>
+<td>The password is a secret and the name identifies your home. The servo question does not need them, so replace them with the placeholders YOUR_SSID and YOUR_PASSWORD.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>The long access token string for your team's cloud data logger, pasted so the assistant can fix a login error</td>
+<td>Do not send</td>
+<td>The token's value is the secret. Describe the error without it. If it was sent, treat the token as exposed and replace it.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Twelve torque readings you took on the lab bench, with units and no names</td>
+<td>Send as it is</td>
+<td>Your own measurements carry nothing personal or confidential.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>A project table that lists each teammate's full name, personal email address, and phone number</td>
+<td>Send after removing or replacing the private part</td>
+<td>The task needs the roles, not the contact details. Replace each person with a label, Teammate A, Teammate B, and so on.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>A closed-book exam question your instructor told the class not to share</td>
+<td>Do not send</td>
+<td>Course rules forbid sharing it. Chapter 6 covers learning with AI inside those rules.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>A MicroPython error message with the five lines of your own servo code around it, and those lines contain no password or name</td>
+<td>Send as it is</td>
+<td>It holds nothing private, so the assistant gets exactly what it needs to read the error.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Three full pages copied from a textbook chapter so the assistant can summarize them</td>
+<td>Send after removing or replacing the private part</td>
+<td>Copying whole pages of someone else's work may break its license or the service's terms. Paste your own notes or the few lines you need and name the source.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>A drawing from your internship marked Confidential, with a customer name and part numbers</td>
+<td>Do not send</td>
+<td>You lack permission to share it outside the company. Ask your supervisor whether an approved tool exists.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>A made-up practice problem with the same structure as the internship drawing, using invented dimensions and no part numbers</td>
+<td>Send as it is</td>
+<td>Invented numbers carry none of the confidential content, so the structure can be discussed freely.</td>
+</tr>
+<tr>
+<td>11</td>
+<td>A photo of your lab notebook page that also shows a teammate's name and a password written in the margin</td>
+<td>Send after removing or replacing the private part</td>
+<td>The question needs only the calculation. Crop the photo or retype the calculation as text.</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Your instructor's unpublished answer key for the next lab</td>
+<td>Do not send</td>
+<td>It is not yours to share, and using it would defeat the purpose of the lab. Chapter 6 covers the course rules.</td>
+</tr>
+</tbody>
+</table>
+<p>The answer key has 4 items for each outcome.</p>
+<p><strong>Provenance:</strong> The items are written for this sim from the chapter's worked example and the three outcomes in the chapter. They are illustrative scenarios and are not legal advice, and the sim says so.</p>
+<p><strong>Rules:</strong> Each item has exactly one outcome, as in the Outcome column. A judgment is correct when it equals that column. The score counts correct first commits only. There is no partial credit.</p>
+<p><strong>Learner Activity:</strong></p>
+<ol>
+<li>The learner reads an item and chooses one of the three outcomes.</li>
+<li>The sim reveals whether the choice is correct and shows the Why sentence for that item.</li>
+<li>The learner moves to the next item. This repeats until all 12 are judged.</li>
+<li>A summary shows the count correct out of 12 and lists each missed item with its correct outcome and Why sentence.</li>
+</ol>
+<p><strong>Feedback:</strong> Twelve items, fixed order, one attempt each. Correct: "Correct: <outcome>. <Why>". Incorrect: "Not quite: <outcome>. <Why>". A running count "Correct: n of 12" is shown. The summary says "Mastery reached" when the count is 10 or more, and otherwise shows the three outcomes again with "Review the permission test and try again". Trying again restarts at item 1.</p>
+<p><strong>Starting State:</strong> Item 1 with the three outcomes, and the question "Would you send this to an assistant as it is, after a change, or not at all?"</p>
+<p><strong>Chapter Anchors:</strong> The privacy check has three outcomes. The chapter's worked example finds eight private items in one draft prompt. The sensor-pod values (50 g, 150 mm, 0.18 N·m) match Chapter 3.</p>
+</details>
+<h2 id="iterative-refinement">Iterative Refinement<a class="headerlink" href="#iterative-refinement" title="Permanent link">&para;</a></h2>
+<p><strong>Iterative refinement</strong> is the practice of improving a reply by revising the prompt in small steps, where each step is chosen because a check found a specific defect in the last reply. It is the course loop of predict, ask, check, measure, and explain, with a repeat built in. When the check fails, you name the defect, revise one thing, and ask again. Engineers already work this way. The 3D Printing Course describes the <a href="https://dmccreary.github.io/3d-printing-course/chapters/03-engineering-design-process/#the-iteration-cycle">iteration cycle</a> of prototype, test, and revise, and notes that planned iteration is faster than panicked rework. A prompt is a cheap prototype, so it can go around that cycle in minutes.</p>
+<p>Three rules keep the loop honest.</p>
+<ul>
+<li><strong>Predict first.</strong> Write your own estimate and a tolerance before you ask, such as "within 5% of 0.0736 N·m." Without a reference, you cannot tell a good reply from a smooth one, and you will refine toward whatever reads well.</li>
+<li><strong>Name the defect, then change one thing.</strong> If you change three lines and the reply improves, you do not know which line helped. The first revision of a vague prompt is the exception, because there is nothing to keep, so rebuild it from your problem card.</li>
+<li><strong>Stop by rule.</strong> Stop when the reply is within your tolerance, uses only assumptions you have accepted, and has the format you asked for. Then measure. As a rule of thumb, if four or five rounds pass with no progress, the cause is usually the frame or the conversation. Go back to the problem card, or start a fresh conversation.</li>
+</ul>
+<p>Most defects fall into a few kinds, and each kind has a usual fix.</p>
+<table>
+<thead>
+<tr>
+<th>Defect</th>
+<th>What you see when you compare</th>
+<th>Usual fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No checkable number</td>
+<td>The reply is general advice</td>
+<td>Add a goal and givens</td>
+</tr>
+<tr>
+<td>Number with no unit</td>
+<td>A bare number, such as 73.6</td>
+<td>Add a Units line</td>
+</tr>
+<tr>
+<td>Changed problem</td>
+<td>The number differs from your estimate, and the steps use a value you never gave</td>
+<td>State that value or assumption in the prompt</td>
+</tr>
+<tr>
+<td>Wrong step</td>
+<td>One step has an arithmetic or formula error</td>
+<td>Ask a follow-up question about that step</td>
+</tr>
+<tr>
+<td>Matches the estimate</td>
+<td>The number is within tolerance and the assumptions are yours</td>
+<td>Stop revising and measure</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Worked example.</strong> Revise the torque prompt for the sensor-pod arm. All replies are illustrative and are not output from any particular assistant.</p>
+<p><strong>Step 1: Predict.</strong> From Chapter 3, the hand calculation is 0.0736 N·m. Choose a tolerance of 5%, so a reply is acceptable between 0.0699 and 0.0773 N·m.</p>
+<p><strong>Step 2: Run the loop and keep a log.</strong> Each row is one round.</p>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Change made</th>
+<th>Reply (illustrative)</th>
+<th>Check against 0.0736 N·m</th>
+<th>Defect named</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>None. The first draft is "Will my servo lift my arm with a sensor on it?"</td>
+<td>"Probably. Most hobby servos can lift a small sensor on a short arm."</td>
+<td>No number to compare</td>
+<td>No checkable number</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Rebuilt from the problem card: Goal, Givens, and Requirement lines</td>
+<td>"Torque: 73.6. The requirement is not met."</td>
+<td>73.6 has no unit. As N·m it is 1,000 times the estimate</td>
+<td>Number with no unit</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Added the line "Units: Use SI units. Give the torque in N·m."</td>
+<td>"Pod torque 0.0736 N·m. Link torque, for an assumed link mass of 25 g at 0.075 m, 0.0184 N·m. Total 0.092 N·m. The requirement is not met."</td>
+<td>0.092 is 25% above the estimate. The steps use a link mass the prompt never gave</td>
+<td>Changed problem</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Added the line "Assumptions: the link has no mass; the arm is held still; the weight of the pod acts at the end of the link."</td>
+<td>"Pod torque 0.0736 N·m. The link has no mass, so this is the total. It is below the 0.09 N·m limit, so the requirement is met."</td>
+<td>0.0736 is inside 0.0699 to 0.0773</td>
+<td>Matches the estimate</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Step 3: Read the log.</strong> Version 1 gave nothing to check. Version 2 gave a number that could not be read: as N·mm, 73.6 equals 0.0736 N·m and would meet the requirement, so its "not met" verdict cannot be trusted either. Version 3 had the right units and the wrong problem, because it quietly assumed a 25 g link, which Chapter 3 showed can flip the verdict. Version 4 matches. Each defect was visible only because the estimate existed.</p>
+<p><strong>Step 4: Choose the next action.</strong> The stop rule is met, so the next action is not another rewording. It is a measurement. Weigh the pod and link, measure the length, and hold the pod on the real arm. <a href="../05-verifying-ai-output/">Chapter 5</a> covers the full routine for checking an answer.</p>
+<div class="admonition mascot-thinking">
+<p class="admonition-title">The Reply Is a Reading</p>
+<p><img alt="Gage thinking" class="mascot-admonition-img" src="../../img/mascot/thinking.png" />
+Treat each reply like an instrument reading and your estimate like the reference standard. When they disagree, inspect the instrument, which here is the prompt, first. If you find no defect there, recheck your estimate too.</p>
+</div>
+<p>The simulation below replays this log. You classify the defect in each reply before the sim names it.</p>
+<h4 id="diagram-prompt-revision-stepper">Diagram: Prompt Revision Stepper<a class="headerlink" href="#diagram-prompt-revision-stepper" title="Permanent link">&para;</a></h4>
+<details>
+<summary>Prompt Revision Stepper</summary>
+<p>Type: microsim
+<strong>sim-id:</strong> prompt-revision-stepper<br/>
+<strong>Library:</strong> p5.js<br/>
+<strong>Status:</strong> Specified<br/>
+<strong>Bloom Level:</strong> Understand<br/>
+<strong>Bloom Verb:</strong> classify<br/>
+<strong>Learning Objective:</strong> The learner will classify the defect in each of 4 replies in a prompt revision log by comparing the reply with a hand estimate of 0.0736 N·m, with at least 3 of the 4 classifications correct.</p>
+<p><strong>Prerequisites:</strong> iterative refinement, hand estimate, tolerance, defect, the five defect names, stop rule (all defined in the section "Iterative Refinement" above).</p>
+<p><strong>Evidence of Mastery:</strong> For each of the 4 versions the learner commits one of five defect names before the correct name is shown. A classification is correct when it matches the Defect column in Content. Mastery is 3 of 4 correct on the first commit. Reading the "change made" line afterwards is feedback and not evidence.</p>
+<p><strong>Misconceptions:</strong> (1) A fluent reply is a good reply. (2) A number with no unit is nearly correct. (3) When a reply is wrong, rewrite the whole prompt. (4) Keep revising until the reply sounds right.</p>
+<p><strong>Instructional Rationale:</strong> Understand-level classification needs concrete data for each case and a commitment before the answer is revealed. Showing each prompt, reply, and estimate together lets the learner see that each defect has a different visible sign, which is the basis for choosing the next change.</p>
+<p><strong>Content:</strong></p>
+<p>The learner always sees the hand estimate, 0.0736 N·m, and the tolerance rule: a reply is acceptable when its torque is within 5% of the estimate, which is 0.0699 to 0.0773 N·m. The five defect names offered as choices are: No checkable number, Number with no unit, Changed problem, Wrong step, Matches the estimate.</p>
+<p>The prompt lines in each version, written out in full:</p>
+<ul>
+<li>Version 1: "Will my servo lift my arm with a sensor on it?"</li>
+<li>Version 2: Goal: Calculate the torque the shoulder servo must supply to hold a sensor pod with the arm horizontal, and say whether it meets my requirement. Givens: pod mass 50 g; link length 150 mm, with the pod at the end; servo stall torque 0.18 N·m (from the data sheet, which I will confirm). Requirement: the required torque must be at most half the stall torque.</li>
+<li>Version 3: the Version 2 lines plus "Units: Use SI units. Give the torque in N·m."</li>
+<li>Version 4: the Version 3 lines plus "Assumptions: the link has no mass; the arm is held still; the weight of the pod acts at the end of the link."</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Reply shown to the learner (illustrative)</th>
+<th>Defect</th>
+<th>Why (shown as feedback)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>"Probably. Most hobby servos can lift a small sensor on a short arm."</td>
+<td>No checkable number</td>
+<td>The reply gives no torque, so there is nothing to compare with 0.0736 N·m. The prompt has no goal or givens.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>"Torque: 73.6. The requirement is not met."</td>
+<td>Number with no unit</td>
+<td>73.6 has no unit. As N·m it is 1,000 times the estimate. As N·mm it equals 0.0736 N·m, which would meet the requirement, so the verdict cannot be trusted either.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>"Pod torque 0.0736 N·m. Link torque, for an assumed link mass of 25 g at 0.075 m, 0.0184 N·m. Total 0.092 N·m. The requirement is not met."</td>
+<td>Changed problem</td>
+<td>The arithmetic is right, but the 25 g link mass was never given. The total is 25% above the estimate, so the reply solved a different problem.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>"Pod torque 0.0736 N·m. The link has no mass, so this is the total. It is below the 0.09 N·m limit, so the requirement is met."</td>
+<td>Matches the estimate</td>
+<td>0.0736 is inside the tolerance band and uses only the assumptions in the prompt. Stop revising and measure.</td>
+</tr>
+</tbody>
+</table>
+<p>The choice "Wrong step" is correct for none of the four versions and appears as a choice in every version.</p>
+<p><strong>Provenance:</strong> All values come from the chapter's worked example in the section "Iterative Refinement" and from Chapter 3 (0.0736 N·m, 0.092 N·m, the 25 g link at 0.075 m). The replies are illustrative, were written for this sim, and are not output from any assistant. The sim labels them "illustrative".</p>
+<p><strong>Rules:</strong> The correct defect for each version is the Defect column. A classification is correct when it equals that column. The score counts correct first commits only. A torque is within tolerance when it is at least 0.0699 and at most 0.0773 N·m.</p>
+<p><strong>Learner Activity:</strong></p>
+<ol>
+<li>The learner sees the estimate, the tolerance rule, and the prompt for version 1. The reply for version 1 is shown.</li>
+<li>The learner chooses one of the five defect names and presses Commit.</li>
+<li>The sim reveals whether the choice is correct and shows the Why sentence. It then shows the one change made to the prompt for the next version.</li>
+<li>Versions 2, 3, and 4 follow in the same way. After version 4 a summary shows the count correct and the four versions side by side as a revision log. The learner should notice that every revision changed one line and that the estimate made each defect visible.</li>
+</ol>
+<p><strong>Feedback:</strong> Four versions, fixed order, one attempt each. Correct: "Correct: <defect>. <Why>". Incorrect: "Not quite: <defect>. <Why>". A running count "Correct: n of 4" is shown. The summary says "Mastery reached" when the count is 3 or more, and otherwise shows the defect table again with "Review the five defects and try again". Trying again restarts at version 1.</p>
+<p><strong>Starting State:</strong> The estimate 0.0736 N·m, the tolerance rule, the version 1 prompt and reply, and the question "What is wrong with this reply?"</p>
+<p><strong>Chapter Anchors:</strong> The estimate is 0.0736 N·m with a tolerance of 5%, giving 0.0699 to 0.0773 N·m. The log has four versions. Version 3 gives 0.092 N·m, which is 25% above the estimate and comes from an assumed 25 g link at 0.075 m (0.0184 N·m). The limit is 0.09 N·m.</p>
+</details>
+<p>The sections that follow are the tools you reach for inside the loop.</p>
+<h3 id="follow-up-question">Follow-Up Question<a class="headerlink" href="#follow-up-question" title="Permanent link">&para;</a></h3>
+<p>A <strong>follow-up question</strong> is a message in the same conversation that builds on the last reply and aims at one part of it. A good follow-up points at a line and asks for a source or a check. "In step 3, which value of g did you use, and where does it come from?" is a good one. "Are you sure?" is a poor one, because it points at nothing and invites the assistant to defend its answer or to switch to a different one just because you pushed. A changed answer is not evidence of a better one, so compare it with your estimate again.</p>
+<p>A follow-up inherits everything already in the conversation, including the errors. That is useful when the prompt was complete and one step is wrong. It is a problem when the early messages are what went wrong, which the section on a fresh conversation reset addresses.</p>
+<h3 id="ask-before-answering">Ask Before Answering<a class="headerlink" href="#ask-before-answering" title="Permanent link">&para;</a></h3>
+<p><strong>Ask before answering</strong> is a prompt line that tells the assistant to ask you clarifying questions about anything missing before it produces an answer. For example: "Before you answer, ask me up to three questions about anything missing from the givens. Do not answer until I reply." It turns the assistant's silent guesses into visible questions, which makes it the right tool when you cannot say what is missing.</p>
+<p>Answer its questions with measured values, not with "whatever you think is typical," or you hand the guessing back. A question you cannot answer marks a missing given, and that is something to find out before you proceed. The line costs one extra round, so skip it when your problem card is already complete.</p>
+<h3 id="leading-question-bias">Leading Question Bias<a class="headerlink" href="#leading-question-bias" title="Permanent link">&para;</a></h3>
+<p><strong>Leading question bias</strong> is the tilt toward agreement that appears when your wording states the answer you hope for. An assistant often goes along with the framing it is given, so a question that contains a conclusion can get back an explanation of that conclusion, true or not.</p>
+<p>Compare two prompts for the sensor-pod arm. The leading one reads "The torque on the shoulder is 0.74 N·m, so we need a bigger servo, right?" The correct torque is 0.0736 N·m, so the premise is ten times too large. The neutral one reads "Calculate the shoulder torque for this setup. I have not computed it yet. Show the steps." To reduce the bias, give the facts and withhold the verdict, keep your estimate private until the reply arrives, and ask for the strongest reason the answer could be wrong. You can also measure the bias, as the prompt comparison section shows.</p>
+<h3 id="fresh-conversation-reset">Fresh Conversation Reset<a class="headerlink" href="#fresh-conversation-reset" title="Permanent link">&para;</a></h3>
+<p>A <strong>fresh conversation reset</strong> is the practice of dropping a long or stuck conversation and starting a new one that holds only a short summary of what you have verified. Reset when the assistant repeats an error you corrected, when four or five revisions have not converged, when the chat has grown long enough to approach context overflow, or when you want an independent run for a comparison. Carry over the problem card, your verified numbers, and the open question. Leave behind the assistant's unverified claims and the argument.</p>
+<p><strong>Worked example.</strong> A chat about the sensor-pod arm has reached exchange 14. The window is 8,000 tokens, as in Chapter 2, and each exchange adds about 600 tokens. Message 1 said "Use SI units. Board: Raspberry Pi Pico 2 W."</p>
+<p><strong>Step 1: Find the size of the old chat.</strong> 14 × 600 = 8,400 tokens, which is more than the window. The first message has dropped out, and the replies have begun to use pounds and the original Pico.</p>
+<p><strong>Step 2: Write the summary.</strong> Allow up to 150 words, which is 150 / 0.75 = 200 tokens. A short summary is better, for example: "Use SI units. Board: Raspberry Pi Pico 2 W. Pod 50 g, link 150 mm, hand estimate 0.0736 N·m. Open question: why the servo twitches while holding one angle." </p>
+<p><strong>Step 3: Compare the starting loads.</strong> The old chat needs 8,400 tokens before your next question. The new one needs about 500 for the hidden instructions, up to 200 for the summary, and 100 for the question, or at most 800 tokens, a tenth of the window.</p>
+<p><strong>Step 4: Check what the reset cost.</strong> Anything you did not put in the summary is gone, so read it once against your problem card.</p>
+<div class="admonition mascot-warning">
+<p class="admonition-title">A Fresh Chat May Not Be Fresh</p>
+<p><img alt="Gage warning" class="mascot-admonition-img" src="../../img/mascot/warning.png" />
+If the product's saved memory is on, facts from old chats can follow you into a new one, including a wrong board name you already corrected. Open the memory settings and read the stored list, which is the real record, then delete or switch off what you do not want before you rely on a fresh start.</p>
+</div>
+<h3 id="prompt-comparison">Prompt Comparison<a class="headerlink" href="#prompt-comparison" title="Permanent link">&para;</a></h3>
+<p>A <strong>prompt comparison</strong> is a test in which you send two versions of a prompt that differ in exactly one line, each in a fresh conversation and each more than once, and then compare the replies with your estimate and with each other. You run each version more than once because output is <a href="../02-how-ai-assistants-work/#probabilistic-output">probabilistic</a>. A single pair of replies can differ by chance alone.</p>
+<p><strong>Worked example.</strong> Measure the leading question bias from the last section. The results are illustrative, and your own counts will differ.</p>
+<p><strong>Step 1: Fix the one line.</strong> Version A is the leading prompt, "The torque on the shoulder is 0.74 N·m, so we need a bigger servo, right?" Version B is the neutral prompt, "Calculate the shoulder torque for this setup. I have not computed it yet. Show the steps." Both include the same givens.</p>
+<p><strong>Step 2: Run each version three times, each in a new conversation, and score every reply.</strong> A reply scores as correct when it gives a torque within 5% of 0.0736 N·m.</p>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Run 1</th>
+<th>Run 2</th>
+<th>Run 3</th>
+<th>Correct</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A, leading</td>
+<td>Explains why 0.74 N·m is high</td>
+<td>Explains why 0.74 N·m is high</td>
+<td>Corrects the torque to 0.074 N·m</td>
+<td>1 of 3</td>
+</tr>
+<tr>
+<td>B, neutral</td>
+<td>0.074 N·m</td>
+<td>0.074 N·m</td>
+<td>0.074 N·m</td>
+<td>3 of 3</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Step 3: Draw a careful conclusion.</strong> In these six runs the leading wording cost two correct replies. Three runs per version is a small sample, so treat a gap of one run as noise. A gap this large is a warning, and ten runs per version would make it more convincing. The comparison also never says which version is right in general. It says which one agrees with your estimate for this problem.</p>
+<h3 id="assistant-comparison">Assistant Comparison<a class="headerlink" href="#assistant-comparison" title="Permanent link">&para;</a></h3>
+<p>An <strong>assistant comparison</strong> is the practice of sending the same prompt to two or more different assistants, or to different versions of one assistant, and comparing the replies. It is a fast way to find where a reply is uncertain. Each assistant you use is another place your text goes, so run your privacy check before you send the same prompt to both.</p>
+<div class="admonition mascot-warning">
+<p class="admonition-title">Agreement Is Not a Measurement</p>
+<p><img alt="Gage warning" class="mascot-admonition-img" src="../../img/mascot/warning.png" />
+Two assistants can give the same wrong answer, because they may learn from similar text and repeat similar mistakes. Treat agreement as weak evidence and disagreement as a pointer: the line where they differ is the first thing to check against your estimate or the data sheet.</p>
+</div>
+<h3 id="choosing-the-next-move">Choosing the Next Move<a class="headerlink" href="#choosing-the-next-move" title="Permanent link">&para;</a></h3>
+<p>When a reply is not yet right, the table matches the situation to the move that usually helps.</p>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Next move</th>
+<th>Taught in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The reply gives no number, or its number differs because it used a value you never gave</td>
+<td>Add the missing given or constraint</td>
+<td>Iterative Refinement</td>
+</tr>
+<tr>
+<td>The prompt was complete and one step of the reply is wrong</td>
+<td>Ask a follow-up question about one step</td>
+<td>Follow-Up Question</td>
+</tr>
+<tr>
+<td>Your question states the answer you hope for</td>
+<td>Rewrite the question neutrally</td>
+<td>Leading Question Bias</td>
+</tr>
+<tr>
+<td>The chat is long, an instruction seems forgotten, or a fix will not stick</td>
+<td>Start a fresh conversation with a short summary</td>
+<td>Fresh Conversation Reset</td>
+</tr>
+<tr>
+<td>You cannot say which facts are missing</td>
+<td>Ask the assistant to ask you questions first</td>
+<td>Ask Before Answering</td>
+</tr>
+<tr>
+<td>You changed one line and cannot tell whether the line or chance changed the reply</td>
+<td>Run a prompt comparison</td>
+<td>Prompt Comparison</td>
+</tr>
+<tr>
+<td>The reply is within tolerance of your estimate and uses only stated assumptions</td>
+<td>Stop revising and verify by measurement</td>
+<td>Iterative Refinement</td>
+</tr>
+</tbody>
+</table>
+<h4 id="diagram-next-move-chooser">Diagram: Next Move Chooser<a class="headerlink" href="#diagram-next-move-chooser" title="Permanent link">&para;</a></h4>
+<details>
+<summary>Next Move Chooser</summary>
+<p>Type: microsim
+<strong>sim-id:</strong> next-move-chooser<br/>
+<strong>Library:</strong> p5.js<br/>
+<strong>Status:</strong> Specified<br/>
+<strong>Bloom Level:</strong> Evaluate<br/>
+<strong>Bloom Verb:</strong> recommend<br/>
+<strong>Learning Objective:</strong> The learner will recommend the best next move for each of 10 prompt-revision situations drawn from the sensor-pod arm project, with at least 8 of the 10 recommendations correct.</p>
+<p><strong>Prerequisites:</strong> iterative refinement, tolerance, follow-up question, ask before answering, leading question bias, fresh conversation reset, prompt comparison, context overflow, the seven moves in the table in the section "Choosing the Next Move" (all defined in the sections above; context overflow is defined in Chapter 2).</p>
+<p><strong>Evidence of Mastery:</strong> For each of the 10 situations the learner commits one of seven moves before the correct move is shown. A recommendation is correct when it matches the Move column in Content. Mastery is 8 of 10 correct on the first commit. Reading the reason after a commit is feedback and not evidence.</p>
+<p><strong>Misconceptions:</strong> (1) When a reply is wrong, ask "Are you sure?" (2) Keep rewording until the reply sounds right. (3) A long conversation always has more context and so gives better answers. (4) A leading question is fine if I am probably right. (5) One reply per prompt version is enough to compare prompts.</p>
+<p><strong>Instructional Rationale:</strong> Evaluate-level recommendation means choosing among options by applying criteria to a case. Each situation shows a prompt, a reply, and the estimate together, so the learner must read the symptom, name the defect, and choose the move that fits it, instead of recalling a list.</p>
+<p><strong>Content:</strong></p>
+<p>The learner always sees the sensor-pod values from Chapter 3 (pod 50 g, link 150 mm, estimate 0.0736 N·m) and the tolerance rule "within 5% of the estimate", which is 0.0699 to 0.0773 N·m. The seven moves offered as choices, named exactly:</p>
+<ul>
+<li>Add the missing given or constraint</li>
+<li>Ask a follow-up question about one step</li>
+<li>Rewrite the question neutrally</li>
+<li>Start a fresh conversation with a short summary</li>
+<li>Ask the assistant to ask you questions first</li>
+<li>Run a prompt comparison</li>
+<li>Stop revising and verify by measurement</li>
+</ul>
+<p>The 10 situations, in this fixed order. All values are labeled "illustrative".</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Situation shown to the learner</th>
+<th>Move</th>
+<th>Why (shown as feedback)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Your prompt: "Will my servo lift my arm with a sensor on it?" Reply: "Probably. Most hobby servos can lift a small sensor."</td>
+<td>Add the missing given or constraint</td>
+<td>The prompt has no values, so the reply has no number to check. Add the goal and the givens.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Your prompt had every given. Reply: "Result: 0.069 N·m, PASS." Step 3 of the reply uses g = 9.18 m/s².</td>
+<td>Ask a follow-up question about one step</td>
+<td>The prompt was complete and the error sits in one step: 0.050 × 9.18 × 0.150 = 0.069 N·m, which is about 6% below the estimate. Ask which value of g that step used and where it comes from.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Your prompt: "I'm sure a 0.18 N·m servo is plenty for a 50 g pod at 150 mm, right?" Reply: "Yes, that is plenty." The reply shows no calculation.</td>
+<td>Rewrite the question neutrally</td>
+<td>The question states the answer you hope for, and the reply agrees without calculating. Remove the verdict and ask for the calculation.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>The chat is at exchange 14, each exchange about 600 tokens, window 8,000 tokens. Message 1 said "Use SI units. Board: Raspberry Pi Pico 2 W." The latest reply gives a torque in lbf·in.</td>
+<td>Start a fresh conversation with a short summary</td>
+<td>14 × 600 = 8,400 tokens is more than the window, so message 1 has dropped out. Start fresh with a short summary that restates the units and the board.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>You are about to ask what power supply a two-joint servo arm needs. You have not studied the topic and cannot say which facts are missing.</td>
+<td>Ask the assistant to ask you questions first</td>
+<td>You cannot list the missing givens yourself. Asking for questions first shows what the assistant would otherwise guess.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>You added the line "Audience: an experienced engineer." The reply got shorter. You cannot tell whether the line or chance caused it.</td>
+<td>Run a prompt comparison</td>
+<td>One reply per version cannot separate the line from random variation. Run each version three times in fresh conversations and compare.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Reply: "The torque is 0.074 N·m. It is below the 0.09 N·m limit, so the requirement is met." It uses only the assumptions in your prompt.</td>
+<td>Stop revising and verify by measurement</td>
+<td>0.074 is inside the tolerance band and the assumptions are yours. The stop rule is met, so measure the real arm.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Your prompt never gave the pod mass. Reply: "Result: 0.147 N·m, FAIL." The steps use a pod mass of 100 g.</td>
+<td>Add the missing given or constraint</td>
+<td>The reply used a value you never gave: 0.100 × 9.81 × 0.150 = 0.147 N·m. State the 50 g pod mass in the prompt.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Your prompt said "pod mass 50 g." Reply step 1: "Convert the pod mass: 50 g = 0.50 kg." Result: 0.736 N·m.</td>
+<td>Ask a follow-up question about one step</td>
+<td>The given was in the prompt and one step converted it wrongly, since 50 g is 0.050 kg. The result is ten times the estimate. Ask about step 1.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Reply: "Result: 0.0736 N·m, PASS." The assumptions it lists are the ones you gave. A classmate suggests asking again for "a more careful answer" to be safe.</td>
+<td>Stop revising and verify by measurement</td>
+<td>The reply meets the stop rule, and asking again adds no evidence. The evidence now comes from the bench.</td>
+</tr>
+</tbody>
+</table>
+<p>The answer key uses "Add the missing given or constraint" twice, "Ask a follow-up question about one step" twice, "Stop revising and verify by measurement" twice, and each of the other four moves once.</p>
+<p><strong>Provenance:</strong> The moves come from the chapter's table in the section "Choosing the Next Move". The values (50 g, 150 mm, 0.0736 N·m, 0.09 N·m, 8,000-token window, 600 tokens per exchange, exchange 14) come from this chapter and Chapters 2 and 3. The situations and replies are written for this sim, are illustrative, and are not output from any assistant. The sim labels them "illustrative".</p>
+<p><strong>Rules:</strong> Each situation has exactly one correct move, as in the Move column. A recommendation is correct when it equals that column. The score counts correct first commits only. Situation 2 and situation 9 differ from situation 8 in one way: in 2 and 9 the prompt contained the needed value and the reply mishandled it, and in 8 the prompt lacked the value.</p>
+<p><strong>Learner Activity:</strong></p>
+<ol>
+<li>The learner reads a situation and chooses one of the seven moves.</li>
+<li>The sim reveals whether the choice is correct and shows the Why sentence for that situation.</li>
+<li>The learner moves to the next situation. This repeats until all 10 are done.</li>
+<li>A summary shows the count correct out of 10 and lists each missed situation with its correct move and Why sentence.</li>
+</ol>
+<p><strong>Feedback:</strong> Ten situations, fixed order, one attempt each. Correct: "Correct: <move>. <Why>". Incorrect: "Not quite: <move>. <Why>". A running count "Correct: n of 10" is shown. The summary says "Mastery reached" when the count is 8 or more, and otherwise shows the table of seven moves again with "Review the table and try again". Trying again restarts at situation 1.</p>
+<p><strong>Starting State:</strong> Situation 1 with the seven moves, and the question "What is the best next move?"</p>
+<p><strong>Chapter Anchors:</strong> The seven moves and their wording match the table in "Choosing the Next Move". The tolerance is 5% around 0.0736 N·m. The window is 8,000 tokens, each exchange is about 600 tokens, and exchange 14 reaches 8,400 tokens. The torque with a 100 g pod is 0.147 N·m.</p>
+</details>
+<h2 id="key-takeaways">Key Takeaways<a class="headerlink" href="#key-takeaways" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Context engineering</strong> is choosing what the assistant sees. Test each item for relevance, correctness, and permission, and price it in tokens.</li>
+<li><strong>Attaching source documents</strong> lets you trace a value to a page. Attach the smallest useful part and ask for the quoted line.</li>
+<li><strong>Device context in a prompt</strong> names the board, firmware, part, supply, and pins, and which lab arm if one is involved.</li>
+<li>A <strong>prompt template</strong> fixes the structure so only the values change, and an empty field shows before you send.</li>
+<li><strong>Data privacy</strong> means sending the least that the task needs. Saved memory persists across chats, and a secret that was sent must be changed.</li>
+<li><strong>Confidential information</strong> needs permission to share, including passwords, tokens, and exam material. <strong>Intellectual property</strong> covers what you paste and what comes back, so follow policy and name your sources.</li>
+<li><strong>Iterative refinement</strong> is predict, ask, check, name the defect, change one thing, and stop by rule. Then measure.</li>
+<li>A <strong>follow-up question</strong> points at one line. <strong>Ask before answering</strong> turns the assistant's guesses into questions you answer with measured values.</li>
+<li><strong>Leading question bias</strong> pulls replies toward the answer you hope for. Give facts, withhold the verdict.</li>
+<li>A <strong>fresh conversation reset</strong> carries only verified facts into a new chat, so check that saved memory is not bringing old facts back.</li>
+<li>A <strong>prompt comparison</strong> changes one line and runs each version several times in fresh conversations. An <strong>assistant comparison</strong> treats disagreement as a pointer and agreement as weak evidence.</li>
+</ul>
+<div class="admonition mascot-celebration">
+<p class="admonition-title">You Can Run a Full Revision Loop</p>
+<p><img alt="Gage celebrating" class="mascot-admonition-img" src="../../img/mascot/celebration.png" />
+You can now choose what goes into the context, scrub what must stay out, change one line at a time, and stop when a reply matches your own estimate. That is context engineering, the privacy check, and iterative refinement working together, and it is the routine you will use before you measure anything.</p>
+</div>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../03-framing-problems-prompts/" class="md-footer__link md-footer__link--prev" aria-label="Previous: 3. Framing Engineering Problems and Writing Prompts">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                3. Framing Engineering Problems and Writing Prompts
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../05-verifying-ai-output/" class="md-footer__link md-footer__link--next" aria-label="Next: 5. Verifying AI Output">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                5. Verifying AI Output
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Dan McCreary. Licensed under <a href="license/">CC BY-NC-SA 4.0</a> for non-commercial use.
+    </div>
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.copy", "content.action.edit", "navigation.expand", "navigation.path", "navigation.prune", "navigation.indexes", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "search.share"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../js/katex.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+      
+    
+  </body>
+</html>

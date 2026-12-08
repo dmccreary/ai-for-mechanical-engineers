@@ -1,0 +1,3026 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Read Python syntax, runtime, and logic errors, ask an assistant for code, then read, test, debug, and review that code with known-answer test cases, edge cases, and a checklist.">
+      
+      
+        <meta name="author" content="Dan McCreary">
+      
+      
+        <link rel="canonical" href="https://dmccreary.github.io/ai-for-mechanical-engineers/chapters/08-errors-ai-code-debugging/">
+      
+      
+        <link rel="prev" href="../07-python-fundamentals/">
+      
+      
+        <link rel="next" href="../09-mechanics-models-ai/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../img/favicon.ico">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Errors, AI-Generated Code, and Debugging - AI for Mechanical Engineers</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../css/extra.css">
+    
+      <link rel="stylesheet" href="../../css/mascot.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#errors-ai-generated-code-and-debugging" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="AI for Mechanical Engineers" class="md-header__button md-logo" aria-label="AI for Mechanical Engineers" data-md-component="logo">
+      
+  <img src="../../img/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            AI for Mechanical Engineers
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Errors, AI-Generated Code, and Debugging
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="orange"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="orange"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Share" aria-label="Share" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/dmccreary/ai-for-mechanical-engineers" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub Repo
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="AI for Mechanical Engineers" class="md-nav__button md-logo" aria-label="AI for Mechanical Engineers" data-md-component="logo">
+      
+  <img src="../../img/logo.png" alt="logo">
+
+    </a>
+    AI for Mechanical Engineers
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/dmccreary/ai-for-mechanical-engineers" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub Repo
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../course-description/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Course Description
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapters
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Chapters
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-engineering-units-estimation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Engineering, Units, and Estimation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-how-ai-assistants-work/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. How AI Assistants Work and Where They Fail
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-framing-problems-prompts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Framing Engineering Problems and Writing Prompts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-context-privacy-iteration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Context, Privacy, and Prompt Iteration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-verifying-ai-output/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Verifying AI Output
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-learning-with-ai-integrity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Learning with AI and Academic Integrity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07-python-fundamentals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Python Fundamentals with Thonny
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Errors, AI-Generated Code, and Debugging
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Errors, AI-Generated Code, and Debugging
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#concepts-covered" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Concepts Covered
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#prerequisites" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prerequisites
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-three-kinds-of-errors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Three Kinds of Errors
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The Three Kinds of Errors">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#syntax-error" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Syntax Error
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#runtime-error" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Runtime Error
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#error-message-reading" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Error Message Reading
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#logic-error" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Logic Error
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Logic Error">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#diagram-error-kind-sorter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagram: Error Kind Sorter
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#asking-for-code-and-reading-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Asking for Code and Reading It
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Asking for Code and Reading It">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ai-code-generation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AI Code Generation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#code-reading" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Code Reading
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#line-by-line-explanation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Line-by-Line Explanation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#invented-library-function" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Invented Library Function
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#finding-the-bug" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Finding the Bug
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Finding the Bug">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#print-debugging" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Print Debugging
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#minimal-failing-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Minimal Failing Example
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#test-case" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test Case
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Test Case">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#diagram-test-prediction-bench" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagram: Test Prediction Bench
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ai-assisted-debugging" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AI-Assisted Debugging
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="AI-Assisted Debugging">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#diagram-debug-request-builder" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagram: Debug Request Builder
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#code-review-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Code Review Checklist
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#key-takeaways" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key Takeaways
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../09-mechanics-models-ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Mechanics Models Checked with AI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../10-pico-micropython/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Raspberry Pi Pico and MicroPython
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../11-electricity-circuit-safety/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Electricity and Circuit Safety
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../12-sensors-actuators/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Sensors, Actuators, and Fault Isolation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../13-measurement-uncertainty/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Measurement, Uncertainty, and Calibration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../14-logging-plotting-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Logging, Plotting, and Comparing Predictions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../15-engineering-design-ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Engineering Design with AI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../16-robot-arms-safe-ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    16. Robot Arms and Safe AI Control
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../17-communication-capstone/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    17. Communicating Results and the Capstone Project
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../learning-graph/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Learning Graph
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../sims/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MicroSims
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../references/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    References
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../license/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    License
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contact/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contact
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#concepts-covered" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Concepts Covered
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#prerequisites" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prerequisites
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-three-kinds-of-errors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Three Kinds of Errors
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The Three Kinds of Errors">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#syntax-error" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Syntax Error
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#runtime-error" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Runtime Error
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#error-message-reading" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Error Message Reading
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#logic-error" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Logic Error
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Logic Error">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#diagram-error-kind-sorter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagram: Error Kind Sorter
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#asking-for-code-and-reading-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Asking for Code and Reading It
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Asking for Code and Reading It">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ai-code-generation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AI Code Generation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#code-reading" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Code Reading
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#line-by-line-explanation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Line-by-Line Explanation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#invented-library-function" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Invented Library Function
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#finding-the-bug" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Finding the Bug
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Finding the Bug">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#print-debugging" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Print Debugging
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#minimal-failing-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Minimal Failing Example
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#test-case" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test Case
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Test Case">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#diagram-test-prediction-bench" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagram: Test Prediction Bench
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ai-assisted-debugging" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AI-Assisted Debugging
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="AI-Assisted Debugging">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#diagram-debug-request-builder" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagram: Debug Request Builder
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#code-review-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Code Review Checklist
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#key-takeaways" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key Takeaways
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Chapters
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/dmccreary/ai-for-mechanical-engineers/blob/main/docs/chapters/08-errors-ai-code-debugging/index.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="errors-ai-generated-code-and-debugging">Errors, AI-Generated Code, and Debugging<a class="headerlink" href="#errors-ai-generated-code-and-debugging" title="Permanent link">&para;</a></h1>
+<h2 id="summary">Summary<a class="headerlink" href="#summary" title="Permanent link">&para;</a></h2>
+<p>This chapter covers the three kinds of errors and how to read error messages, then shows how to ask an AI assistant for code, read it line by line, test it, and debug it with help. It ends with a code review checklist and a warning about invented library functions.</p>
+<h2 id="concepts-covered">Concepts Covered<a class="headerlink" href="#concepts-covered" title="Permanent link">&para;</a></h2>
+<p>This chapter covers the following 13 concepts from the learning graph:</p>
+<table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Concept Impact Score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Syntax Error</td>
+<td>11</td>
+</tr>
+<tr>
+<td>Error Message Reading</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Runtime Error</td>
+<td>6</td>
+</tr>
+<tr>
+<td>Code Reading</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Logic Error</td>
+<td>5</td>
+</tr>
+<tr>
+<td>AI Code Generation</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Line-by-Line Explanation</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Print Debugging</td>
+<td>4</td>
+</tr>
+<tr>
+<td>AI-Assisted Debugging</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Invented Library Function</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Minimal Failing Example</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Test Case</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Code Review Checklist</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<h2 id="prerequisites">Prerequisites<a class="headerlink" href="#prerequisites" title="Permanent link">&para;</a></h2>
+<p>This chapter builds on concepts from:</p>
+<ul>
+<li><a href="../02-how-ai-assistants-work/">Chapter 2: How AI Assistants Work and Where They Fail</a></li>
+<li><a href="../03-framing-problems-prompts/">Chapter 3: Framing Engineering Problems and Writing Prompts</a></li>
+<li><a href="../05-verifying-ai-output/">Chapter 5: Verifying AI Output</a></li>
+<li><a href="../07-python-fundamentals/">Chapter 7: Python Fundamentals with Thonny</a></li>
+</ul>
+<div class="admonition mascot-welcome">
+<p class="admonition-title">Code That Runs Is Not Code That Is Right</p>
+<p><img alt="Gage waving welcome" class="mascot-admonition-img" src="../../img/mascot/welcome.png" />
+By the end of this chapter you will be able to take a function an assistant wrote, break it on purpose with a handful of numbers you can check by hand, and either trust it or send it back with evidence. Error messages stop being scary and become directions. Trust, then measure!</p>
+</div>
+<p><a href="../07-python-fundamentals/">Chapter 7</a> taught you to read, run, and predict short programs. Real programs, and nearly every program an assistant writes for you, do not work the first time. This chapter is about what to do next. You will learn to read the message when Python complains, to find the problem when Python stays silent, and to test code you did not write before you rely on it.</p>
+<p>The chapter follows the course loop: predict, ask, check, measure, explain. An assistant's code is a claim, like any other answer from it. The test that matters is a number you worked out yourself.</p>
+<p>Every program and every error message in this chapter was run with Python 3.11 on a laptop, and the output shown is what that run printed. Python's wording changes between versions, and the Python inside your Thonny may be a different version, so its messages may be worded differently from what you see here. The ideas do not change. Where a message includes a file path, we show only the file name.</p>
+<h2 id="the-three-kinds-of-errors">The Three Kinds of Errors<a class="headerlink" href="#the-three-kinds-of-errors" title="Permanent link">&para;</a></h2>
+<p>An <strong>error</strong> here means any gap between what you meant a program to do and what it does. The useful way to sort errors is by when, and how loudly, you find out about them.</p>
+<table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>When you find out</th>
+<th>What Python does</th>
+<th>Typical causes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Syntax error</td>
+<td>Before any line runs</td>
+<td>Refuses to start and points at the problem</td>
+<td>Missing bracket, colon, or quote; wrong indentation</td>
+</tr>
+<tr>
+<td>Runtime error</td>
+<td>While the program runs</td>
+<td>Stops at the failing line and prints a traceback</td>
+<td>Misspelled name, wrong type, divide by zero, bad index</td>
+</tr>
+<tr>
+<td>Logic error</td>
+<td>Only if you check the answer</td>
+<td>Runs to the end and prints a result</td>
+<td>Wrong formula, wrong unit, loop that stops early</td>
+</tr>
+</tbody>
+</table>
+<p><em>Learning Python</em> covers the same three kinds, with a short exercise, in <a href="https://dmccreary.github.io/learning-python/chapters/23-error-handling-debugging/#three-types-of-errors">Three types of errors</a>. We add what matters for checking code written by an assistant: a syntax error or a crash costs you minutes, and a logic error can cost you a design.</p>
+<h3 id="syntax-error">Syntax Error<a class="headerlink" href="#syntax-error" title="Permanent link">&para;</a></h3>
+<p>A <strong>syntax error</strong> is a line that breaks Python's grammar, so Python cannot understand the program and refuses to run any of it. Python reads the whole file before it runs the first line. One missing character on line 40 therefore stops lines 1 to 39 from running, even though they were fine.</p>
+<p>Syntax errors have a few usual sources. You mistype something. Or you paste an assistant's code and lose its indentation, or the chat cut the reply off before the last closing bracket. Whatever the source, Python reports what it expected and where.</p>
+<p><strong>Worked example.</strong> The program below computes the marker torque from Chapter 1. It is missing one character: the closing bracket on line 3. Predict what Python does with line 4, the <code>print</code>, before you read on.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">mass_kg</span> <span class="o">=</span> <span class="mf">0.020</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">distance_m</span> <span class="o">=</span> <span class="mf">0.150</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">torque_nm</span> <span class="o">=</span> <span class="p">(</span><span class="n">mass_kg</span> <span class="o">*</span> <span class="mf">9.81</span> <span class="o">*</span> <span class="n">distance_m</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"Torque:"</span><span class="p">,</span> <span class="n">torque_nm</span><span class="p">,</span> <span class="s2">"N*m"</span><span class="p">)</span>
+</span></code></pre></div>
+<p>Output:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>  File "arm_torque.py", line 3
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    torque_nm = (mass_kg * 9.81 * distance_m
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>                ^
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>SyntaxError: '(' was never closed
+</span></code></pre></div>
+<p>The <code>print</code> never runs, and neither does line 1 or 2, because Python stopped before starting. The message names the exact problem, and the caret <code>^</code> sits under the bracket that was opened and never closed. The fix is to add <code>)</code> at the end of line 3. Some Python versions report this same mistake as a plain <code>invalid syntax</code> on the line after the real mistake, which is line 4 here. So the rule is to look at the line Python names and the line above it.</p>
+<p>The table shows four more syntax errors, each from a short program that was run, with the message Python 3.11 printed.</p>
+<table>
+<thead>
+<tr>
+<th>Mistake</th>
+<th>Message Python 3.11 printed</th>
+<th>What to look for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>if torque_nm &lt;= limit_nm</code> with no colon</td>
+<td><code>SyntaxError: expected ':'</code></td>
+<td>The end of an <code>if</code>, <code>for</code>, <code>while</code>, or <code>def</code> line</td>
+</tr>
+<tr>
+<td><code>if torque_nm = limit_nm:</code></td>
+<td><code>SyntaxError: invalid syntax. Maybe you meant '==' or ':=' instead of '='?</code></td>
+<td>One equal sign where a comparison needs two</td>
+</tr>
+<tr>
+<td><code>print</code> line not indented under an <code>if</code></td>
+<td><code>IndentationError: expected an indented block after 'if' statement on line 3</code></td>
+<td>The line after a colon needs four spaces</td>
+</tr>
+<tr>
+<td><code>print "Done"</code></td>
+<td><code>SyntaxError: Missing parentheses in call to 'print'. Did you mean print(...)?</code></td>
+<td>Old Python 2 style from an old example</td>
+</tr>
+</tbody>
+</table>
+<p>An <code>IndentationError</code> is a kind of syntax error, so it follows the same rules.</p>
+<h3 id="runtime-error">Runtime Error<a class="headerlink" href="#runtime-error" title="Permanent link">&para;</a></h3>
+<p>A <strong>runtime error</strong> is a failure that happens while a program is running. The grammar was fine, so Python started, ran line after line, and then reached an instruction it could not carry out. Python stops at that line and <em>raises an exception</em>, which is a named error with a message. Everything before the failing line has already run, so any <code>print</code> output before it still appears. Nothing after it runs.</p>
+<p><strong>Worked example.</strong> This is the same torque program, now with a typing slip on line 5: <code>distnace_m</code> for <code>distance_m</code>. A <code>print("Start")</code> is added at the top to show which lines ran.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"Start"</span><span class="p">)</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">mass_kg</span> <span class="o">=</span> <span class="mf">0.020</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">distance_m</span> <span class="o">=</span> <span class="mf">0.150</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">weight_n</span> <span class="o">=</span> <span class="n">mass_kg</span> <span class="o">*</span> <span class="mf">9.81</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="n">torque_nm</span> <span class="o">=</span> <span class="n">weight_n</span> <span class="o">*</span> <span class="n">distnace_m</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"Torque:"</span><span class="p">,</span> <span class="n">torque_nm</span><span class="p">,</span> <span class="s2">"N*m"</span><span class="p">)</span>
+</span></code></pre></div>
+<p>Output:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>Start
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>Traceback (most recent call last):
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>  File "arm_torque.py", line 5, in &lt;module&gt;
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>    torque_nm = weight_n * distnace_m
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>                           ^^^^^^^^^^
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>NameError: name 'distnace_m' is not defined. Did you mean: 'distance_m'?
+</span></code></pre></div>
+<p><code>Start</code> printed, so lines 1 to 4 ran. Line 5 failed because Python has no variable called <code>distnace_m</code>; it only knows <code>distance_m</code>. The last line gives the exception name, <code>NameError</code>, and the reason. The <code>Did you mean</code> hint appears in newer Python versions and only for near misses, so do not count on it. Line 6 never ran. The fix is to correct the spelling.</p>
+<p>Most runtime errors an engineer meets come from a short list. Each row below comes from a run in this chapter's scratch folder.</p>
+<table>
+<thead>
+<tr>
+<th>Exception</th>
+<th>Message from the run</th>
+<th>Usual cause</th>
+<th>What to check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>NameError</code></td>
+<td><code>name 'torque_Nm' is not defined. Did you mean: 'torque_nm'?</code></td>
+<td>Misspelled name or wrong capital letter</td>
+<td>Every name in the line</td>
+</tr>
+<tr>
+<td><code>TypeError</code></td>
+<td><code>can't multiply sequence by non-int of type 'float'</code></td>
+<td>Text where a number is needed (<code>"0.150"</code> in quotes)</td>
+<td>The type of each value (Chapter 7)</td>
+</tr>
+<tr>
+<td><code>ValueError</code></td>
+<td><code>could not convert string to float: '150 mm'</code></td>
+<td>The right type with an unusable value, such as a unit left in the text</td>
+<td>What you pass to <code>float(...)</code></td>
+</tr>
+<tr>
+<td><code>ValueError</code></td>
+<td><code>math domain error</code></td>
+<td>A math function given an input it cannot take, such as <code>math.sqrt(-4)</code></td>
+<td>Whether the input can be negative</td>
+</tr>
+<tr>
+<td><code>ZeroDivisionError</code></td>
+<td><code>division by zero</code></td>
+<td>A divisor that is zero, often an empty list or a zero input</td>
+<td>Where the divisor comes from</td>
+</tr>
+<tr>
+<td><code>IndexError</code></td>
+<td><code>list index out of range</code></td>
+<td>Asking for item 2 of a two-item list (counting starts at 0)</td>
+<td>The index and the list length</td>
+</tr>
+</tbody>
+</table>
+<p><em>Learning Python</em> has a similar table of <a href="https://dmccreary.github.io/learning-python/chapters/23-error-handling-debugging/#common-exception-types">common exception types</a>. A runtime error is the friendly kind of failure, because Python tells you it happened and where.</p>
+<h3 id="error-message-reading">Error Message Reading<a class="headerlink" href="#error-message-reading" title="Permanent link">&para;</a></h3>
+<p><strong>Error message reading</strong> is the skill of pulling three facts out of what Python prints when a program fails: what kind of failure it was (the exception name), what Python says about it (the message), and where it happened (the file, the line, and the chain of function calls that led there). The three facts take half a minute to find once you know where to look.</p>
+<p>The standard guide is to read from the bottom up. <em>Learning Python</em> explains this in <a href="https://dmccreary.github.io/learning-python/chapters/23-error-handling-debugging/#reading-a-traceback">Reading a traceback</a>. In short, the last line gives the exception type and message, the line above it shows the code that failed, and the line above that gives the file and line number. We do not repeat that lesson here. We add the case it leaves out: when a function calls another function, the traceback has more than one entry, and the failing line is not always where the mistake is.</p>
+<p>The program below defines two functions. <code>pin_area_m2</code> turns a pin's diameter in millimeters into a cross-section area in square meters. <code>pin_stress_pa</code> divides a force by that area to get the stress in pascals. The last two lines try a 2 mm pin, then a pin with a diameter of 0.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="k">def</span><span class="w"> </span><span class="nf">pin_area_m2</span><span class="p">(</span><span class="n">diameter_mm</span><span class="p">):</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    <span class="n">radius_m</span> <span class="o">=</span> <span class="n">diameter_mm</span> <span class="o">/</span> <span class="mi">2</span> <span class="o">/</span> <span class="mi">1000</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    <span class="k">return</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">radius_m</span> <span class="o">**</span> <span class="mi">2</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="k">def</span><span class="w"> </span><span class="nf">pin_stress_pa</span><span class="p">(</span><span class="n">force_n</span><span class="p">,</span> <span class="n">diameter_mm</span><span class="p">):</span>
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>    <span class="k">return</span> <span class="n">force_n</span> <span class="o">/</span> <span class="n">pin_area_m2</span><span class="p">(</span><span class="n">diameter_mm</span><span class="p">)</span>
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>
+</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="nb">print</span><span class="p">(</span><span class="n">pin_stress_pa</span><span class="p">(</span><span class="mi">5000</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">))</span>
+</span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="nb">print</span><span class="p">(</span><span class="n">pin_stress_pa</span><span class="p">(</span><span class="mi">5000</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+</span></code></pre></div>
+<p>Output:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>1591549430.9189534
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>Traceback (most recent call last):
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>  File "pin_stress.py", line 11, in &lt;module&gt;
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>    print(pin_stress_pa(5000, 0))
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>          ^^^^^^^^^^^^^^^^^^^^^^
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>  File "pin_stress.py", line 8, in pin_stress_pa
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>    return force_n / pin_area_m2(diameter_mm)
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>           ~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~
+</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>ZeroDivisionError: float division by zero
+</span></code></pre></div>
+<p><strong>Step 1: Read the last line.</strong> <code>ZeroDivisionError: float division by zero</code>. Some division had a divisor of 0.0.</p>
+<p><strong>Step 2: Read the code line just above it.</strong> <code>return force_n / pin_area_m2(diameter_mm)</code>, on line 8, in <code>pin_stress_pa</code>. The only division on that line has <code>pin_area_m2(diameter_mm)</code> as its divisor, so that area was zero.</p>
+<p><strong>Step 3: Read upward for the calls.</strong> Line 11 called <code>pin_stress_pa(5000, 0)</code>. The traceback lists the calls in order, oldest first, so the newest call is closest to the error.</p>
+<p><strong>Step 4: Decide where the mistake is.</strong> The first call printed 1591549430.9 Pa, which is 1.59 GPa and agrees with Chapter 1's pin stress for 5000 N on a 2 mm pin. So the code is sound. A diameter of 0 gives an area of 0, and Python cannot divide by it. Python noticed the problem on line 8, but the bad input came in on line 11. The question for the engineer is whether a 0 mm pin is a mistake in the data or a case the function should reject with a clear message.</p>
+<div class="admonition mascot-encourage">
+<p class="admonition-title">A Wall of Red Text Is Mostly Padding</p>
+<p><img alt="Gage encouraging" class="mascot-admonition-img" src="../../img/mascot/encouraging.png" />
+A page of error text looks worse than it is, and nearly everyone's first reaction is to look away. You have already read tables and equations, so read this one the same way: find the last line, then the line number, then the quoted code, and ignore everything else on the first pass.</p>
+</div>
+<p>If you still do not understand a message, copy its last line and the code line quoted above it into a search box, or give both to an assistant along with your code (see AI-Assisted Debugging below). The next section is about the error that prints no message at all.</p>
+<h3 id="logic-error">Logic Error<a class="headerlink" href="#logic-error" title="Permanent link">&para;</a></h3>
+<p>A <strong>logic error</strong> is a mistake that does not stop the program and does not print a message, so the program finishes and shows a wrong answer. Python checks grammar and arithmetic. It never checks meaning, so it cannot tell that your formula is the wrong formula or that a number is in the wrong unit.</p>
+<p>Logic errors are the dangerous kind for engineers, because the output looks like a result. A wrong torque or stress prints in the same tidy format as a right one.</p>
+<p><strong>Worked example.</strong> The function below computes the cross-section area of a round pin from its diameter, then the stress in the pin. It was written quickly, as an assistant might write it. Chapter 1's hand estimate for a 2 mm pin carrying 5000 N is about 1.6 GPa. Predict whether this program agrees.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="k">def</span><span class="w"> </span><span class="nf">pin_area_m2</span><span class="p">(</span><span class="n">diameter_mm</span><span class="p">):</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>    <span class="n">diameter_m</span> <span class="o">=</span> <span class="n">diameter_mm</span> <span class="o">/</span> <span class="mi">1000</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>    <span class="k">return</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">diameter_m</span> <span class="o">**</span> <span class="mi">2</span>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="k">def</span><span class="w"> </span><span class="nf">pin_stress_pa</span><span class="p">(</span><span class="n">force_n</span><span class="p">,</span> <span class="n">diameter_mm</span><span class="p">):</span>
+</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>    <span class="k">return</span> <span class="n">force_n</span> <span class="o">/</span> <span class="n">pin_area_m2</span><span class="p">(</span><span class="n">diameter_mm</span><span class="p">)</span>
+</span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>
+</span><span id="__span-6-10"><a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="n">stress_pa</span> <span class="o">=</span> <span class="n">pin_stress_pa</span><span class="p">(</span><span class="mi">5000</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">)</span>
+</span><span id="__span-6-11"><a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"Pin stress:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">stress_pa</span> <span class="o">/</span> <span class="mf">1e6</span><span class="p">),</span> <span class="s2">"MPa"</span><span class="p">)</span>
+</span></code></pre></div>
+<p>Output:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>Pin stress: 398 MPa
+</span></code></pre></div>
+<p>No error, no warning, and a tidy number. The prediction was about 1590 MPa, so the program's answer is four times too small. The cause is in <code>pin_area_m2</code>. The area of a circle is <span class="arithmatex">\( \pi r^2 \)</span> or <span class="arithmatex">\( \pi d^2 / 4 \)</span>, and the function used <span class="arithmatex">\( \pi d^2 \)</span>, the diameter in place of the radius. Squaring the diameter makes the area four times too big, so the stress comes out four times too small. A stress that is too small is the dangerous direction for a design.</p>
+<p>One known answer finds it. Chapter 1 gives the area of a 2 mm pin as <span class="arithmatex">\( 3.14 \times 10^{-6} \)</span> m². The program's function returns <span class="arithmatex">\( 1.26 \times 10^{-5} \)</span> m² for the same pin. After changing the return line to <code>math.pi * diameter_m ** 2 / 4</code>, the corrected program prints <code>Pin stress: 1592 MPa</code>, which matches the hand estimate.</p>
+<div class="admonition mascot-thinking">
+<p class="admonition-title">Silence Is Not Evidence</p>
+<p><img alt="Gage thinking" class="mascot-admonition-img" src="../../img/mascot/thinking.png" />
+A crash tells you something is wrong. A clean run tells you only that Python could follow the instructions, not that the instructions mean what you meant. The only defense against a logic error is an answer you got some other way, which is why Chapter 5 had you predict before you ask.</p>
+</div>
+<p>The next specification practices sorting the three kinds.</p>
+<h4 id="diagram-error-kind-sorter">Diagram: Error Kind Sorter<a class="headerlink" href="#diagram-error-kind-sorter" title="Permanent link">&para;</a></h4>
+<details>
+<summary>Error Kind Sorter</summary>
+<p>Type: microsim
+<strong>sim-id:</strong> error-kind-sorter<br/>
+<strong>Library:</strong> p5.js<br/>
+<strong>Status:</strong> Specified<br/>
+<strong>Bloom Level:</strong> Understand<br/>
+<strong>Bloom Verb:</strong> classify<br/>
+<strong>Learning Objective:</strong> The learner will classify each of 9 short Python programs as a syntax error, a runtime error, or a logic error, given the program and what it printed, with at least 7 of 9 correct on the first attempt.</p>
+<p><strong>Prerequisites:</strong> syntax error, runtime error, logic error, exception, traceback (all defined in the section "The Three Kinds of Errors" above), and the hand expectations used in Chapters 1 and 7.</p>
+<p><strong>Evidence of Mastery:</strong> For each program the learner commits one of three kinds before the reason is shown. An answer is correct when it matches the Correct kind column in Content. Mastery is 7 of 9 correct on the first attempt. Reading the reason afterward is not evidence.</p>
+<p><strong>Misconceptions:</strong> (1) A program that prints an answer without an error message is correct. (2) A crash on line 5 means the mistake is a syntax error. (3) Python can tell when a formula is wrong or a unit is wrong.</p>
+<p><strong>Instructional Rationale:</strong> Classifying (an Understand-level verb) requires the learner to match each program's behavior to a category, so the learner commits a kind before seeing the reason. Mixing three logic errors that print plausible numbers among six messages forces the learner to ask "did the program print a message, and did it print the right number?", the habit the chapter teaches.</p>
+<p><strong>Content:</strong></p>
+<p>Each item shows the program lines, what Python printed (output text), and what the programmer expected. All outputs were produced by running the program in Python 3.11; file paths are shortened to the file name.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Program</th>
+<th>What Python printed</th>
+<th>What the programmer expected</th>
+<th>Correct kind</th>
+<th>Why (shown as feedback)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>reach_mm = 180</code> then <code>if reach_mm &gt; 200</code> (no colon) then <code>print("Too far")</code></td>
+<td><code>SyntaxError: expected ':'</code></td>
+<td>"Too far" only if the reach is above 200 mm</td>
+<td>Syntax</td>
+<td>Python found the missing colon before running any line.</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>torque_nm = 0.02943</code> then <code>print(torque_Nm)</code></td>
+<td><code>NameError: name 'torque_Nm' is not defined. Did you mean: 'torque_nm'?</code></td>
+<td>The torque printed</td>
+<td>Runtime</td>
+<td>The grammar was fine, and Python stopped on the line that used a name that does not exist.</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>for angle_deg in range(0, 90, 30):</code> then <code>print(angle_deg)</code></td>
+<td>Three lines: <code>0</code>, <code>30</code>, <code>60</code></td>
+<td>Four lines: 0, 30, 60, and 90</td>
+<td>Logic</td>
+<td>No message appeared, and the loop stopped before 90 because <code>range</code> excludes its stop value.</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>print "Done"</code></td>
+<td><code>SyntaxError: Missing parentheses in call to 'print'. Did you mean print(...)?</code></td>
+<td>The word Done printed</td>
+<td>Syntax</td>
+<td>Python 3 requires parentheses, and Python refused before running.</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>reach_m = float("150 mm") / 1000</code> then <code>print(reach_m)</code></td>
+<td><code>ValueError: could not convert string to float: '150 mm'</code></td>
+<td>0.15</td>
+<td>Runtime</td>
+<td>The syntax was fine, and the text "150 mm" cannot be turned into a number while the program runs.</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>distance_mm = 400</code>, <code>time_s = 0.2</code>, <code>speed_mps = distance_mm / time_s</code>, <code>print(speed_mps)</code></td>
+<td><code>2000.0</code></td>
+<td>About 2 m/s (0.4 m in 0.2 s)</td>
+<td>Logic</td>
+<td>No message appeared, and the answer is 1000 times too big because millimeters were divided by seconds but the name says m/s.</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>link_lengths_m = [0.10, 0.10</code> then <code>print(link_lengths_m)</code></td>
+<td><code>SyntaxError: '[' was never closed</code></td>
+<td>The two lengths printed</td>
+<td>Syntax</td>
+<td>Python found the unclosed bracket before running any line.</td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>link_lengths_m = [0.10, 0.10]</code> then <code>print(link_lengths_m[2])</code></td>
+<td><code>IndexError: list index out of range</code></td>
+<td>The second link length</td>
+<td>Runtime</td>
+<td>The list has items 0 and 1 only, and the failure happens when the line runs.</td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>import math</code>, then <code>def pin_area_m2(diameter_mm):</code>, then <code>diameter_m = diameter_mm / 1000</code>, then <code>return math.pi * diameter_m ** 2</code>, then <code>print(pin_area_m2(2.0))</code></td>
+<td><code>1.2566370614359172e-05</code></td>
+<td>About 3.14e-06 m² (Chapter 1)</td>
+<td>Logic</td>
+<td>No message appeared, and the area is four times too big because the diameter was squared instead of the radius.</td>
+</tr>
+</tbody>
+</table>
+<p>The three kinds appear three times each. The item order is fixed.</p>
+<p><strong>Provenance:</strong> Items 1 to 8 are written for this sim from the chapter's examples and from the exceptions listed in its table. Item 9 is the chapter's pin example. The printed outputs were produced by running each program in Python 3.11 (item 6 uses illustrative values of 400 mm and 0.2 s, and the sim labels them "illustrative").</p>
+<p><strong>Rules:</strong> An answer is correct when it matches the Correct kind column exactly. The three kinds are Syntax, Runtime, and Logic. The score counts first commitments only. There is no partial credit and an item cannot be answered twice.</p>
+<p><strong>Learner Activity:</strong></p>
+<ol>
+<li>The learner reads the program, what Python printed, and what the programmer expected for item 1.</li>
+<li>The learner chooses Syntax, Runtime, or Logic and presses Commit.</li>
+<li>The sim shows whether the answer was right, the Why sentence, and the correct kind. The learner presses Next.</li>
+<li>This repeats through item 9. A summary shows the count correct out of 9 and lists each missed item with its correct kind and Why sentence.</li>
+</ol>
+<p><strong>Feedback:</strong> Nine items, fixed order, one attempt each. Correct: "Correct: <kind>. <Why>". Incorrect: "Not quite: this is a <kind> error. <Why>". A running count "Correct: n of 9" is shown. The summary says "Mastery reached" when the count is 7 or more, and otherwise says "Re-read the items you missed and try again"; trying again restarts at item 1.</p>
+<p><strong>Starting State:</strong> Item 1 with its program, its output, its expectation, three kind choices, and the question "Which kind of error is this?"</p>
+<p><strong>Chapter Anchors:</strong> The chapter's table of kinds (syntax before running, runtime while running, logic only if you check). The chapter's pin example (3.14e-6 m² expected, 1.26e-5 m² printed). The chapter states that Python 3.11 was used and that wording changes between versions.</p>
+</details>
+<h2 id="asking-for-code-and-reading-it">Asking for Code and Reading It<a class="headerlink" href="#asking-for-code-and-reading-it" title="Permanent link">&para;</a></h2>
+<h3 id="ai-code-generation">AI Code Generation<a class="headerlink" href="#ai-code-generation" title="Permanent link">&para;</a></h3>
+<p><strong>AI code generation</strong> is asking an assistant to write code from a description in plain language. The assistant does not understand your arm. As Chapter 2 explained, it continues text so that it looks like code it has seen, so the result is likely to look right whether or not it is right. Unless the assistant has a tool that runs code, it has not run what it wrote. Even then, you check.</p>
+<p>Your request decides the quality of the first draft. Chapter 3's prompt elements apply directly, and three more matter for code: say what version of the language you use and where it runs (laptop or board), say how units must appear in names, and ask for example answers you can compare with your own. If the code is for a Pico, name which board, the original Pico or the Pico 2 W, because the two differ in details.</p>
+<p><strong>Worked example.</strong> You need a function for the distance from the shoulder to the hand of a two-link arm. First predict. With both links 0.10 m and the arm straight, the reach is 0.20 m. With the elbow bent 60°, Chapter 7's example gave about 0.173 m. With the elbow bent 90°, the two links form the legs of a right triangle, so the reach is <span class="arithmatex">\( 0.10 \times \sqrt{2} \approx 0.141 \)</span> m.</p>
+<p>The request below follows the rules above.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>I am a first-year mechanical engineering student. I will run this in
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>Python 3 in Thonny on my laptop, not on a Pico. Write a function
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>hand_reach_m(link1_m, link2_m, elbow_deg) that returns the distance in
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>meters from the shoulder to the hand of a two-link arm moving in one
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>plane. The elbow angle is the bend from a fully straight arm, so 0
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>means straight. Put the unit in every variable name, add a docstring
+</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>that states the assumptions, and give me three example calls with the
+</span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>results I should expect: elbow angles 0, 60, and 90 degrees, both
+</span><span id="__span-8-9"><a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>links 0.10 m.
+</span></code></pre></div>
+<p>An assistant might reply with code like the program below. The reply is an example written for this book in the style assistants use, not a recording of any one product, and a real reply will differ in details. Before the code, here is what it does. It converts the elbow angle to radians, uses the law of cosines to find the squared distance, and takes the square root. The law of cosines gives</p>
+<div class="arithmatex">\[ r^2 = l_1^2 + l_2^2 + 2\, l_1 l_2 \cos\theta_e \]</div>
+<p>where:</p>
+<ul>
+<li><span class="arithmatex">\( r \)</span> is the distance from shoulder to hand, in meters (m)</li>
+<li><span class="arithmatex">\( l_1 \)</span> and <span class="arithmatex">\( l_2 \)</span> are the two link lengths, in meters (m)</li>
+<li><span class="arithmatex">\( \theta_e \)</span> is the elbow bend from a straight arm, in degrees (°)</li>
+</ul>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="k">def</span><span class="w"> </span><span class="nf">hand_reach_m</span><span class="p">(</span><span class="n">link1_m</span><span class="p">,</span> <span class="n">link2_m</span><span class="p">,</span> <span class="n">elbow_deg</span><span class="p">):</span>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="w">    </span><span class="sd">"""Return the shoulder-to-hand distance in meters for a two-link arm.</span>
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>
+</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="sd">    elbow_deg is the bend from a straight arm (0 means fully straight).</span>
+</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="sd">    Assumes both links are rigid and the arm moves in one plane.</span>
+</span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="sd">    """</span>
+</span><span id="__span-9-9"><a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a>    <span class="n">elbow_rad</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">elbow_deg</span><span class="p">)</span>
+</span><span id="__span-9-10"><a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a>    <span class="n">reach_sq</span> <span class="o">=</span> <span class="n">link1_m</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">+</span> <span class="n">link2_m</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">link1_m</span> <span class="o">*</span> <span class="n">link2_m</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">elbow_rad</span><span class="p">)</span>
+</span><span id="__span-9-11"><a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a>    <span class="k">return</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">reach_sq</span><span class="p">)</span>
+</span><span id="__span-9-12"><a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a>
+</span><span id="__span-9-13"><a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a><span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">hand_reach_m</span><span class="p">(</span><span class="mf">0.10</span><span class="p">,</span> <span class="mf">0.10</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="mi">4</span><span class="p">))</span>
+</span><span id="__span-9-14"><a id="__codelineno-9-14" name="__codelineno-9-14" href="#__codelineno-9-14"></a><span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">hand_reach_m</span><span class="p">(</span><span class="mf">0.10</span><span class="p">,</span> <span class="mf">0.10</span><span class="p">,</span> <span class="mi">60</span><span class="p">),</span> <span class="mi">4</span><span class="p">))</span>
+</span><span id="__span-9-15"><a id="__codelineno-9-15" name="__codelineno-9-15" href="#__codelineno-9-15"></a><span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">hand_reach_m</span><span class="p">(</span><span class="mf">0.10</span><span class="p">,</span> <span class="mf">0.10</span><span class="p">,</span> <span class="mi">90</span><span class="p">),</span> <span class="mi">4</span><span class="p">))</span>
+</span></code></pre></div>
+<p>Output:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>0.2
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>0.1732
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>0.1414
+</span></code></pre></div>
+<p>The three answers match the three predictions: 0.20, 0.173, and 0.141 m. That is the right outcome for a first draft, and it earns trust only for those three inputs. The request asked for examples, but the assistant's own expected values are claims too. Your predictions, worked out before you asked, are what make the comparison mean something.</p>
+<h3 id="code-reading">Code Reading<a class="headerlink" href="#code-reading" title="Permanent link">&para;</a></h3>
+<p><strong>Code reading</strong> is working out what a piece of code does by reading it, without running it. It is the skill that lets you catch a mistake before it costs a run, and the only way to review code when you cannot run it, such as code meant for a board you do not have in your hand.</p>
+<p>Four questions cover most of it, and the table answers them for <code>hand_reach_m</code> above.</p>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Answer for <code>hand_reach_m</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What goes in, and in what units?</td>
+<td>Two lengths in meters and one angle in degrees</td>
+</tr>
+<tr>
+<td>What comes out, and in what unit?</td>
+<td>One number, a distance in meters</td>
+</tr>
+<tr>
+<td>What does each step do?</td>
+<td>Convert degrees to radians, add the terms of the law of cosines, take the square root</td>
+</tr>
+<tr>
+<td>What does it assume?</td>
+<td>A rigid arm in one plane, and an elbow angle measured from straight</td>
+</tr>
+</tbody>
+</table>
+<p>Two further habits help. Start with the <code>return</code> line and ask what it needs, then find where each of those values comes from. And when the docstring and the code disagree, trust the code, since the docstring is what the author intended. In this function the docstring says the angle is measured from a straight arm, and the <code>+</code> in front of the cosine term agrees: at 0° the cosine is 1, which gives <span class="arithmatex">\( (l_1 + l_2)^2 \)</span>. If the sign had been <code>-</code>, a straight arm would have returned the difference of the two link lengths, which is 0 for equal links, and the docstring would have been wrong.</p>
+<p>What the reading does not tell you: whether <code>math.cos</code> takes radians (it does, which is why the <code>math.radians</code> line is there), or what happens for an angle of 400°. Reading raises questions. Running tests answers them.</p>
+<h3 id="line-by-line-explanation">Line-by-Line Explanation<a class="headerlink" href="#line-by-line-explanation" title="Permanent link">&para;</a></h3>
+<p>A <strong>line-by-line explanation</strong> is a request that an assistant explain a piece of code one line at a time, in plain language, naming the unit of every variable. Use it when your own code reading stalls on a line, such as <code>** 2</code> or <code>math.radians(...)</code>. A good request is: "Explain each line of this function in one sentence, say what unit each variable holds, and do not change the code."</p>
+<p>The explanation is a claim like any other. Compare each sentence with its line, and test any doubtful line alone. Typing <code>math.radians(60)</code> in the Shell prints <code>1.0471975511965976</code>, which is 60° expressed as <span class="arithmatex">\( \pi/3 \)</span> radians. If the assistant said it returns degrees, you caught an error.</p>
+<h3 id="invented-library-function">Invented Library Function<a class="headerlink" href="#invented-library-function" title="Permanent link">&para;</a></h3>
+<p>An <strong>invented library function</strong> is a function, method, or module name that an assistant writes with complete confidence and that does not exist in the library it names. It is the code form of the invented reference from <a href="../02-how-ai-assistants-work/">Chapter 2</a>: the name follows the pattern of real names, so it looks right.</p>
+<p>Run the program below, which asks the <code>math</code> module for a function to limit an angle to a range. The assistant meant well, but the module in the Python used for this book has no such function.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="n">angle_deg</span> <span class="o">=</span> <span class="mi">95</span>
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="n">safe_deg</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">clamp</span><span class="p">(</span><span class="n">angle_deg</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">90</span><span class="p">)</span>
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="nb">print</span><span class="p">(</span><span class="n">safe_deg</span><span class="p">)</span>
+</span></code></pre></div>
+<p>Output:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>Traceback (most recent call last):
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>  File "clamp_test.py", line 4, in &lt;module&gt;
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>    safe_deg = math.clamp(angle_deg, 0, 90)
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>               ^^^^^^^^^^
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>AttributeError: module 'math' has no attribute 'clamp'
+</span></code></pre></div>
+<p>An <code>AttributeError</code> like this one is the usual sign. You can check any name before you run a long program: <code>print("clamp" in dir(math))</code> prints <code>False</code>, and <code>dir(math)</code> lists every name in the module. The official <a href="https://docs.python.org/3/library/math.html">math module documentation</a> is the reference. A missing module behaves differently: <code>ModuleNotFoundError: No module named 'x'</code> can mean the module is invented, or can mean it is real and not installed on your machine. Search for it in the official package documentation before you install anything an assistant names. A working replacement here is <code>min(max(95, 0), 90)</code>, which gives 90.</p>
+<h2 id="finding-the-bug">Finding the Bug<a class="headerlink" href="#finding-the-bug" title="Permanent link">&para;</a></h2>
+<p>When the program misbehaves, the next step is to find the line that causes it. Four tools do that: printing values, shrinking the program, testing with known answers, and, with care, asking an assistant.</p>
+<h3 id="print-debugging">Print Debugging<a class="headerlink" href="#print-debugging" title="Permanent link">&para;</a></h3>
+<p><strong>Print debugging</strong> is finding a bug by adding <code>print</code> statements that show the values a program is using at each step, then comparing those values with what you expected. It works because a logic error is a program doing something other than what you think it does, and printing shows what it is doing. <em>Learning Python</em> has a short section on <a href="https://dmccreary.github.io/learning-python/chapters/23-error-handling-debugging/#debugging-with-print">debugging with print</a>.</p>
+<p><strong>Worked example.</strong> The function below should add up the torque that several small parts exert on a shoulder joint. Each part is a pair of mass in grams and reach in millimeters, and the torque of one part is mass times g times reach, in base units. The loop converts each pair and adds it to a running total. The three parts are 20 g at 150 mm, 35 g at 90 mm, and 50 g at 40 mm.</p>
+<p>First predict: the three torques are about 0.03, 0.03, and 0.02 N·m, so the total is about 0.08 N·m.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">total_torque_nm</span><span class="p">(</span><span class="n">payloads</span><span class="p">):</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="w">    </span><span class="sd">"""payloads is a list of (mass_g, reach_mm) pairs."""</span>
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>    <span class="k">for</span> <span class="n">mass_g</span><span class="p">,</span> <span class="n">reach_mm</span> <span class="ow">in</span> <span class="n">payloads</span><span class="p">:</span>
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>        <span class="n">total_nm</span> <span class="o">=</span> <span class="mi">0</span>
+</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>        <span class="n">total_nm</span> <span class="o">=</span> <span class="n">total_nm</span> <span class="o">+</span> <span class="p">(</span><span class="n">mass_g</span> <span class="o">/</span> <span class="mi">1000</span><span class="p">)</span> <span class="o">*</span> <span class="mf">9.81</span> <span class="o">*</span> <span class="p">(</span><span class="n">reach_mm</span> <span class="o">/</span> <span class="mi">1000</span><span class="p">)</span>
+</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>    <span class="k">return</span> <span class="n">total_nm</span>
+</span><span id="__span-13-7"><a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a>
+</span><span id="__span-13-8"><a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a><span class="n">payloads</span> <span class="o">=</span> <span class="p">[(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">150</span><span class="p">),</span> <span class="p">(</span><span class="mi">35</span><span class="p">,</span> <span class="mi">90</span><span class="p">),</span> <span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="mi">40</span><span class="p">)]</span>
+</span><span id="__span-13-9"><a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"Total torque:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">total_torque_nm</span><span class="p">(</span><span class="n">payloads</span><span class="p">),</span> <span class="mi">4</span><span class="p">),</span> <span class="s2">"N*m"</span><span class="p">)</span>
+</span></code></pre></div>
+<p>Output:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>Total torque: 0.0196 N*m
+</span></code></pre></div>
+<p>The answer is 0.0196 N·m, about a quarter of the prediction. A quick reasoning check also fails it: every torque here is positive, so the total cannot be smaller than the largest single torque, which is near 0.03 N·m. Now add prints inside the loop. The version below shows each part's torque and the running total. Lines starting with <code>print</code> are temporary.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">total_torque_nm</span><span class="p">(</span><span class="n">payloads</span><span class="p">):</span>
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="w">    </span><span class="sd">"""payloads is a list of (mass_g, reach_mm) pairs."""</span>
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>    <span class="k">for</span> <span class="n">mass_g</span><span class="p">,</span> <span class="n">reach_mm</span> <span class="ow">in</span> <span class="n">payloads</span><span class="p">:</span>
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>        <span class="n">total_nm</span> <span class="o">=</span> <span class="mi">0</span>
+</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a>        <span class="n">torque_nm</span> <span class="o">=</span> <span class="p">(</span><span class="n">mass_g</span> <span class="o">/</span> <span class="mi">1000</span><span class="p">)</span> <span class="o">*</span> <span class="mf">9.81</span> <span class="o">*</span> <span class="p">(</span><span class="n">reach_mm</span> <span class="o">/</span> <span class="mi">1000</span><span class="p">)</span>
+</span><span id="__span-15-6"><a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">"item:"</span><span class="p">,</span> <span class="n">mass_g</span><span class="p">,</span> <span class="s2">"g at"</span><span class="p">,</span> <span class="n">reach_mm</span><span class="p">,</span> <span class="s2">"mm -&gt; torque"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">torque_nm</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="s2">"N*m"</span><span class="p">)</span>
+</span><span id="__span-15-7"><a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a>        <span class="n">total_nm</span> <span class="o">=</span> <span class="n">total_nm</span> <span class="o">+</span> <span class="n">torque_nm</span>
+</span><span id="__span-15-8"><a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">"running total:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">total_nm</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="s2">"N*m"</span><span class="p">)</span>
+</span><span id="__span-15-9"><a id="__codelineno-15-9" name="__codelineno-15-9" href="#__codelineno-15-9"></a>    <span class="k">return</span> <span class="n">total_nm</span>
+</span><span id="__span-15-10"><a id="__codelineno-15-10" name="__codelineno-15-10" href="#__codelineno-15-10"></a>
+</span><span id="__span-15-11"><a id="__codelineno-15-11" name="__codelineno-15-11" href="#__codelineno-15-11"></a><span class="n">payloads</span> <span class="o">=</span> <span class="p">[(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">150</span><span class="p">),</span> <span class="p">(</span><span class="mi">35</span><span class="p">,</span> <span class="mi">90</span><span class="p">),</span> <span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="mi">40</span><span class="p">)]</span>
+</span><span id="__span-15-12"><a id="__codelineno-15-12" name="__codelineno-15-12" href="#__codelineno-15-12"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"Total torque:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">total_torque_nm</span><span class="p">(</span><span class="n">payloads</span><span class="p">),</span> <span class="mi">4</span><span class="p">),</span> <span class="s2">"N*m"</span><span class="p">)</span>
+</span></code></pre></div>
+<p>Output:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>item: 20 g at 150 mm -&gt; torque 0.02943 N*m
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>running total: 0.02943 N*m
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>item: 35 g at 90 mm -&gt; torque 0.0309 N*m
+</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>running total: 0.0309 N*m
+</span><span id="__span-16-5"><a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a>item: 50 g at 40 mm -&gt; torque 0.01962 N*m
+</span><span id="__span-16-6"><a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a>running total: 0.01962 N*m
+</span><span id="__span-16-7"><a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a>Total torque: 0.0196 N*m
+</span></code></pre></div>
+<p>Each part's torque is correct: 0.02943, 0.0309, and 0.01962 N·m. The running total is the problem. It should grow to 0.06033 after the second part, but it drops back to 0.0309 and then to 0.01962. The cause is the line <code>total_nm = 0</code> inside the loop, which resets the total on every pass, so the function returns only the last part. The fix is to move that line above the loop. Remove the prints once the bug is gone, or keep a copy of the version with them.</p>
+<h3 id="minimal-failing-example">Minimal Failing Example<a class="headerlink" href="#minimal-failing-example" title="Permanent link">&para;</a></h3>
+<p>A <strong>minimal failing example</strong> is the smallest program, with the smallest inputs, that still shows the bug. Make one by deleting everything that does not change the result: extra lines, extra data items, and unrelated functions. After each deletion, run again, and put the deletion back if the bug disappears.</p>
+<p>For the torque function, three parts are more than the bug needs. Two identical parts are enough, and their right answer is easy to work out: twice 0.02943 N·m, which is 0.05886 N·m.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">total_torque_nm</span><span class="p">(</span><span class="n">payloads</span><span class="p">):</span>
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>    <span class="k">for</span> <span class="n">mass_g</span><span class="p">,</span> <span class="n">reach_mm</span> <span class="ow">in</span> <span class="n">payloads</span><span class="p">:</span>
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>        <span class="n">total_nm</span> <span class="o">=</span> <span class="mi">0</span>
+</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>        <span class="n">total_nm</span> <span class="o">=</span> <span class="n">total_nm</span> <span class="o">+</span> <span class="p">(</span><span class="n">mass_g</span> <span class="o">/</span> <span class="mi">1000</span><span class="p">)</span> <span class="o">*</span> <span class="mf">9.81</span> <span class="o">*</span> <span class="p">(</span><span class="n">reach_mm</span> <span class="o">/</span> <span class="mi">1000</span><span class="p">)</span>
+</span><span id="__span-17-5"><a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a>    <span class="k">return</span> <span class="n">total_nm</span>
+</span><span id="__span-17-6"><a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a>
+</span><span id="__span-17-7"><a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a><span class="nb">print</span><span class="p">(</span><span class="n">total_torque_nm</span><span class="p">([(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">150</span><span class="p">),</span> <span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">150</span><span class="p">)]))</span>
+</span></code></pre></div>
+<p>Output:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>0.02943
+</span></code></pre></div>
+<p>The program is six lines, and the answer is exactly half of the correct 0.05886. A minimal example is easier for you to reason about, and it is what you give an assistant or a classmate so they do not have to read your whole project. It also serves as the first test for the fix.</p>
+<h3 id="test-case">Test Case<a class="headerlink" href="#test-case" title="Permanent link">&para;</a></h3>
+<p>A <strong>test case</strong> is one input paired with the output you expect for it, where you worked out the expected output without running the code you are testing. The expected value must come from somewhere independent: a hand calculation, a worked example from this book, a data sheet, or a limiting case from Chapter 5 such as zero or a straight arm. A test case whose expected value was copied from the program's own output proves nothing.</p>
+<p>A good set of test cases covers three kinds of input. A <em>typical</em> case is an ordinary input with a known answer. An <em>edge case</em> is an input at the boundary of what the function should handle, such as zero, a single item, or an empty list. And a <em>unit trap</em> is an input where a wrong unit gives a wildly wrong answer. Edge cases matter because a function can be right everywhere in the middle and wrong at the ends.</p>
+<p>The program below runs five test cases against the buggy <code>total_torque_nm</code> and prints PASS or FAIL for each. It compares numbers with <code>math.isclose</code>, which accepts a small difference. Comparing decimals with <code>==</code> is unreliable, because computers store them with tiny rounding noise: <code>0.1 + 0.2 == 0.3</code> is <code>False</code> in Python. The setting <code>rel_tol=0.01</code> allows a 1% difference, and <code>abs_tol=1e-9</code> is there because a 1% window around an expected value of 0 would be zero wide. A bug that raises an error is reported as ERROR.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>
+</span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a><span class="k">def</span><span class="w"> </span><span class="nf">total_torque_nm</span><span class="p">(</span><span class="n">payloads</span><span class="p">):</span>
+</span><span id="__span-19-4"><a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a><span class="w">    </span><span class="sd">"""payloads is a list of (mass_g, reach_mm) pairs."""</span>
+</span><span id="__span-19-5"><a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a>    <span class="k">for</span> <span class="n">mass_g</span><span class="p">,</span> <span class="n">reach_mm</span> <span class="ow">in</span> <span class="n">payloads</span><span class="p">:</span>
+</span><span id="__span-19-6"><a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a>        <span class="n">total_nm</span> <span class="o">=</span> <span class="mi">0</span>
+</span><span id="__span-19-7"><a id="__codelineno-19-7" name="__codelineno-19-7" href="#__codelineno-19-7"></a>        <span class="n">total_nm</span> <span class="o">=</span> <span class="n">total_nm</span> <span class="o">+</span> <span class="p">(</span><span class="n">mass_g</span> <span class="o">/</span> <span class="mi">1000</span><span class="p">)</span> <span class="o">*</span> <span class="mf">9.81</span> <span class="o">*</span> <span class="p">(</span><span class="n">reach_mm</span> <span class="o">/</span> <span class="mi">1000</span><span class="p">)</span>
+</span><span id="__span-19-8"><a id="__codelineno-19-8" name="__codelineno-19-8" href="#__codelineno-19-8"></a>    <span class="k">return</span> <span class="n">total_nm</span>
+</span><span id="__span-19-9"><a id="__codelineno-19-9" name="__codelineno-19-9" href="#__codelineno-19-9"></a>
+</span><span id="__span-19-10"><a id="__codelineno-19-10" name="__codelineno-19-10" href="#__codelineno-19-10"></a><span class="c1"># (name, input, expected N*m worked out by hand)</span>
+</span><span id="__span-19-11"><a id="__codelineno-19-11" name="__codelineno-19-11" href="#__codelineno-19-11"></a><span class="n">test_cases</span> <span class="o">=</span> <span class="p">[</span>
+</span><span id="__span-19-12"><a id="__codelineno-19-12" name="__codelineno-19-12" href="#__codelineno-19-12"></a>    <span class="p">(</span><span class="s2">"one payload, Chapter 1 marker"</span><span class="p">,</span> <span class="p">[(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">150</span><span class="p">)],</span> <span class="mf">0.02943</span><span class="p">),</span>
+</span><span id="__span-19-13"><a id="__codelineno-19-13" name="__codelineno-19-13" href="#__codelineno-19-13"></a>    <span class="p">(</span><span class="s2">"two identical payloads"</span><span class="p">,</span> <span class="p">[(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">150</span><span class="p">),</span> <span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">150</span><span class="p">)],</span> <span class="mf">0.05886</span><span class="p">),</span>
+</span><span id="__span-19-14"><a id="__codelineno-19-14" name="__codelineno-19-14" href="#__codelineno-19-14"></a>    <span class="p">(</span><span class="s2">"three different payloads"</span><span class="p">,</span> <span class="p">[(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">150</span><span class="p">),</span> <span class="p">(</span><span class="mi">35</span><span class="p">,</span> <span class="mi">90</span><span class="p">),</span> <span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="mi">40</span><span class="p">)],</span> <span class="mf">0.0800</span><span class="p">),</span>
+</span><span id="__span-19-15"><a id="__codelineno-19-15" name="__codelineno-19-15" href="#__codelineno-19-15"></a>    <span class="p">(</span><span class="s2">"zero reach"</span><span class="p">,</span> <span class="p">[(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">0</span><span class="p">)],</span> <span class="mf">0.0</span><span class="p">),</span>
+</span><span id="__span-19-16"><a id="__codelineno-19-16" name="__codelineno-19-16" href="#__codelineno-19-16"></a>    <span class="p">(</span><span class="s2">"no payloads"</span><span class="p">,</span> <span class="p">[],</span> <span class="mf">0.0</span><span class="p">),</span>
+</span><span id="__span-19-17"><a id="__codelineno-19-17" name="__codelineno-19-17" href="#__codelineno-19-17"></a><span class="p">]</span>
+</span><span id="__span-19-18"><a id="__codelineno-19-18" name="__codelineno-19-18" href="#__codelineno-19-18"></a>
+</span><span id="__span-19-19"><a id="__codelineno-19-19" name="__codelineno-19-19" href="#__codelineno-19-19"></a><span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">payloads</span><span class="p">,</span> <span class="n">expected_nm</span> <span class="ow">in</span> <span class="n">test_cases</span><span class="p">:</span>
+</span><span id="__span-19-20"><a id="__codelineno-19-20" name="__codelineno-19-20" href="#__codelineno-19-20"></a>    <span class="k">try</span><span class="p">:</span>
+</span><span id="__span-19-21"><a id="__codelineno-19-21" name="__codelineno-19-21" href="#__codelineno-19-21"></a>        <span class="n">actual_nm</span> <span class="o">=</span> <span class="n">total_torque_nm</span><span class="p">(</span><span class="n">payloads</span><span class="p">)</span>
+</span><span id="__span-19-22"><a id="__codelineno-19-22" name="__codelineno-19-22" href="#__codelineno-19-22"></a>    <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">err</span><span class="p">:</span>
+</span><span id="__span-19-23"><a id="__codelineno-19-23" name="__codelineno-19-23" href="#__codelineno-19-23"></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">"ERROR"</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="s2">"-&gt;"</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">err</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">)</span>
+</span><span id="__span-19-24"><a id="__codelineno-19-24" name="__codelineno-19-24" href="#__codelineno-19-24"></a>        <span class="k">continue</span>
+</span><span id="__span-19-25"><a id="__codelineno-19-25" name="__codelineno-19-25" href="#__codelineno-19-25"></a>    <span class="n">ok</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">actual_nm</span><span class="p">,</span> <span class="n">expected_nm</span><span class="p">,</span> <span class="n">rel_tol</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span> <span class="n">abs_tol</span><span class="o">=</span><span class="mf">1e-9</span><span class="p">)</span>
+</span><span id="__span-19-26"><a id="__codelineno-19-26" name="__codelineno-19-26" href="#__codelineno-19-26"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"PASS"</span> <span class="k">if</span> <span class="n">ok</span> <span class="k">else</span> <span class="s2">"FAIL"</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="s2">"| expected"</span><span class="p">,</span> <span class="n">expected_nm</span><span class="p">,</span> <span class="s2">"got"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">actual_nm</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
+</span></code></pre></div>
+<p>Output:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>PASS one payload, Chapter 1 marker | expected 0.02943 got 0.02943
+</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>FAIL two identical payloads | expected 0.05886 got 0.02943
+</span><span id="__span-20-3"><a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a>FAIL three different payloads | expected 0.08 got 0.01962
+</span><span id="__span-20-4"><a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a>PASS zero reach | expected 0.0 got 0.0
+</span><span id="__span-20-5"><a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a>ERROR no payloads -&gt; UnboundLocalError
+</span></code></pre></div>
+<p>Read the result carefully. Two of the five tests pass, and the function is still wrong. The single-payload test and the zero-reach test pass because with only one item the reset on each pass does no harm. A test can only separate right from wrong if the wrong code would give a different answer, which is the lesson of the special value check in <a href="../05-verifying-ai-output/">Chapter 5</a>. The empty-list edge case turned up a second problem: with no payloads the loop never runs, so <code>total_nm</code> is never created, and Python raises an <code>UnboundLocalError</code>. Moving <code>total_nm = 0</code> above the loop fixes both failures. After that move, all five tests print PASS.</p>
+<div class="admonition mascot-tip">
+<p class="admonition-title">Pick Friendly Test Numbers</p>
+<p><img alt="Gage tip" class="mascot-admonition-img" src="../../img/mascot/tip.png" />
+Test with numbers you can work out in your head, such as 0, 1, 10, 100, two identical items, or a 3-4-5 triangle. Write the expected answer in your notebook before you run anything, so the program cannot talk you into believing its own output.</p>
+</div>
+<p>The specification below practices predicting which tests a function will fail.</p>
+<h4 id="diagram-test-prediction-bench">Diagram: Test Prediction Bench<a class="headerlink" href="#diagram-test-prediction-bench" title="Permanent link">&para;</a></h4>
+<details>
+<summary>Test Prediction Bench</summary>
+<p>Type: microsim
+<strong>sim-id:</strong> test-prediction-bench<br/>
+<strong>Library:</strong> p5.js<br/>
+<strong>Status:</strong> Specified<br/>
+<strong>Bloom Level:</strong> Evaluate<br/>
+<strong>Bloom Verb:</strong> judge<br/>
+<strong>Learning Objective:</strong> The learner will judge whether each of 15 test cases, applied to 3 short functions, will pass or fail, by reading each function and comparing its code with the hand-worked expected value, with at least 12 of 15 judgments correct on the first attempt.</p>
+<p><strong>Prerequisites:</strong> test case, typical case, edge case, unit trap, minimal failing example, code reading (all defined in the sections above), and the torque and circle-area formulas used in Chapters 1 and 7.</p>
+<p><strong>Evidence of Mastery:</strong> For each of the 15 test cases the learner commits Pass or Fail before the actual output is shown. A judgment is correct when it matches the Result column in Content, where an error counts as Fail. Mastery is 12 of 15 correct on the first attempt. Reading the actual output afterward is not evidence.</p>
+<p><strong>Misconceptions:</strong> (1) If most tests pass, the function is correct. (2) A test with a single item or a zero input is a strong test. (3) A function that returns True or False cannot be wrong in a way tests can find.</p>
+<p><strong>Instructional Rationale:</strong> Judging a test result before running the test requires the learner to read the code and apply it to an input, which is the review skill the chapter teaches. Functions with one bug that most tests miss, and one correct function, prevent the learner from assuming that every function is wrong or every test is useful.</p>
+<p><strong>Content:</strong></p>
+<p>The sim shows three functions. The learner sees the code and each test's input and hand-worked expected value, and judges each test. The sim does not show the labels "buggy" and "correct" used below to the learner.</p>
+<p>Function 1 (buggy):</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>def total_torque_nm(payloads):
+</span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a>    for mass_g, reach_mm in payloads:
+</span><span id="__span-21-3"><a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a>        total_nm = 0
+</span><span id="__span-21-4"><a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a>        total_nm = total_nm + (mass_g / 1000) * 9.81 * (reach_mm / 1000)
+</span><span id="__span-21-5"><a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a>    return total_nm
+</span></code></pre></div>
+<p>Function 2 (buggy):</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>def holds_marker(mass_g, reach_mm, stall_torque_nm):
+</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>    torque_nm = mass_g * 9.81 * reach_mm / 1000
+</span><span id="__span-22-3"><a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a>    return torque_nm &lt;= 0.5 * stall_torque_nm
+</span></code></pre></div>
+<p>Function 3 (correct):</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>import math
+</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>
+</span><span id="__span-23-3"><a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a>def pin_area_m2(diameter_mm):
+</span><span id="__span-23-4"><a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a>    diameter_m = diameter_mm / 1000
+</span><span id="__span-23-5"><a id="__codelineno-23-5" name="__codelineno-23-5" href="#__codelineno-23-5"></a>    return math.pi * diameter_m ** 2 / 4
+</span></code></pre></div>
+<p>The 15 test cases, in fixed order:</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Function</th>
+<th>Test input</th>
+<th>Hand-worked expected value</th>
+<th>Actual output (revealed after judging)</th>
+<th>Result</th>
+<th>Why (shown as feedback)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>1</td>
+<td><code>[(20, 150)]</code></td>
+<td>0.02943</td>
+<td>0.02943</td>
+<td>Pass</td>
+<td>With one item the reset of the total on each pass does no harm.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>1</td>
+<td><code>[(20, 150), (20, 150)]</code></td>
+<td>0.05886</td>
+<td>0.02943</td>
+<td>Fail</td>
+<td>The total is reset on the second pass, so only the last item is counted.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>1</td>
+<td><code>[(20, 150), (35, 90), (50, 40)]</code></td>
+<td>0.0800 (about 0.07995)</td>
+<td>0.01962</td>
+<td>Fail</td>
+<td>Only the last item is counted: 50 g at 40 mm gives 0.01962.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>1</td>
+<td><code>[(20, 0)]</code></td>
+<td>0</td>
+<td>0.0</td>
+<td>Pass</td>
+<td>One item with zero reach has a torque of zero, and the reset does no harm.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>1</td>
+<td><code>[]</code></td>
+<td>0</td>
+<td><code>UnboundLocalError: cannot access local variable 'total_nm' where it is not associated with a value</code></td>
+<td>Fail</td>
+<td>With no items the loop never runs, so the total is never created. An error counts as a fail.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>2</td>
+<td><code>holds_marker(20, 150, 0.18)</code></td>
+<td>True (0.02943 N·m is below half of 0.18 N·m, which is 0.09 N·m)</td>
+<td>False</td>
+<td>Fail</td>
+<td>The mass in grams is used as if it were kilograms, so the torque is 29.43 and the test says it does not hold.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>2</td>
+<td><code>holds_marker(500, 150, 0.18)</code></td>
+<td>False (0.736 N·m is above 0.09 N·m)</td>
+<td>False</td>
+<td>Pass</td>
+<td>The torque is 1000 times too big, and it is above the limit either way, so the bug does not show.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>2</td>
+<td><code>holds_marker(0, 150, 0.18)</code></td>
+<td>True (torque 0)</td>
+<td>True</td>
+<td>Pass</td>
+<td>Zero mass gives zero torque in either unit.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>2</td>
+<td><code>holds_marker(20, 150, 0)</code></td>
+<td>False (0.02943 N·m is above a limit of 0)</td>
+<td>False</td>
+<td>Pass</td>
+<td>The torque is above a limit of 0 whether or not it is 1000 times too big.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>2</td>
+<td><code>holds_marker(100, 150, 0.18)</code></td>
+<td>False (0.147 N·m is above 0.09 N·m)</td>
+<td>False</td>
+<td>Pass</td>
+<td>The torque is above the limit either way, so the bug does not show.</td>
+</tr>
+<tr>
+<td>11</td>
+<td>3</td>
+<td><code>pin_area_m2(0)</code></td>
+<td>0</td>
+<td>0.0</td>
+<td>Pass</td>
+<td>A pin of zero diameter has no area.</td>
+</tr>
+<tr>
+<td>12</td>
+<td>3</td>
+<td><code>pin_area_m2(1)</code></td>
+<td>7.854e-07 (0.7854 mm²)</td>
+<td>7.853981633974482e-07</td>
+<td>Pass</td>
+<td>The function includes the division by 4, so it matches the hand value within 1%.</td>
+</tr>
+<tr>
+<td>13</td>
+<td>3</td>
+<td><code>pin_area_m2(2)</code></td>
+<td>3.1416e-06 (3.1416 mm²)</td>
+<td>3.141592653589793e-06</td>
+<td>Pass</td>
+<td>The function matches Chapter 1's area for a 2 mm pin.</td>
+</tr>
+<tr>
+<td>14</td>
+<td>3</td>
+<td><code>pin_area_m2(4)</code></td>
+<td>1.2566e-05 (12.566 mm²)</td>
+<td>1.2566370614359172e-05</td>
+<td>Pass</td>
+<td>Four times the area of a 2 mm pin, as the square of the diameter predicts.</td>
+</tr>
+<tr>
+<td>15</td>
+<td>3</td>
+<td><code>pin_area_m2(10)</code></td>
+<td>7.854e-05 (78.54 mm²)</td>
+<td>7.853981633974483e-05</td>
+<td>Pass</td>
+<td>The function matches the hand value for a 10 mm pin.</td>
+</tr>
+</tbody>
+</table>
+<p>After the 15 judgments, the sim states which tests in each function could tell the bug from the correct code: for Function 1, tests 2, 3, and 5; for Function 2, test 6 only; for Function 3, none, because the function is correct.</p>
+<p><strong>Provenance:</strong> Functions 1 and 2 are the chapter's buggy examples. Function 3 is the corrected pin area from the Logic Error section. Actual outputs were produced by running the functions in Python 3.11. Expected values are hand calculations from the chapter's examples; the values 20 g, 150 mm, 0.18 N·m, and 2 mm are illustrative values from Chapter 1.</p>
+<p><strong>Rules:</strong> Each function is evaluated with ordinary Python 3 arithmetic and g = 9.81 m/s². A test passes when the actual output is within 1% of the expected value (within 1e-9 when the expected value is 0), or when a True or False output equals the expected True or False. A test that raises an error fails. The learner's Pass or Fail judgment is correct when it matches the Result column. The sim does not run learner code.</p>
+<p><strong>Learner Activity:</strong></p>
+<ol>
+<li>The learner reads Function 1 and test 1 (its input and expected value).</li>
+<li>The learner chooses Pass or Fail and presses Commit.</li>
+<li>The sim reveals the actual output and the Why sentence. The learner presses Next.</li>
+<li>This repeats through all five tests of Function 1, then Functions 2 and 3.</li>
+<li>A summary shows the count correct out of 15, lists each missed test with its actual output and Why sentence, and shows the tests that could tell the bug from correct code for each function.</li>
+</ol>
+<p><strong>Feedback:</strong> Fifteen tests, fixed order, one attempt each. Correct: "Correct: <Pass/Fail>. <Why>". Incorrect: "Not quite: this test <passes/fails>. <Why>". A running count "Correct: n of 15" is shown. The summary says "Mastery reached" when the count is 12 or more, and otherwise says "Re-read the functions and try again"; trying again restarts at test 1. The actual output is always revealed after the single attempt.</p>
+<p><strong>Starting State:</strong> Function 1 with test 1 shown, its expected value 0.02943 N·m, and the question "Will this test pass or fail?"</p>
+<p><strong>Chapter Anchors:</strong> The chapter's test run of Function 1 (two PASS, two FAIL, one ERROR), the buggy <code>holds_marker</code> and its test (20 g, 150 mm, 0.18 N·m), and the pin area for a 2 mm pin (3.14e-6 m²). The chapter states that a test passes only if the wrong code would give a different answer.</p>
+</details>
+<h3 id="ai-assisted-debugging">AI-Assisted Debugging<a class="headerlink" href="#ai-assisted-debugging" title="Permanent link">&para;</a></h3>
+<p><strong>AI-assisted debugging</strong> is asking an assistant to help find and fix a bug. It is a good use of an assistant, because the assistant can read a short program quickly and has seen many of the same bugs. The risks are the ones from every chapter in this book: an answer that looks right, a fix that hides the bug, or a change that breaks something else. The companion book <em>Learning MicroPython</em> covers the basic move, pasting the full error and your code, in <a href="https://dmccreary.github.io/learning-micropython/chapters/22-advanced-hardware-ai/#debugging-with-ai">Debugging with AI</a>. We add three habits that make the help more reliable.</p>
+<p>First, send a minimal failing example, not the whole project. Second, send what you expected and how you worked it out, next to what you got, with units. Third, never accept the fix on the assistant's word. Run your test cases again, all of them, and ask for the cause so that you can judge the reasoning. Also leave out anything private. A file with a password or access key must never go into a chat (see Chapter 4).</p>
+<p><strong>Worked example.</strong> Here is a request for the torque bug, built from the minimal failing example.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>My Python 3.11 program (Thonny, on my laptop) should add the torque of
+</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a>several parts about a joint. Each part is (mass in g, reach in mm).
+</span><span id="__span-24-3"><a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a>Expected: two identical parts of 20 g at 150 mm should give 0.05886 N*m
+</span><span id="__span-24-4"><a id="__codelineno-24-4" name="__codelineno-24-4" href="#__codelineno-24-4"></a>(0.02943 N*m each). Actual: it prints 0.02943. Here is the minimal
+</span><span id="__span-24-5"><a id="__codelineno-24-5" name="__codelineno-24-5" href="#__codelineno-24-5"></a>version:
+</span><span id="__span-24-6"><a id="__codelineno-24-6" name="__codelineno-24-6" href="#__codelineno-24-6"></a>
+</span><span id="__span-24-7"><a id="__codelineno-24-7" name="__codelineno-24-7" href="#__codelineno-24-7"></a>[the six-line program from the Minimal Failing Example section]
+</span><span id="__span-24-8"><a id="__codelineno-24-8" name="__codelineno-24-8" href="#__codelineno-24-8"></a>
+</span><span id="__span-24-9"><a id="__codelineno-24-9" name="__codelineno-24-9" href="#__codelineno-24-9"></a>I already checked that one part alone gives the right torque. What
+</span><span id="__span-24-10"><a id="__codelineno-24-10" name="__codelineno-24-10" href="#__codelineno-24-10"></a>causes this, what is your fix, and what test should I rerun?
+</span></code></pre></div>
+<p>Suppose the assistant first proposes this change: multiply the returned total by the number of payloads. Look at what it does.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">total_torque_nm</span><span class="p">(</span><span class="n">payloads</span><span class="p">):</span>
+</span><span id="__span-25-2"><a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a>    <span class="k">for</span> <span class="n">mass_g</span><span class="p">,</span> <span class="n">reach_mm</span> <span class="ow">in</span> <span class="n">payloads</span><span class="p">:</span>
+</span><span id="__span-25-3"><a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a>        <span class="n">total_nm</span> <span class="o">=</span> <span class="mi">0</span>
+</span><span id="__span-25-4"><a id="__codelineno-25-4" name="__codelineno-25-4" href="#__codelineno-25-4"></a>        <span class="n">total_nm</span> <span class="o">=</span> <span class="n">total_nm</span> <span class="o">+</span> <span class="p">(</span><span class="n">mass_g</span> <span class="o">/</span> <span class="mi">1000</span><span class="p">)</span> <span class="o">*</span> <span class="mf">9.81</span> <span class="o">*</span> <span class="p">(</span><span class="n">reach_mm</span> <span class="o">/</span> <span class="mi">1000</span><span class="p">)</span>
+</span><span id="__span-25-5"><a id="__codelineno-25-5" name="__codelineno-25-5" href="#__codelineno-25-5"></a>    <span class="k">return</span> <span class="n">total_nm</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">payloads</span><span class="p">)</span>
+</span></code></pre></div>
+<p>The fix is plausible, and it passes the minimal example: the function now returns 0.05886 for two identical parts. Run the full test list from the Test Case section, though, and the output is:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a>PASS one payload, Chapter 1 marker | expected 0.02943 got 0.02943
+</span><span id="__span-26-2"><a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a>PASS two identical payloads | expected 0.05886 got 0.05886
+</span><span id="__span-26-3"><a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a>FAIL three different payloads | expected 0.08 got 0.05886
+</span><span id="__span-26-4"><a id="__codelineno-26-4" name="__codelineno-26-4" href="#__codelineno-26-4"></a>PASS zero reach | expected 0.0 got 0.0
+</span><span id="__span-26-5"><a id="__codelineno-26-5" name="__codelineno-26-5" href="#__codelineno-26-5"></a>ERROR no payloads -&gt; UnboundLocalError
+</span></code></pre></div>
+<p>The fix works only when all the payloads are identical. For three different payloads, it takes the last torque, 0.01962 N·m, and multiplies it by 3 to get 0.05886. It fits the one example it was shown. A better answer, which a good assistant (or you) would give, is that the real cause is the reset, and the line <code>total_nm = 0</code> belongs above the loop. That version returns 0.05886 for the two-part example, about 0.07995 for the three-part case, and 0 for an empty list, so all five tests pass.</p>
+<div class="admonition mascot-warning">
+<p class="admonition-title">A Fix That Silences Is Not a Fix</p>
+<p><img alt="Gage warning" class="mascot-admonition-img" src="../../img/mascot/warning.png" />
+Assistants sometimes make an error go away instead of finding its cause, by wrapping the failing line in a try-and-ignore block, returning 0 when something fails, or hard-coding the answer your example expects. Ask "what was the cause?" with every fix, and rerun every test, not just the one that failed.</p>
+</div>
+<p>The specification below practices building a request that an assistant can act on.</p>
+<h4 id="diagram-debug-request-builder">Diagram: Debug Request Builder<a class="headerlink" href="#diagram-debug-request-builder" title="Permanent link">&para;</a></h4>
+<details>
+<summary>Debug Request Builder</summary>
+<p>Type: microsim
+<strong>sim-id:</strong> debug-request-builder<br/>
+<strong>Library:</strong> p5.js<br/>
+<strong>Status:</strong> Specified<br/>
+<strong>Bloom Level:</strong> Evaluate<br/>
+<strong>Bloom Verb:</strong> judge<br/>
+<strong>Learning Objective:</strong> The learner will judge whether each of 10 candidate pieces of information belongs in a request to an assistant for help with a failing program, including the privacy exclusions, with at least 9 of 10 correct on the first attempt.</p>
+<p><strong>Prerequisites:</strong> minimal failing example, test case, AI-assisted debugging, error message reading (all defined in the sections above), and the privacy rules of Chapter 4.</p>
+<p><strong>Evidence of Mastery:</strong> For each of the 10 candidate pieces the learner commits Include or Leave out before the reason is shown. A judgment is correct when it matches the Correct choice column in Content. Mastery is 9 of 10 correct on the first attempt. Reading the assembled request afterward is not evidence.</p>
+<p><strong>Misconceptions:</strong> (1) Sending the whole file is safer because the assistant sees everything. (2) A paraphrase of an error is as good as the exact text. (3) A request should ask only for the fix. (4) Secrets in a file are safe because the chat is private.</p>
+<p><strong>Instructional Rationale:</strong> Judging each candidate against a stated purpose (a request the assistant can act on, without private data) makes the learner apply the chapter's three habits, and the four exclusions give the learner practice rejecting pieces that look helpful.</p>
+<p><strong>Content:</strong></p>
+<p>The scenario shown to the learner: a program that should add the torques of several small parts about a joint prints 0.02943 N·m for two identical parts of 20 g at 150 mm. The expected total is 0.05886 N·m. The learner is building a request for an assistant. The 10 candidates, in fixed order:</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Candidate piece of the request</th>
+<th>Correct choice</th>
+<th>Why (shown as feedback)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>The exact text of the output or error message, copied from the Shell</td>
+<td>Include</td>
+<td>Exact text lets the assistant see what you see, and a paraphrase can drop the clue.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>The six-line minimal failing example that still prints 0.02943</td>
+<td>Include</td>
+<td>A short program is easier to read and keeps the bug in view.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>What you expected (0.05886 N·m, twice 0.02943 N·m) and how you worked it out, next to what you got</td>
+<td>Include</td>
+<td>The assistant cannot know what is right without an expected value.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>The Python version and where it runs (Python 3.11, Thonny, a laptop and not a Pico)</td>
+<td>Include</td>
+<td>Messages and available functions differ by version and by board.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>What you already checked (one part alone gives the right torque)</td>
+<td>Include</td>
+<td>It narrows the search and stops the assistant from suggesting what you have ruled out.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>A request for the cause of the bug and for a test to rerun after the fix</td>
+<td>Include</td>
+<td>A cause lets you judge the fix, and a test lets you check it.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Your memory of the message: "something about the total being wrong"</td>
+<td>Leave out</td>
+<td>A paraphrase loses the exact words that identify the problem.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>The whole 300-line lab file, with the bug somewhere inside it</td>
+<td>Leave out</td>
+<td>It hides the bug among unrelated code and sends more of your work than needed.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Your lab's settings file, which contains an account password and an access key</td>
+<td>Leave out</td>
+<td>Passwords and keys never go into a chat, as Chapter 4 explained.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>The instruction "make the error go away, any way you can"</td>
+<td>Leave out</td>
+<td>It invites a fix that silences the symptom, as in the warning above.</td>
+</tr>
+</tbody>
+</table>
+<p>After the learner judges all 10, the sim shows the request assembled from the six included pieces:</p>
+<p>"I am running Python 3.11 in Thonny on my laptop, not on a Pico. This program should add the torque of several parts about a joint, but for two identical parts of 20 g at 150 mm it prints 0.02943 N<em>m. I expected 0.05886 N</em>m, which is twice the 0.02943 N<em>m of one part. [the six-line program] I already checked that one part alone gives 0.02943 N</em>m. What is the cause, what is your fix, and what test should I rerun?"</p>
+<p><strong>Provenance:</strong> Candidates 1 to 6 and 8 to 10 come from the chapter's section AI-Assisted Debugging and its worked example. Candidate 7 is written for this sim. The assembled request is written for this sim from the chapter's example request. The values 20 g, 150 mm, 0.02943 N·m, and 0.05886 N·m come from the chapter's worked examples.</p>
+<p><strong>Rules:</strong> A judgment is correct when it matches the Correct choice column. There are 6 Include and 4 Leave out items. The assembled request contains exactly the 6 included pieces regardless of the learner's choices, so the learner sees the correct final request. The score counts first commitments only.</p>
+<p><strong>Learner Activity:</strong></p>
+<ol>
+<li>The learner reads the scenario and candidate 1.</li>
+<li>The learner chooses Include or Leave out and presses Commit.</li>
+<li>The sim shows whether the choice was right and the Why sentence. The learner presses Next.</li>
+<li>After candidate 10, the sim shows the count correct out of 10, each missed candidate with its correct choice and Why sentence, and the assembled request.</li>
+</ol>
+<p><strong>Feedback:</strong> Ten candidates, fixed order, one attempt each. Correct: "Correct: <choice>. <Why>". Incorrect: "Not quite: <choice>. <Why>". A running count "Correct: n of 10" is shown. The summary says "Mastery reached" when the count is 9 or more, and otherwise says "Re-read the section on AI-assisted debugging and try again"; trying again restarts at candidate 1.</p>
+<p><strong>Starting State:</strong> The scenario, candidate 1, two choices (Include and Leave out), and the question "Does this belong in the request?"</p>
+<p><strong>Chapter Anchors:</strong> The chapter's example request (Python 3.11, Thonny, laptop, 0.05886 expected, 0.02943 printed, minimal six-line program) and its three habits: send a minimal example, send expected and actual with units, and do not accept the fix on the assistant's word. The chapter also states that passwords and keys never go into a chat.</p>
+</details>
+<h3 id="code-review-checklist">Code Review Checklist<a class="headerlink" href="#code-review-checklist" title="Permanent link">&para;</a></h3>
+<p>A <strong>code review checklist</strong> is a short fixed list of questions you ask about every piece of code you did not write, in the same order, so that a careless review does not skip the boring one that would have caught the bug. Pilots and shops use checklists for the same reason: most failures come from steps that were skipped, not steps that were hard.</p>
+<p>Use these questions for any code an assistant gives you:</p>
+<ol>
+<li><strong>Does it run?</strong> Syntax errors and crashes come out here.</li>
+<li><strong>Do the names exist?</strong> Check every imported module and every function from a library against the documentation.</li>
+<li><strong>What are the units?</strong> Follow every number from input to output. Look for a unit change with no conversion.</li>
+<li><strong>Does a known answer match?</strong> Run at least one hand-worked test case that the wrong code would fail.</li>
+<li><strong>What happens at the edges?</strong> Try zero, one item, an empty list, and the largest and smallest sensible values.</li>
+<li><strong>What does it assume?</strong> Look for hidden assumptions such as g, a direction, or a horizontal arm, and compare them with your situation.</li>
+<li><strong>Does anything hide failure?</strong> Look for code that catches an error and carries on, or returns a default.</li>
+<li><strong>What can it move or switch on?</strong> If the code drives a motor, a servo, or a robot arm, nothing runs on the hardware until you have reviewed it and the emergency stop check from Chapter 16 is done.</li>
+</ol>
+<p><strong>Worked example.</strong> An assistant gives you a function that answers the Chapter 1 question: can the shoulder servo hold the marker, with torque at or below half the stall torque? It takes the mass in grams, the reach in millimeters, and the stall torque in N·m.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">holds_marker</span><span class="p">(</span><span class="n">mass_g</span><span class="p">,</span> <span class="n">reach_mm</span><span class="p">,</span> <span class="n">stall_torque_nm</span><span class="p">):</span>
+</span><span id="__span-27-2"><a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a>    <span class="n">torque_nm</span> <span class="o">=</span> <span class="n">mass_g</span> <span class="o">*</span> <span class="mf">9.81</span> <span class="o">*</span> <span class="n">reach_mm</span> <span class="o">/</span> <span class="mi">1000</span>
+</span><span id="__span-27-3"><a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a>    <span class="k">return</span> <span class="n">torque_nm</span> <span class="o">&lt;=</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">stall_torque_nm</span>
+</span></code></pre></div>
+<p>The table records the review, with each finding from a run.</p>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>What was done</th>
+<th>Finding</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Does it run?</td>
+<td>Called <code>holds_marker(20, 150, 0.18)</code></td>
+<td>It runs and prints <code>False</code></td>
+</tr>
+<tr>
+<td>2. Do the names exist?</td>
+<td>Read for imports and library calls</td>
+<td>None are used, so nothing to check</td>
+</tr>
+<tr>
+<td>3. Units</td>
+<td>Followed <code>mass_g</code> into the formula</td>
+<td>Grams are multiplied by 9.81 as if they were kilograms, so the torque is 1000 times too large; only the reach is divided by 1000</td>
+</tr>
+<tr>
+<td>4. Known answer</td>
+<td>Hand: 0.020 kg × 9.81 × 0.150 m = 0.02943 N·m, below the 0.09 N·m limit, so the answer should be <code>True</code></td>
+<td>The function returned <code>False</code>, so it fails</td>
+</tr>
+<tr>
+<td>5. Edges</td>
+<td>Tried mass 0, mass 500 g, and a negative mass</td>
+<td>Mass 0 gives <code>True</code>, which is right. Mass 500 g gives <code>False</code>, which is right by luck, because the 1000 times error is above the limit either way. A negative mass gives <code>True</code>, and nothing rejects it</td>
+</tr>
+<tr>
+<td>6. Assumptions</td>
+<td>Read for assumptions</td>
+<td>Static arm, horizontal reach, weight straight down, and a fixed g; none is stated in the code</td>
+</tr>
+<tr>
+<td>7. Hidden failure</td>
+<td>Read for <code>try</code> blocks and defaults</td>
+<td>None found</td>
+</tr>
+<tr>
+<td>8. Hardware</td>
+<td>Read for pins and motion</td>
+<td>None; the function only returns <code>True</code> or <code>False</code></td>
+</tr>
+</tbody>
+</table>
+<p>The function has a unit bug that only check 4 found. Two of its tests passed, which is the reason check 4 asks for a hand-worked case the wrong code would fail. After dividing the mass by 1000 on the torque line, the same calls give <code>True</code> for 20 g, <code>False</code> for 500 g, and <code>True</code> for 0 g. The review also noted two improvements to ask for: the function should return the torque as well as the verdict so you can see the number, and it should reject a negative mass.</p>
+<div class="admonition mascot-celebration">
+<p class="admonition-title">You Can Test Code You Did Not Write</p>
+<p><img alt="Gage celebrating" class="mascot-admonition-img" src="../../img/mascot/celebration.png" />
+You can now read a Python error message from the bottom up, tell a syntax, runtime, and logic error apart, shrink a failing program to a minimal example, and review an assistant's function with known-answer test cases and a checklist. That is the skill that makes an assistant's code something you can use instead of something you hope about.</p>
+</div>
+<h2 id="key-takeaways">Key Takeaways<a class="headerlink" href="#key-takeaways" title="Permanent link">&para;</a></h2>
+<ul>
+<li>A syntax error stops the program before it starts, a runtime error stops it on one line while it runs, and a logic error lets it finish with a wrong answer and no message.</li>
+<li>Read an error message from the bottom up: exception name and message, the code line, then the file and line. The failing line is where Python noticed the problem, and it may not be where the mistake is.</li>
+<li>Python's wording changes between versions, so read the idea of the message and not its exact text.</li>
+<li>A clean run is not evidence of a correct program. Only an answer you got another way, such as a hand calculation, can show a logic error.</li>
+<li>Ask an assistant for code with the language, where it runs, units in names, and example answers you worked out first. If the code is for a board, name the board.</li>
+<li>Read code by asking what goes in, what comes out, what each step does, and what it assumes. Test any line you are unsure of by running it alone.</li>
+<li>A function name that an assistant gives you may not exist. Check it against the library's documentation, for example with <code>dir(math)</code>.</li>
+<li>To debug, print the values at each step. Then shrink the program until it is a minimal failing example.</li>
+<li>A test case needs an expected value that was worked out independently, and it must be able to separate right code from wrong code. Include edge cases such as zero and an empty list.</li>
+<li>Give an assistant the exact error, a minimal example, your expected and actual values, and the version. Never include passwords or keys. Rerun all your tests on its fix, and ask for the cause.</li>
+<li>Review code with a checklist: it runs, names exist, units are consistent, a known answer matches, edges are tested, assumptions are stated, nothing hides failure, and nothing moves hardware before review.</li>
+</ul>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../07-python-fundamentals/" class="md-footer__link md-footer__link--prev" aria-label="Previous: 7. Python Fundamentals with Thonny">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                7. Python Fundamentals with Thonny
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../09-mechanics-models-ai/" class="md-footer__link md-footer__link--next" aria-label="Next: 9. Mechanics Models Checked with AI">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                9. Mechanics Models Checked with AI
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Dan McCreary. Licensed under <a href="license/">CC BY-NC-SA 4.0</a> for non-commercial use.
+    </div>
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.copy", "content.action.edit", "navigation.expand", "navigation.path", "navigation.prune", "navigation.indexes", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "search.share"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../js/katex.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+      
+    
+  </body>
+</html>

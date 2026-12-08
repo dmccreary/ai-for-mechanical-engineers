@@ -1,0 +1,3481 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="What engineering is, how physical quantities and units work, and how to check any answer, including an AI answer, with unit conversion, dimensional analysis, and order-of-magnitude estimates.">
+      
+      
+        <meta name="author" content="Dan McCreary">
+      
+      
+        <link rel="canonical" href="https://dmccreary.github.io/ai-for-mechanical-engineers/chapters/01-engineering-units-estimation/">
+      
+      
+        <link rel="prev" href="../">
+      
+      
+        <link rel="next" href="../02-how-ai-assistants-work/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../img/favicon.ico">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Engineering, Units, and Estimation - AI for Mechanical Engineers</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../css/extra.css">
+    
+      <link rel="stylesheet" href="../../css/mascot.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#engineering-units-and-estimation" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="AI for Mechanical Engineers" class="md-header__button md-logo" aria-label="AI for Mechanical Engineers" data-md-component="logo">
+      
+  <img src="../../img/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            AI for Mechanical Engineers
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Engineering, Units, and Estimation
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="orange"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="orange"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Share" aria-label="Share" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/dmccreary/ai-for-mechanical-engineers" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub Repo
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="AI for Mechanical Engineers" class="md-nav__button md-logo" aria-label="AI for Mechanical Engineers" data-md-component="logo">
+      
+  <img src="../../img/logo.png" alt="logo">
+
+    </a>
+    AI for Mechanical Engineers
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/dmccreary/ai-for-mechanical-engineers" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub Repo
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../course-description/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Course Description
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapters
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Chapters
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Engineering, Units, and Estimation
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Engineering, Units, and Estimation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#concepts-covered" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Concepts Covered
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#prerequisites" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prerequisites
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-engineering-is" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What Engineering Is
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mechanical-engineering" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mechanical Engineering
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-engineering-problem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Engineering Problem
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The Engineering Problem">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#torque-from-a-hanging-weight" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Torque from a Hanging Weight
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#diagram-engineering-problem-sorter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagram: Engineering Problem Sorter
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#professional-responsibility-public-safety-and-ethics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Professional Responsibility, Public Safety, and Ethics
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Professional Responsibility, Public Safety, and Ethics">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#professional-responsibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Professional Responsibility
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#public-safety" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Public Safety
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#engineering-code-of-ethics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Engineering Code of Ethics
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#physical-quantities-and-units" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Physical Quantities and Units
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Physical Quantities and Units">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#physical-quantity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Physical Quantity
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Physical Quantity">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#anatomy-of-a-physical-quantity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Anatomy of a Physical Quantity
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#unit-of-measure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Unit of Measure
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#si-base-units" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SI Base Units
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#derived-units" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Derived Units
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#us-customary-units" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        US Customary Units
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#unit-conversion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Unit Conversion
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Unit Conversion">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#diagram-unit-conversion-chain-builder" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagram: Unit Conversion Chain Builder
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dimensional-analysis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dimensional Analysis
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Dimensional Analysis">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#diagram-dimensional-analysis-checker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagram: Dimensional Analysis Checker
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#scientific-notation-and-significant-figures" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scientific Notation and Significant Figures
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Scientific Notation and Significant Figures">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#scientific-notation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scientific Notation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Scientific Notation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#scientific-notation-form" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scientific Notation Form
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#significant-figures" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Significant Figures
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#order-of-magnitude" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Order of Magnitude
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Order of Magnitude">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#diagram-powers-of-ten-ruler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagram: Powers of Ten Ruler
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fermi-estimate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fermi Estimate
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Fermi Estimate">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#diagram-fermi-estimate-stepper" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagram: Fermi Estimate Stepper
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#summary-and-key-takeaways" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary and Key Takeaways
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-how-ai-assistants-work/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. How AI Assistants Work and Where They Fail
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-framing-problems-prompts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Framing Engineering Problems and Writing Prompts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-context-privacy-iteration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Context, Privacy, and Prompt Iteration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-verifying-ai-output/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Verifying AI Output
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-learning-with-ai-integrity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Learning with AI and Academic Integrity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07-python-fundamentals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Python Fundamentals with Thonny
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08-errors-ai-code-debugging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Errors, AI-Generated Code, and Debugging
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../09-mechanics-models-ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Mechanics Models Checked with AI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../10-pico-micropython/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Raspberry Pi Pico and MicroPython
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../11-electricity-circuit-safety/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Electricity and Circuit Safety
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../12-sensors-actuators/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Sensors, Actuators, and Fault Isolation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../13-measurement-uncertainty/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Measurement, Uncertainty, and Calibration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../14-logging-plotting-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Logging, Plotting, and Comparing Predictions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../15-engineering-design-ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Engineering Design with AI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../16-robot-arms-safe-ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    16. Robot Arms and Safe AI Control
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../17-communication-capstone/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    17. Communicating Results and the Capstone Project
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../learning-graph/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Learning Graph
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../sims/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MicroSims
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../references/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    References
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../license/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    License
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contact/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contact
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#concepts-covered" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Concepts Covered
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#prerequisites" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prerequisites
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-engineering-is" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What Engineering Is
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mechanical-engineering" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mechanical Engineering
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-engineering-problem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Engineering Problem
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The Engineering Problem">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#torque-from-a-hanging-weight" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Torque from a Hanging Weight
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#diagram-engineering-problem-sorter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagram: Engineering Problem Sorter
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#professional-responsibility-public-safety-and-ethics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Professional Responsibility, Public Safety, and Ethics
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Professional Responsibility, Public Safety, and Ethics">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#professional-responsibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Professional Responsibility
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#public-safety" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Public Safety
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#engineering-code-of-ethics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Engineering Code of Ethics
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#physical-quantities-and-units" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Physical Quantities and Units
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Physical Quantities and Units">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#physical-quantity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Physical Quantity
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Physical Quantity">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#anatomy-of-a-physical-quantity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Anatomy of a Physical Quantity
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#unit-of-measure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Unit of Measure
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#si-base-units" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SI Base Units
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#derived-units" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Derived Units
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#us-customary-units" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        US Customary Units
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#unit-conversion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Unit Conversion
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Unit Conversion">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#diagram-unit-conversion-chain-builder" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagram: Unit Conversion Chain Builder
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dimensional-analysis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dimensional Analysis
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Dimensional Analysis">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#diagram-dimensional-analysis-checker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagram: Dimensional Analysis Checker
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#scientific-notation-and-significant-figures" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scientific Notation and Significant Figures
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Scientific Notation and Significant Figures">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#scientific-notation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scientific Notation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Scientific Notation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#scientific-notation-form" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scientific Notation Form
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#significant-figures" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Significant Figures
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#order-of-magnitude" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Order of Magnitude
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Order of Magnitude">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#diagram-powers-of-ten-ruler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagram: Powers of Ten Ruler
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fermi-estimate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fermi Estimate
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Fermi Estimate">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#diagram-fermi-estimate-stepper" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagram: Fermi Estimate Stepper
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#summary-and-key-takeaways" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary and Key Takeaways
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Chapters
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/dmccreary/ai-for-mechanical-engineers/blob/main/docs/chapters/01-engineering-units-estimation/index.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="engineering-units-and-estimation">Engineering, Units, and Estimation<a class="headerlink" href="#engineering-units-and-estimation" title="Permanent link">&para;</a></h1>
+<h2 id="summary">Summary<a class="headerlink" href="#summary" title="Permanent link">&para;</a></h2>
+<p>This chapter starts the course with the basics every engineer shares: what engineering and mechanical engineering are, how physical quantities and units work, and how to estimate before calculating. It also introduces the code of ethics and public safety, the reason verification matters. After it, students can convert units, check dimensions, and make an order-of-magnitude estimate.</p>
+<h2 id="concepts-covered">Concepts Covered<a class="headerlink" href="#concepts-covered" title="Permanent link">&para;</a></h2>
+<p>This chapter covers the following 17 concepts from the learning graph:</p>
+<table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Concept Impact Score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Engineering</td>
+<td>467</td>
+</tr>
+<tr>
+<td>Physical Quantity</td>
+<td>696</td>
+</tr>
+<tr>
+<td>Mechanical Engineering</td>
+<td>19</td>
+</tr>
+<tr>
+<td>Engineering Problem</td>
+<td>424</td>
+</tr>
+<tr>
+<td>Unit of Measure</td>
+<td>312</td>
+</tr>
+<tr>
+<td>Scientific Notation</td>
+<td>42</td>
+</tr>
+<tr>
+<td>Professional Responsibility</td>
+<td>23</td>
+</tr>
+<tr>
+<td>SI Base Units</td>
+<td>172</td>
+</tr>
+<tr>
+<td>US Customary Units</td>
+<td>43</td>
+</tr>
+<tr>
+<td>Significant Figures</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Order of Magnitude</td>
+<td>40</td>
+</tr>
+<tr>
+<td>Public Safety</td>
+<td>15</td>
+</tr>
+<tr>
+<td>Engineering Code of Ethics</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Derived Units</td>
+<td>126</td>
+</tr>
+<tr>
+<td>Unit Conversion</td>
+<td>42</td>
+</tr>
+<tr>
+<td>Dimensional Analysis</td>
+<td>21</td>
+</tr>
+<tr>
+<td>Fermi Estimate</td>
+<td>39</td>
+</tr>
+</tbody>
+</table>
+<h2 id="prerequisites">Prerequisites<a class="headerlink" href="#prerequisites" title="Permanent link">&para;</a></h2>
+<p>This chapter assumes only the prerequisites listed in the <a href="../../course-description/">course description</a>.</p>
+<hr />
+<div class="admonition mascot-welcome">
+<p class="admonition-title">Meet Gage, Your Checking Partner</p>
+<p><img alt="Gage waving welcome" class="mascot-admonition-img" src="../../img/mascot/welcome.png" />
+Hi, I'm Gage, a beaver who builds things and then measures them to see if they hold. I'm a good-humored skeptic about every answer, including my own, so I'll ask "How would we check that?" a lot. Here is everything I do in this book:</p>
+<ol>
+<li><strong>Welcome</strong> you at the start of a chapter and tell you why it is worth your time.</li>
+<li><strong>Think</strong> out loud when an idea deserves a slower read.</li>
+<li><strong>Tip</strong> you off to a shortcut that saves effort.</li>
+<li><strong>Warn</strong> you about a common trap and show you the way out.</li>
+<li><strong>Encourage</strong> you when a topic is hard for nearly everyone.</li>
+<li><strong>Celebrate</strong> with you when you finish something real.</li>
+</ol>
+<p>If I'm not doing one of those six things, I'm not in the chapter. Trust, then measure!</p>
+</div>
+<p>An AI assistant can write a paragraph, a calculation, or a program in a few seconds, and it will sound sure of itself every time. Sounding sure is not the same as being right. This book teaches you to use these assistants well, and the first step is learning to <strong>check</strong> what they hand you. This chapter gives you the three checking tools that every later chapter relies on:</p>
+<ul>
+<li><strong>Units</strong>, which tell you whether a number can mean what someone says it means.</li>
+<li><strong>Dimensional analysis</strong>, which tells you whether an equation can be correct at all.</li>
+<li><strong>Estimation</strong>, which tells you whether an answer is even in the right neighborhood.</li>
+</ul>
+<p>Before those tools make sense, you need a clear picture of what engineering is and why engineers are held to a higher standard of checking than most professions. We start there.</p>
+<h2 id="what-engineering-is">What Engineering Is<a class="headerlink" href="#what-engineering-is" title="Permanent link">&para;</a></h2>
+<p><strong>Engineering</strong> is the disciplined use of mathematics, science, and judgment to design things that meet a human need while staying inside limits of cost, time, materials, and safety. The last half of that definition matters most. A scientist can ask why a cable hangs in a curve and be satisfied with the answer. An engineer must also decide which cable to buy, how many to use, and how to show that the bridge will not fall.</p>
+<p>Because of those limits, almost every design is a compromise. Stronger usually means heavier. Lighter usually means more expensive. Faster usually means less safe. Engineering work consists largely of finding the best compromise and being able to defend it with numbers. The table below summarizes the contrast between the scientific and the engineering question.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Science</th>
+<th>Engineering</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Typical question</td>
+<td>Why does this happen?</td>
+<td>What should we build, and will it work?</td>
+</tr>
+<tr>
+<td>Success means</td>
+<td>A model that explains observations</td>
+<td>A product or system that meets its requirements</td>
+</tr>
+<tr>
+<td>Answers are judged by</td>
+<td>Evidence and repeatability</td>
+<td>Evidence, cost, safety, and schedule together</td>
+</tr>
+<tr>
+<td>A wrong answer costs</td>
+<td>A revised theory</td>
+<td>Money, time, and sometimes lives</td>
+</tr>
+</tbody>
+</table>
+<p>A small example shows the trade-off at work. Suppose you are designing a desk lamp with a hinged arm. The lamp head has a mass of 0.40 kg and sits 0.30 m from the hinge. The turning effect the hinge must resist is the weight of the lamp times its distance from the hinge:</p>
+<div class="arithmatex">\[ 0.40\ \text{kg} \times 9.81\ \text{m/s}^2 \times 0.30\ \text{m} = 1.18\ \text{N}\cdot\text{m} \]</div>
+<p>If a customer wants twice the reach, 0.60 m, the same calculation gives 2.35 N·m. Doubling the reach doubled the demand on the hinge, so the hinge must be stronger, heavier, and costlier, or the lamp head must be lighter. No equation tells you which choice is best. That choice is the engineering. (We define N·m, the newton-meter, properly later in this chapter.)</p>
+<p>AI assistants fit into this picture as tools, like a calculator or a simulation program. They can speed up the calculating and suggest options, but the requirements, the compromise, and the decision to release the design remain yours. The rest of this chapter prepares you to check what a tool tells you before you build on it.</p>
+<h2 id="mechanical-engineering">Mechanical Engineering<a class="headerlink" href="#mechanical-engineering" title="Permanent link">&para;</a></h2>
+<p><strong>Mechanical engineering</strong> is the branch of engineering that deals with forces, motion, energy, heat, materials, and the machines that use them. It is one of the oldest and broadest branches, and it overlaps with nearly every other: a medical device, a wind turbine, a phone, and a robot all need mechanical engineers.</p>
+<p>Mechanical engineers draw on a handful of core areas:</p>
+<ul>
+<li><strong>Statics</strong> studies forces on things that are not moving, such as a bridge or a bracket.</li>
+<li><strong>Dynamics</strong> studies things that move and the forces that move them.</li>
+<li><strong>Thermodynamics and heat transfer</strong> study energy, engines, and how heat flows.</li>
+<li><strong>Fluid mechanics</strong> studies liquids and gases in pipes, pumps, and around vehicles.</li>
+<li><strong>Materials and manufacturing</strong> study what things are made of and how to make them.</li>
+<li><strong>Machine design and controls</strong> combine the above into mechanisms that sense, decide, and move.</li>
+</ul>
+<p>This course follows a robot arm through most of those areas, so you can see how they fit into one machine. In the arm you will build in later chapters, statics decides how much torque a joint must supply, dynamics describes how the arm swings, materials decide whether a printed link bends, and a Raspberry Pi Pico board with a short program does the controlling. The companion book <a href="https://dmccreary.github.io/robot-arm/chapters/02-anatomy-of-a-robot-arm/"><em>Controlling a Robot Arm</em></a> describes the parts of a full arm; here we use only the pieces we need to ask good questions about it.</p>
+<h2 id="the-engineering-problem">The Engineering Problem<a class="headerlink" href="#the-engineering-problem" title="Permanent link">&para;</a></h2>
+<p>An <strong>engineering problem</strong> is a situation where you must decide something or predict something using incomplete information, subject to limits. Textbook exercises usually come with exactly the numbers you need. Real problems arrive as a sentence such as "make the arm hold a marker," and part of your job is to turn that sentence into something you can calculate.</p>
+<p>Four parts turn a vague request into a problem you can work:</p>
+<ul>
+<li>A <strong>given</strong> is a fact or value stated about the situation.</li>
+<li>An <strong>unknown</strong> is a quantity the problem asks you to find.</li>
+<li>An <strong>assumption</strong> is a statement taken as true, without proof, to simplify the problem.</li>
+<li>A <strong>constraint</strong> is a limit or requirement that the solution must meet.</li>
+</ul>
+<p>The table below shows each part applied to the marker arm we are about to work.</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Question it answers</th>
+<th>Example from the marker arm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Given</td>
+<td>What do we know?</td>
+<td>The marker has a mass of 20 g</td>
+</tr>
+<tr>
+<td>Unknown</td>
+<td>What must we find?</td>
+<td>The torque the shoulder servo must supply</td>
+</tr>
+<tr>
+<td>Assumption</td>
+<td>What are we pretending is true?</td>
+<td>The links have no mass</td>
+</tr>
+<tr>
+<td>Constraint</td>
+<td>What must the answer satisfy?</td>
+<td>The required torque must not exceed half the servo's stall torque</td>
+</tr>
+</tbody>
+</table>
+<p>A single number can play two roles. The 150 mm reach below is a requirement the design must meet, so we sort it as a constraint, but it is also a number that goes into the formula.</p>
+<p><strong>Worked example.</strong> A student wants a two-link servo arm to hold a 20 g marker at a point 150 mm from the shoulder axis. The shoulder servo's data sheet lists a stall torque of 0.18 N·m, and the student wants the required torque to stay at or below half of that value. Is the servo big enough?</p>
+<p><strong>Step 1: Sort the statements.</strong> The givens are the 20 g marker mass and the 0.18 N·m stall torque. The unknown is the torque the shoulder must supply. The constraints are the 150 mm reach and the limit of half the stall torque, which is 0.09 N·m. The assumptions are that the links have no mass and that the arm is held still.</p>
+<p><strong>Step 2: Put every quantity in base units.</strong> The mass is 20 g = 0.020 kg and the reach is 150 mm = 0.150 m. (Why we use kilograms and meters is the subject of the units sections below.)</p>
+<p><strong>Step 3: Choose the relationship.</strong> <em>Torque</em> is the turning effect of a force about an axis. For a weight hanging at a horizontal distance from the axis, the torque is the weight times that distance.</p>
+<h4 id="torque-from-a-hanging-weight">Torque from a Hanging Weight<a class="headerlink" href="#torque-from-a-hanging-weight" title="Permanent link">&para;</a></h4>
+<div class="arithmatex">\[ \tau = m\,g\,d \]</div>
+<p>where:</p>
+<ul>
+<li><span class="arithmatex">\( \tau \)</span> is the torque, in newton-meters (N·m)</li>
+<li><span class="arithmatex">\( m \)</span> is the mass, in kilograms (kg)</li>
+<li><span class="arithmatex">\( g \)</span> is the gravitational acceleration, 9.81 m/s²</li>
+<li><span class="arithmatex">\( d \)</span> is the horizontal distance from the axis to the weight, in meters (m)</li>
+</ul>
+<p><strong>Step 4: Calculate.</strong></p>
+<div class="arithmatex">\[ \tau = 0.020\ \text{kg} \times 9.81\ \text{m/s}^2 \times 0.150\ \text{m} = 0.0294\ \text{N}\cdot\text{m} \]</div>
+<p>Because the inputs have two significant figures, we report 0.029 N·m. That is about 16% of the servo's stall torque and well below the 0.09 N·m limit, so the servo passes under our assumptions.</p>
+<p>The answer is only as good as the assumptions behind it. Real links have mass, and an arm that moves needs more torque than one held still. That is why every assumption must be written down.</p>
+<div class="admonition mascot-thinking">
+<p class="admonition-title">A Model Is a Choice</p>
+<p><img alt="Gage thinking" class="mascot-admonition-img" src="../../img/mascot/thinking.png" />
+Each assumption you write down is a place where the real arm can differ from your calculation. That makes your list of assumptions a map of where to measure first.</p>
+</div>
+<p>The next specification is an exercise in telling the four parts apart, which is the first skill of problem-solving. The design-process chapter of the companion <a href="https://dmccreary.github.io/3d-printing-course/chapters/03-engineering-design-process/#why-engineers-need-a-process"><em>3D Printing Course</em></a> covers how problems like this fit into a full design cycle.</p>
+<h4 id="diagram-engineering-problem-sorter">Diagram: Engineering Problem Sorter<a class="headerlink" href="#diagram-engineering-problem-sorter" title="Permanent link">&para;</a></h4>
+<details>
+<summary>Engineering Problem Sorter</summary>
+<p>Type: microsim
+<strong>sim-id:</strong> engineering-problem-sorter<br/>
+<strong>Library:</strong> p5.js<br/>
+<strong>Status:</strong> Specified<br/>
+<strong>Bloom Level:</strong> Analyze<br/>
+<strong>Bloom Verb:</strong> distinguish<br/>
+<strong>Learning Objective:</strong> The learner will distinguish givens, unknowns, assumptions, and constraints among 10 statements about a servo-arm design problem, placing at least 8 of the 10 in the correct category.</p>
+<p><strong>Prerequisites:</strong> given, unknown, assumption, constraint, torque, stall torque (all defined in the section "The Engineering Problem" above).</p>
+<p><strong>Evidence of Mastery:</strong> For each of the 10 statements the learner commits one of four categories (Given, Unknown, Assumption, Constraint) before the answer is shown. A placement is correct when it matches the Category column in Content. Mastery is 8 of 10 correct on the first placement. Reading the explanation after a placement is not evidence.</p>
+<p><strong>Misconceptions:</strong> (1) Every number in a problem is a given. (2) An assumption is a fact that has been verified. (3) A requirement the design must meet is just another given.</p>
+<p><strong>Instructional Rationale:</strong> An Analyze-level distinction needs the learner to apply the four definitions to statements they have not seen, not to reread the definitions. Committing a category first, then reading the one-sentence reason, builds the boundary between the categories that learners confuse most: assumption versus given, and constraint versus given.</p>
+<p><strong>Content:</strong></p>
+<p>The problem text shown above every statement: "A student wants a two-link servo arm to hold a marker away from the shoulder axis. Decide which part of the problem each statement is."</p>
+<p>The four categories and their definitions, shown with the choices exactly as the chapter states them:</p>
+<ul>
+<li>Given: a fact or value stated about the situation.</li>
+<li>Unknown: a quantity the problem asks you to find.</li>
+<li>Assumption: a statement taken as true, without proof, to simplify the problem.</li>
+<li>Constraint: a limit or requirement that the solution must meet.</li>
+</ul>
+<p>The 10 statements, in this fixed order:</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Statement shown to the learner</th>
+<th>Category</th>
+<th>Why (shown as feedback)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>The marker has a mass of 20 g.</td>
+<td>Given</td>
+<td>It is a stated value about the situation.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>What is the largest torque the shoulder servo must supply?</td>
+<td>Unknown</td>
+<td>It asks for a quantity that has not been found yet.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>The two links are treated as having no mass.</td>
+<td>Assumption</td>
+<td>It simplifies the model, and real links do have mass.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>The hand must reach a point 150 mm from the shoulder axis.</td>
+<td>Constraint</td>
+<td>It is a requirement the design must meet.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>The shoulder servo's data sheet lists a stall torque of 0.18 N·m.</td>
+<td>Given</td>
+<td>It is a stated value from a source.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>The arm is held still when the torque is calculated.</td>
+<td>Assumption</td>
+<td>It ignores motion to keep the calculation simple, and a moving arm needs more torque.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>The required torque must not exceed half of the servo's stall torque.</td>
+<td>Constraint</td>
+<td>It is a limit the solution must satisfy.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>What is the smallest stall torque a servo needs for the half-of-stall limit to be met?</td>
+<td>Unknown</td>
+<td>It asks for a quantity to be found.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>The arm is built from two links of equal length.</td>
+<td>Given</td>
+<td>It is a stated fact about the design, not something to find or to simplify.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>The servo supplies the same torque at every angle.</td>
+<td>Assumption</td>
+<td>It is taken as true to simplify, and it has not been shown for this servo.</td>
+</tr>
+</tbody>
+</table>
+<p>The answer key has 3 Given, 2 Unknown, 3 Assumption, and 2 Constraint statements.</p>
+<p><strong>Provenance:</strong> The statements are written for this sim from the chapter's worked example. The values (20 g, 150 mm, 0.18 N·m, half of the stall torque) are the chapter's illustrative values, not measurements of a specific servo, and the sim labels them "illustrative".</p>
+<p><strong>Rules:</strong> Each statement belongs to exactly one category, as given in the Category column. A statement is correct when the learner's category equals that column. The score counts correct first placements only. There are no ties and no partial credit.</p>
+<p><strong>Learner Activity:</strong></p>
+<ol>
+<li>The learner reads the problem text and statement 1, and chooses one of the four categories.</li>
+<li>The sim reveals whether the choice is correct and shows the Why sentence for that statement.</li>
+<li>The learner moves to the next statement. This repeats until all 10 are placed.</li>
+<li>A summary shows the count correct out of 10, the count correct in each category, and each missed statement with its correct category and Why sentence.</li>
+</ol>
+<p><strong>Feedback:</strong> Ten statements, fixed order, one attempt each. Correct: "Correct: <category>. <Why>". Incorrect: "Not quite: this is <correct category>. <Why>". A running count "Correct: n of 10" is shown. The summary says "Mastery reached" when the count is 8 or more, and otherwise shows the four definitions again with "Review these and try again". Trying again restarts with all 10 statements.</p>
+<p><strong>Starting State:</strong> The problem text, statement 1 ("The marker has a mass of 20 g."), and the four category choices, with the question "Which part of the problem is this statement?"</p>
+<p><strong>Chapter Anchors:</strong> The marker mass is 20 g, the reach is 150 mm, the stall torque is 0.18 N·m, and the limit is half the stall torque (0.09 N·m). The four definitions match the chapter text. The chapter sorts the reach as a constraint.</p>
+</details>
+<h2 id="professional-responsibility-public-safety-and-ethics">Professional Responsibility, Public Safety, and Ethics<a class="headerlink" href="#professional-responsibility-public-safety-and-ethics" title="Permanent link">&para;</a></h2>
+<p>Engineers hold a position of trust that most professions do not. People board a bridge, an elevator, or a medical device without inspecting it, because they rely on the engineers who designed it. The three ideas in this section explain what that trust requires.</p>
+<h3 id="professional-responsibility">Professional Responsibility<a class="headerlink" href="#professional-responsibility" title="Permanent link">&para;</a></h3>
+<p><strong>Professional responsibility</strong> is the duty to do competent work, to be honest about what you do and do not know, and to accept ownership of the results. In practice it means that your name on a drawing, a report, or a test record is a statement that you checked the work. Licensed engineers literally sign and seal their designs. There is no "the software told me to" defense.</p>
+<p>The same rule applies when an AI assistant helps you. An assistant cannot be held accountable for anything, so the accountability lands on you. Consider this case.</p>
+<p><strong>Worked example.</strong> An intern asks an AI assistant for the smallest diameter of a steel pin that can carry a 5 kN shear load. The assistant answers "2 mm" and explains its reasoning fluently. Should the intern use it?</p>
+<p>A quick check shows why not. The area of a 2 mm diameter circle is</p>
+<div class="arithmatex">\[ A = \pi \left(1\ \text{mm}\right)^2 = 3.14\ \text{mm}^2 = 3.14 \times 10^{-6}\ \text{m}^2 \]</div>
+<p>The force divided by this area, the stress, is</p>
+<div class="arithmatex">\[ \frac{5000\ \text{N}}{3.14 \times 10^{-6}\ \text{m}^2} = 1.6 \times 10^{9}\ \text{Pa} = 1.6\ \text{GPa} \]</div>
+<p>This is more than the few hundred megapascals that common structural steels can carry, so a 2 mm pin would fail. The check took one minute and two lines, and it uses only units you will master in this chapter. (A pascal, Pa, is one newton per square meter.)</p>
+<div class="admonition mascot-warning">
+<p class="admonition-title">'The AI Said So' Is Not a Defense</p>
+<p><img alt="Gage warning" class="mascot-admonition-img" src="../../img/mascot/warning.png" />
+A fluent answer can be wrong, and you are the one who signs the work. Before you use an AI number, write down one check you ran on it, such as a unit check or a quick estimate.</p>
+</div>
+<h3 id="public-safety">Public Safety<a class="headerlink" href="#public-safety" title="Permanent link">&para;</a></h3>
+<p><strong>Public safety</strong> is the protection of the health, welfare, and lives of people who did not choose the risk and cannot inspect it for themselves. Engineering codes put it first. The National Society of Professional Engineers' code of ethics tells engineers to "hold paramount the safety, health, and welfare of the public."</p>
+<p>Most engineering disasters are not caused by lack of knowledge. They are caused by an unchecked step, and unit errors are a classic example. In 1983 an Air Canada Boeing 767 ran out of fuel in flight because the fuel was loaded using the wrong mass units. The crew needed 22,300 kg of fuel, but the load was calculated in pounds, and 22,300 lb is only</p>
+<div class="arithmatex">\[ 22{,}300\ \text{lb} \times 0.45359\ \text{kg/lb} = 10{,}100\ \text{kg} \]</div>
+<p>That is 45% of the fuel the flight needed. The pilots glided the aircraft to a landing at a former air base, and no one was killed, but the margin was thin. A unit check on the fuel calculation would have caught it.</p>
+<p>Safety also governs your own lab work. Before anything in this course moves under power, you will check the emergency stop and the power supply labels, as described in the robot arm book's section on <a href="https://dmccreary.github.io/robot-arm/chapters/03-electricity-power-and-safety/#robot-safety">robot safety</a>.</p>
+<h3 id="engineering-code-of-ethics">Engineering Code of Ethics<a class="headerlink" href="#engineering-code-of-ethics" title="Permanent link">&para;</a></h3>
+<p>An <strong>engineering code of ethics</strong> is a written set of professional rules that tells engineers what honest and safe practice requires. Professional societies such as the National Society of Professional Engineers and the American Society of Mechanical Engineers each publish one. They agree on a few core duties: protect public safety first, work only within your competence, be truthful in reports and public statements, avoid conflicts of interest, and act as a faithful agent for your employer or client.</p>
+<p>For this course the code turns into three habits. Report your results honestly, including the ones that did not match your prediction. Say when you used an AI assistant and what you checked. And do not present work you did not check as though you had.</p>
+<h2 id="physical-quantities-and-units">Physical Quantities and Units<a class="headerlink" href="#physical-quantities-and-units" title="Permanent link">&para;</a></h2>
+<p>Every calculation in this book uses numbers that describe the physical world. This section explains what such numbers are made of and how the standard system of units keeps them consistent.</p>
+<h3 id="physical-quantity">Physical Quantity<a class="headerlink" href="#physical-quantity" title="Permanent link">&para;</a></h3>
+<p>A <strong>physical quantity</strong> is a property of an object or event that can be measured and written as a number multiplied by a unit. The length of a Raspberry Pi Pico board, the mass of a marker, and the time between two heartbeats are all physical quantities. A bare number such as 0.029 is not one, because it does not say what was measured.</p>
+<h4 id="anatomy-of-a-physical-quantity">Anatomy of a Physical Quantity<a class="headerlink" href="#anatomy-of-a-physical-quantity" title="Permanent link">&para;</a></h4>
+<div class="arithmatex">\[ \text{physical quantity} = \text{numerical value} \times \text{unit} \]</div>
+<p>Each quantity also has a <em>kind</em>: length, mass, time, force, temperature, and so on. The kind decides which units are allowed and which comparisons make sense. You can add or compare two quantities only if they are the same kind. Adding 51 mm to 20 g has no meaning, and an AI answer that does it contains an error.</p>
+<p><strong>Worked example.</strong> The Pico board is 51 mm long. Its numerical value is 51, its unit is the millimeter, and its kind is length. The same quantity can be written in several ways without changing it:</p>
+<div class="arithmatex">\[ 51\ \text{mm} = 5.1\ \text{cm} = 0.051\ \text{m} = 5.1 \times 10^{-2}\ \text{m} \]</div>
+<p>The number changed each time because the unit changed, but the length did not. Some kinds of quantity, such as force and velocity, also have a direction. Others, such as mass and time, do not. The table below collects the quantities used in this chapter.</p>
+<table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Typical symbol</th>
+<th>Kind</th>
+<th>Example value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Length of a Pico board</td>
+<td><span class="arithmatex">\( l \)</span></td>
+<td>Length</td>
+<td>51 mm</td>
+</tr>
+<tr>
+<td>Mass of a marker</td>
+<td><span class="arithmatex">\( m \)</span></td>
+<td>Mass</td>
+<td>20 g</td>
+</tr>
+<tr>
+<td>Time between heartbeats</td>
+<td><span class="arithmatex">\( t \)</span></td>
+<td>Time</td>
+<td>0.8 s</td>
+</tr>
+<tr>
+<td>Weight of the marker</td>
+<td><span class="arithmatex">\( F \)</span></td>
+<td>Force</td>
+<td>0.196 N</td>
+</tr>
+<tr>
+<td>Speed of a car on a highway</td>
+<td><span class="arithmatex">\( v \)</span></td>
+<td>Speed</td>
+<td>26.8 m/s</td>
+</tr>
+<tr>
+<td>Temperature of a mug of coffee</td>
+<td><span class="arithmatex">\( T \)</span></td>
+<td>Temperature</td>
+<td>350 K</td>
+</tr>
+<tr>
+<td>Torque on the shoulder joint</td>
+<td><span class="arithmatex">\( \tau \)</span></td>
+<td>Torque</td>
+<td>0.029 N·m</td>
+</tr>
+</tbody>
+</table>
+<h3 id="unit-of-measure">Unit of Measure<a class="headerlink" href="#unit-of-measure" title="Permanent link">&para;</a></h3>
+<p>A <strong>unit of measure</strong> is an agreed reference amount used to count a quantity. When you say a board is 51 mm long, you mean it is 51 times the length that everyone has agreed to call one millimeter. Without agreement, numbers cannot be shared: a part drawn in one country and machined in another only fits if both sides mean the same thing by "millimeter."</p>
+<p>Units come in two layers. A <strong>system of units</strong> such as the International System (SI) fixes a small set of base units. Everything else is built from them or scaled with a <em>prefix</em>, a letter placed before a unit name to multiply it by a power of ten. The kilo in kilometer multiplies by 1,000, and the milli in millimeter multiplies by 1/1,000. Case matters in prefix symbols: a lowercase m means milli and an uppercase M means mega, so 1 mm is a thousandth of a meter and 1 Mm is a thousand kilometers.</p>
+<table>
+<thead>
+<tr>
+<th>Prefix</th>
+<th>Symbol</th>
+<th>Factor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>giga</td>
+<td>G</td>
+<td><span class="arithmatex">\( 10^{9} \)</span></td>
+</tr>
+<tr>
+<td>mega</td>
+<td>M</td>
+<td><span class="arithmatex">\( 10^{6} \)</span></td>
+</tr>
+<tr>
+<td>kilo</td>
+<td>k</td>
+<td><span class="arithmatex">\( 10^{3} \)</span></td>
+</tr>
+<tr>
+<td>centi</td>
+<td>c</td>
+<td><span class="arithmatex">\( 10^{-2} \)</span></td>
+</tr>
+<tr>
+<td>milli</td>
+<td>m</td>
+<td><span class="arithmatex">\( 10^{-3} \)</span></td>
+</tr>
+<tr>
+<td>micro</td>
+<td>µ</td>
+<td><span class="arithmatex">\( 10^{-6} \)</span></td>
+</tr>
+<tr>
+<td>nano</td>
+<td>n</td>
+<td><span class="arithmatex">\( 10^{-9} \)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Worked example.</strong> A resistor is labeled 4.7 kΩ, so its resistance is <span class="arithmatex">\( 4.7 \times 10^{3}\ \Omega = 4{,}700\ \Omega \)</span>. A Pico circuit draws 250 µA. To express that in milliamperes:</p>
+<div class="arithmatex">\[ 250\ \mu\text{A} = 250 \times 10^{-6}\ \text{A} = 2.5 \times 10^{-4}\ \text{A} = 0.25\ \text{mA} \]</div>
+<p>Steel's stiffness is about 200 GPa, which is <span class="arithmatex">\( 2 \times 10^{11}\ \text{Pa} \)</span>. Prefixes on squared units need extra care: 1 cm² is <span class="arithmatex">\( (10^{-2}\ \text{m})^2 = 10^{-4}\ \text{m}^2 \)</span>, not <span class="arithmatex">\( 10^{-2}\ \text{m}^2 \)</span>.</p>
+<div class="admonition mascot-tip">
+<p class="admonition-title">Name the Unit You Want</p>
+<p><img alt="Gage giving a tip" class="mascot-admonition-img" src="../../img/mascot/tip.png" />
+Write the unit next to every number you copy, and name the unit you want in every AI prompt, such as "give the torque in N·m." An answer without a unit cannot be checked.</p>
+</div>
+<h3 id="si-base-units">SI Base Units<a class="headerlink" href="#si-base-units" title="Permanent link">&para;</a></h3>
+<p>The <strong>SI base units</strong> are the seven units from which every other SI unit is built. The International System of Units, abbreviated SI from its French name, is the standard system of science and engineering worldwide. Since 2019, all seven of its base units have been defined from fixed values of physical constants, which means a laboratory anywhere can reproduce them without a shared physical artifact.</p>
+<table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Base unit</th>
+<th>Symbol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Length</td>
+<td>meter</td>
+<td>m</td>
+</tr>
+<tr>
+<td>Mass</td>
+<td>kilogram</td>
+<td>kg</td>
+</tr>
+<tr>
+<td>Time</td>
+<td>second</td>
+<td>s</td>
+</tr>
+<tr>
+<td>Electric current</td>
+<td>ampere</td>
+<td>A</td>
+</tr>
+<tr>
+<td>Thermodynamic temperature</td>
+<td>kelvin</td>
+<td>K</td>
+</tr>
+<tr>
+<td>Amount of substance</td>
+<td>mole</td>
+<td>mol</td>
+</tr>
+<tr>
+<td>Luminous intensity</td>
+<td>candela</td>
+<td>cd</td>
+</tr>
+</tbody>
+</table>
+<p>A mechanical engineer works with the first five constantly: meters, kilograms, seconds, amperes (in every sensor circuit), and kelvins (in heat problems). Moles and candelas appear rarely in this course. The Celsius scale is also in everyday use. A temperature in kelvins is the Celsius value plus 273.15, so 77 °C is 350 K, and a <em>difference</em> of one degree Celsius equals a difference of one kelvin.</p>
+<p>The kilogram has an odd feature: it is the only base unit with a prefix already in its name. The base unit of mass is the kilogram, not the gram. Every SI formula that includes mass assumes kilograms.</p>
+<p><strong>Worked example.</strong> What force accelerates a 250 g object at 4.0 m/s²? Convert the mass to kilograms first: 250 g = 0.250 kg. Then force is mass times acceleration:</p>
+<div class="arithmatex">\[ F = m\,a = 0.250\ \text{kg} \times 4.0\ \text{m/s}^2 = 1.0\ \text{kg}\cdot\text{m/s}^2 = 1.0\ \text{N} \]</div>
+<div class="admonition mascot-warning">
+<p class="admonition-title">The Kilogram Trap</p>
+<p><img alt="Gage warning" class="mascot-admonition-img" src="../../img/mascot/warning.png" />
+Putting 250 into the formula instead of 0.250 gives "1000 N," an answer 1000 times too large. Convert every mass to kilograms before you multiply, and check the size of the result.</p>
+</div>
+<h3 id="derived-units">Derived Units<a class="headerlink" href="#derived-units" title="Permanent link">&para;</a></h3>
+<p>A <strong>derived unit</strong> is a unit formed by multiplying or dividing base units. Speed is meters divided by seconds (m/s) and acceleration is meters per second squared (m/s²). Many derived units are common enough to have their own names, which are shorthand for a combination of base units.</p>
+<table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Unit name</th>
+<th>Symbol</th>
+<th>In other SI units</th>
+<th>In base units</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Force</td>
+<td>newton</td>
+<td>N</td>
+<td></td>
+<td>kg·m/s²</td>
+</tr>
+<tr>
+<td>Energy or work</td>
+<td>joule</td>
+<td>J</td>
+<td>N·m</td>
+<td>kg·m²/s²</td>
+</tr>
+<tr>
+<td>Power</td>
+<td>watt</td>
+<td>W</td>
+<td>J/s</td>
+<td>kg·m²/s³</td>
+</tr>
+<tr>
+<td>Pressure or stress</td>
+<td>pascal</td>
+<td>Pa</td>
+<td>N/m²</td>
+<td>kg/(m·s²)</td>
+</tr>
+<tr>
+<td>Frequency</td>
+<td>hertz</td>
+<td>Hz</td>
+<td>1/s</td>
+<td>1/s</td>
+</tr>
+<tr>
+<td>Torque</td>
+<td>newton-meter</td>
+<td>N·m</td>
+<td></td>
+<td>kg·m²/s²</td>
+</tr>
+</tbody>
+</table>
+<p>Torque and energy have the same base units, kg·m²/s², yet they are different kinds of quantity. A joule measures energy transferred, while a newton-meter measures a turning effect. Writing N·m for torque and J for energy keeps the meaning clear.</p>
+<p><strong>Worked example.</strong> A force of 50 N presses on an area of 2.0 cm². What is the pressure in pascals? First convert the area to square meters, using the squared-prefix rule from above: 2.0 cm² = 2.0 × 10⁻⁴ m². Pressure is force divided by area:</p>
+<div class="arithmatex">\[ p = \frac{F}{A} = \frac{50\ \text{N}}{2.0 \times 10^{-4}\ \text{m}^2} = 2.5 \times 10^{5}\ \text{Pa} = 250\ \text{kPa} \]</div>
+<p>The unit of the result is N/m², which is the pascal by definition, so the units agree with the kind of quantity we wanted.</p>
+<h3 id="us-customary-units">US Customary Units<a class="headerlink" href="#us-customary-units" title="Permanent link">&para;</a></h3>
+<p>The <strong>US customary units</strong> are the traditional units still used in the United States, including the inch, foot, mile, pound, gallon, and pound per square inch. You will meet them in data sheets, hardware stores, and many AI answers, because much of the text AI assistants learn from was written in the United States.</p>
+<p>Their relation to SI is exact and fixed by international agreement. The inch is defined as exactly 25.4 mm, and the avoirdupois pound of mass is defined as exactly 0.45359237 kg. Everything else follows from those two definitions plus the second.</p>
+<table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>US customary unit</th>
+<th>SI equivalent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Length</td>
+<td>1 inch (in)</td>
+<td>25.4 mm (exact)</td>
+</tr>
+<tr>
+<td>Length</td>
+<td>1 foot (ft) = 12 in</td>
+<td>0.3048 m (exact)</td>
+</tr>
+<tr>
+<td>Length</td>
+<td>1 mile (mi) = 5,280 ft</td>
+<td>1,609.344 m (exact)</td>
+</tr>
+<tr>
+<td>Mass</td>
+<td>1 pound-mass (lb)</td>
+<td>0.45359237 kg (exact)</td>
+</tr>
+<tr>
+<td>Force</td>
+<td>1 pound-force (lbf)</td>
+<td>4.4482216 N</td>
+</tr>
+<tr>
+<td>Volume</td>
+<td>1 US gallon (gal)</td>
+<td>3.785411784 L (exact)</td>
+</tr>
+<tr>
+<td>Pressure</td>
+<td>1 pound per square inch (psi)</td>
+<td>6,894.757 Pa</td>
+</tr>
+<tr>
+<td>Power</td>
+<td>1 horsepower (hp)</td>
+<td>745.7 W</td>
+</tr>
+</tbody>
+</table>
+<p>The pound is the biggest trap in this system, because the same word names two different kinds of quantity. A <strong>pound-mass</strong> measures mass, while a <strong>pound-force</strong> measures the force of gravity on one pound of mass at standard gravity. One pound-force is 0.45359237 kg × 9.80665 m/s² = 4.448 N. The two are numerically equal only at Earth's surface, which is why the confusion is so common.</p>
+<p><strong>Worked example.</strong> A person is described as "150 pounds." As a mass, that is 150 lb × 0.45359237 kg/lb = 68.0 kg. As a weight, the force of gravity on that mass is 150 lbf × 4.448 N/lbf = 667 N. An AI answer that says "150 lb = 667 kg" or "68 N" has confused a mass with a force.</p>
+<h2 id="unit-conversion">Unit Conversion<a class="headerlink" href="#unit-conversion" title="Permanent link">&para;</a></h2>
+<p><strong>Unit conversion</strong> is expressing the same quantity in a different unit. It does not change the quantity, only the number that describes it. The method that never fails is to multiply by conversion factors. A <strong>conversion factor</strong> is a fraction whose numerator and denominator are equal amounts written in different units, such as 25.4 mm / 1 in. Because numerator and denominator are the same length, the fraction equals exactly 1, and multiplying by 1 cannot change the quantity.</p>
+<p>The trick is to arrange each factor so that the unit you want to remove appears in the opposite position, numerator against denominator, and cancels. When all the units cancel except the target, the arithmetic is almost an afterthought.</p>
+<p><strong>Worked example 1.</strong> Convert 2.5 in to millimeters. We want inches to cancel, so inches go in the denominator of the factor:</p>
+<div class="arithmatex">\[ 2.5\ \text{in} \times \frac{25.4\ \text{mm}}{1\ \text{in}} = 63.5\ \text{mm} \]</div>
+<p><strong>Worked example 2.</strong> Convert 60 miles per hour to meters per second. This needs two factors, one to remove miles and one to remove hours:</p>
+<div class="arithmatex">\[ 60\ \frac{\text{mi}}{\text{h}} \times \frac{1609.344\ \text{m}}{1\ \text{mi}} \times \frac{1\ \text{h}}{3600\ \text{s}} = 26.8\ \frac{\text{m}}{\text{s}} \]</div>
+<p>Miles cancel, hours cancel, and meters per second remain. If you had flipped a factor, the leftover units would be wrong, such as mi²/(m·s), and the units would tell you so before you finished the arithmetic. Temperature is the exception: converting between Celsius, Fahrenheit, and kelvins uses an offset as well as a scale, as in K = °C + 273.15, so it cannot be done with a single multiplying factor.</p>
+<p>Unit mistakes have destroyed real machines. In 1999 NASA's Mars Climate Orbiter was lost when thruster data from one team was reported in pound-force seconds while the navigation software expected newton-seconds, a factor of 4.45 apart. A conversion that took one line was missed, and a spacecraft was lost.</p>
+<p>When you ask an AI assistant to convert units, ask it to show the factors so you can check that the units cancel:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Convert 60 miles per hour to meters per second. Show each conversion
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>factor so I can check that the units cancel.
+</span></code></pre></div>
+<p>The following exercise lets you practice building the chain.</p>
+<h4 id="diagram-unit-conversion-chain-builder">Diagram: Unit Conversion Chain Builder<a class="headerlink" href="#diagram-unit-conversion-chain-builder" title="Permanent link">&para;</a></h4>
+<details>
+<summary>Unit Conversion Chain Builder</summary>
+<p>Type: microsim
+<strong>sim-id:</strong> unit-conversion-chain-builder<br/>
+<strong>Library:</strong> p5.js<br/>
+<strong>Status:</strong> Specified<br/>
+<strong>Bloom Level:</strong> Apply<br/>
+<strong>Bloom Verb:</strong> calculate<br/>
+<strong>Learning Objective:</strong> The learner will calculate three unit conversions by assembling a chain of conversion factors whose units cancel to the target unit, with each final value within 0.5% of the model value.</p>
+<p><strong>Prerequisites:</strong> conversion factor, unit cancellation, SI prefix, US customary units (all defined in the sections "Unit of Measure," "US Customary Units," and "Unit Conversion" above).</p>
+<p><strong>Evidence of Mastery:</strong> For each of three problems the learner (1) selects conversion factors to form a chain and presses Check chain, and (2) types the numerical result. A chain is correct when the units cancel to leave exactly the target unit. A result is correct when it is within ±0.5% of the model value. Mastery is all three results correct within two attempts each. Selecting and removing factors before pressing Check chain is exploration, not evidence.</p>
+<p><strong>Misconceptions:</strong> (1) A conversion factor changes the size of a quantity. (2) It does not matter which way up a factor is written. (3) A conversion is done by multiplying or dividing by the number alone, without tracking units.</p>
+<p><strong>Instructional Rationale:</strong> Apply-level conversion needs practice with an immediate check. The running tally of remaining units makes cancellation visible, so the learner discovers an inverted factor from the leftover units, which is the same check an engineer uses on any AI-produced conversion.</p>
+<p><strong>Content:</strong></p>
+<p>Every factor is shown as a fraction with its numerator over its denominator. Each factor can be used at most once, and each problem has one distractor that is not needed.</p>
+<p>Problem 1: "Convert 2.5 in to mm." Start quantity 2.5 in. Target unit mm. Model value 63.5 mm.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Factor shown</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1A</td>
+<td>25.4 mm over 1 in</td>
+<td>Correct orientation</td>
+</tr>
+<tr>
+<td>1B</td>
+<td>1 in over 25.4 mm</td>
+<td>Inverted</td>
+</tr>
+<tr>
+<td>1C</td>
+<td>12 in over 1 ft</td>
+<td>Distractor</td>
+</tr>
+</tbody>
+</table>
+<p>Problem 2: "Convert 60 mi/h to m/s." Start quantity 60 mi/h. Target unit m/s. Model value 26.8224 m/s, shown to the learner as 26.8 m/s after the problem is solved.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Factor shown</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2A</td>
+<td>1609.344 m over 1 mi</td>
+<td>Correct orientation</td>
+</tr>
+<tr>
+<td>2B</td>
+<td>1 mi over 1609.344 m</td>
+<td>Inverted</td>
+</tr>
+<tr>
+<td>2C</td>
+<td>1 h over 3600 s</td>
+<td>Correct orientation</td>
+</tr>
+<tr>
+<td>2D</td>
+<td>3600 s over 1 h</td>
+<td>Inverted</td>
+</tr>
+<tr>
+<td>2E</td>
+<td>1 km over 1000 m</td>
+<td>Distractor</td>
+</tr>
+</tbody>
+</table>
+<p>Problem 3: "Convert 3.0 gal/min to L/s" (US gallons). Start quantity 3.0 gal/min. Target unit L/s. Model value 0.18927 L/s.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Factor shown</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3A</td>
+<td>3.785411784 L over 1 gal</td>
+<td>Correct orientation</td>
+</tr>
+<tr>
+<td>3B</td>
+<td>1 gal over 3.785411784 L</td>
+<td>Inverted</td>
+</tr>
+<tr>
+<td>3C</td>
+<td>1 min over 60 s</td>
+<td>Correct orientation</td>
+</tr>
+<tr>
+<td>3D</td>
+<td>60 s over 1 min</td>
+<td>Inverted</td>
+</tr>
+<tr>
+<td>3E</td>
+<td>1000 mL over 1 L</td>
+<td>Distractor</td>
+</tr>
+</tbody>
+</table>
+<p>Accepted result ranges (model value ±0.5%): Problem 1, 63.18 to 63.82 mm. Problem 2, 26.69 to 26.96 m/s. Problem 3, 0.1883 to 0.1902 L/s.</p>
+<p><strong>Provenance:</strong> The conversion factors are the exact definitions in the chapter's table of US customary units (inch, mile, gallon) and exact time definitions (1 h = 3600 s, 1 min = 60 s). The problems are written for this sim.</p>
+<p><strong>Rules:</strong> The unit tally starts as the start quantity's unit expression. Each selected factor multiplies the tally by its numerator unit over its denominator unit, and matching units in the numerator and denominator cancel. A chain is correct if and only if the final tally equals the target unit, for example m/s. Order of factors does not matter. A distractor always leaves an unmatched unit, so it makes the chain incorrect. The model value is the start quantity times every correct-orientation factor's numerator over denominator.</p>
+<p><strong>Learner Activity:</strong></p>
+<ol>
+<li>The learner sees a problem with its start quantity, target unit, and the factor choices, plus a running unit tally that shows the start unit.</li>
+<li>The learner selects a factor. The tally updates at once, with cancelled units shown struck through. The learner can remove any selected factor.</li>
+<li>The learner presses Check chain. If the chain is correct, a box opens for the numerical result.</li>
+<li>The learner types the result and presses Check result. The sim then moves to the next problem.</li>
+</ol>
+<p><strong>Feedback:</strong> Three problems, fixed order. Two attempts at the chain and two attempts at the result for each problem. Chain correct: "Units cancel. You are left with <target unit>." Chain incorrect: "The units left over are <tally>, not <target unit>. Flip a factor so that <unit that remains on the wrong side> cancels." Result correct: "Correct: <model value to 3 significant figures> <unit>." Result incorrect: "Your chain is right, but the arithmetic is off. Recompute <start value> × <factor values>." After the second miss on either part, the sim shows the full worked solution and counts that problem as missed. A running count "Correct: n of 3" is shown.</p>
+<p><strong>Starting State:</strong> Problem 1 with the unit tally showing "in" and no factors selected, and the question "Which factor makes inches cancel?"</p>
+<p><strong>Chapter Anchors:</strong> The chapter's worked examples convert 2.5 in to 63.5 mm using 25.4 mm per inch and convert 60 mi/h to 26.8 m/s using 1609.344 m per mile and 3600 s per hour. The chapter states that the gallon is 3.785411784 L and the inch is exactly 25.4 mm.</p>
+</details>
+<h2 id="dimensional-analysis">Dimensional Analysis<a class="headerlink" href="#dimensional-analysis" title="Permanent link">&para;</a></h2>
+<p><strong>Dimensional analysis</strong> is checking an equation or a calculation by tracking the kinds of quantity in it instead of the numbers. The <em>dimension</em> of a quantity is its kind expressed in the base kinds of length (L), mass (M), and time (T), written in square brackets. Speed has dimension <span class="arithmatex">\( [L\,T^{-1}] \)</span>, acceleration <span class="arithmatex">\( [L\,T^{-2}] \)</span>, and force <span class="arithmatex">\( [M\,L\,T^{-2}] \)</span>. Temperature and current have dimensions of their own, but L, M, and T are enough for this chapter.</p>
+<p>The central rule is simple. In a correct equation, both sides have the same dimensions, and you can only add or subtract quantities of the same dimension. The arguments of functions such as sine, logarithm, and exponential must have no dimensions at all. A numerical factor such as the 2π or the ½ also has no dimensions.</p>
+<p><strong>Worked example.</strong> Check the formula <span class="arithmatex">\( v = a\,t \)</span> for the speed of an object that accelerates from rest.</p>
+<ul>
+<li>Left side: <span class="arithmatex">\( [v] = [L\,T^{-1}] \)</span>.</li>
+<li>Right side: <span class="arithmatex">\( [a][t] = [L\,T^{-2}][T] = [L\,T^{-1}] \)</span>.</li>
+</ul>
+<p>The dimensions match, so the formula can be right. Now try an AI-supplied formula for the period of a pendulum, <span class="arithmatex">\( t_p = 2\pi\sqrt{g/L} \)</span>. The left side is a time, <span class="arithmatex">\( [T] \)</span>. On the right, <span class="arithmatex">\( g/L \)</span> has dimension <span class="arithmatex">\( [L\,T^{-2}]/[L] = [T^{-2}] \)</span>, so its square root is <span class="arithmatex">\( [T^{-1}] \)</span>. The two sides do not match, so the formula is wrong. The correct form is <span class="arithmatex">\( t_p = 2\pi\sqrt{L/g} \)</span>.</p>
+<div class="admonition mascot-thinking">
+<p class="admonition-title">Units Are a Free Lie Detector</p>
+<p><img alt="Gage thinking" class="mascot-admonition-img" src="../../img/mascot/thinking.png" />
+An equation has to balance like a scale, so you can test it without knowing the physics behind it. A mismatch proves a mistake.</p>
+</div>
+<p>The check has a limit. Matching dimensions show an equation is <em>possible</em>, not that it is right. A formula with a wrong ½ or a missing 2π passes the check. So a failed check is proof of an error, while a passed check is only partial evidence.</p>
+<h4 id="diagram-dimensional-analysis-checker">Diagram: Dimensional Analysis Checker<a class="headerlink" href="#diagram-dimensional-analysis-checker" title="Permanent link">&para;</a></h4>
+<details>
+<summary>Dimensional Analysis Checker</summary>
+<p>Type: microsim
+<strong>sim-id:</strong> dimensional-analysis-checker<br/>
+<strong>Library:</strong> p5.js<br/>
+<strong>Status:</strong> Specified<br/>
+<strong>Bloom Level:</strong> Analyze<br/>
+<strong>Bloom Verb:</strong> distinguish<br/>
+<strong>Learning Objective:</strong> The learner will distinguish dimensionally balanced equations from unbalanced ones among 8 physics equations by finding the dimensions of each side, judging correctly at least 7 of the 8.</p>
+<p><strong>Prerequisites:</strong> dimension, base kinds length (L), mass (M), and time (T), dimensionless factor (all defined in the section "Dimensional Analysis" above).</p>
+<p><strong>Evidence of Mastery:</strong> For each of 8 equations the learner commits "Balanced" or "Not balanced" before any dimensions are revealed. A verdict is correct when it matches the Balanced column in Content. Mastery is 7 of 8 verdicts correct on the first commit. Entering the dimensions of each side is scaffolding that receives feedback but is not counted as evidence.</p>
+<p><strong>Misconceptions:</strong> (1) An equation is correct if the numbers work out for one example. (2) A numerical factor such as ½ or 2π changes the dimensions. (3) Two equations with matching dimensions must both be physically right.</p>
+<p><strong>Instructional Rationale:</strong> Analyze-level distinction needs the learner to apply the dimension rule to an unseen equation. Committing a verdict before entering the dimensions makes the learner predict, and the dimension entry then shows exactly where an unbalanced equation breaks.</p>
+<p><strong>Content:</strong></p>
+<p>Dimensions are written as three exponents (M, L, T). For example, force is (1, 1, −2), which means M¹ L¹ T⁻². The 8 equations, in this fixed order:</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Equation</th>
+<th>What the symbols mean</th>
+<th>Left side (M, L, T)</th>
+<th>Right side (M, L, T)</th>
+<th>Balanced</th>
+<th>Reason and fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>F = m a</td>
+<td>F force, m mass, a acceleration</td>
+<td>(1, 1, −2)</td>
+<td>(1, 1, −2)</td>
+<td>Yes</td>
+<td>Mass times acceleration has the dimensions of force.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>v = a t</td>
+<td>v speed, a acceleration, t time</td>
+<td>(0, 1, −1)</td>
+<td>(0, 1, −1)</td>
+<td>Yes</td>
+<td>Acceleration times time has the dimensions of speed.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>d = v t²</td>
+<td>d distance, v speed, t time</td>
+<td>(0, 1, 0)</td>
+<td>(0, 1, 1)</td>
+<td>No</td>
+<td>The right side has an extra factor of time. The correct form is d = v t.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>E = ½ m v²</td>
+<td>E energy, m mass, v speed</td>
+<td>(1, 2, −2)</td>
+<td>(1, 2, −2)</td>
+<td>Yes</td>
+<td>The ½ has no dimensions, and mass times speed squared has the dimensions of energy.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>P = F v</td>
+<td>P power, F force, v speed</td>
+<td>(1, 2, −3)</td>
+<td>(1, 2, −3)</td>
+<td>Yes</td>
+<td>Force times speed has the dimensions of power.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>v = √(2 g h)</td>
+<td>v speed, g gravitational acceleration, h height</td>
+<td>(0, 1, −1)</td>
+<td>(0, 1, −1)</td>
+<td>Yes</td>
+<td>The square root of acceleration times length has the dimensions of speed.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>t_p = 2π √(g / L)</td>
+<td>t_p period, g gravitational acceleration, L length</td>
+<td>(0, 0, 1)</td>
+<td>(0, 0, −1)</td>
+<td>No</td>
+<td>The right side has dimension of 1/time. The correct form is t_p = 2π √(L / g).</td>
+</tr>
+<tr>
+<td>8</td>
+<td>p = F A</td>
+<td>p pressure, F force, A area</td>
+<td>(1, −1, −2)</td>
+<td>(1, 3, −2)</td>
+<td>No</td>
+<td>Force times area is not a pressure. The correct form is p = F / A.</td>
+</tr>
+</tbody>
+</table>
+<p>The answer key has 5 balanced equations (1, 2, 4, 5, 6) and 3 unbalanced equations (3, 7, 8).</p>
+<p><strong>Provenance:</strong> Standard equations from introductory mechanics, with three deliberately altered. The dimensions follow the chapter's definitions: speed (0, 1, −1), acceleration (0, 1, −2), force (1, 1, −2), energy (1, 2, −2), power (1, 2, −3), and pressure (1, −1, −2).</p>
+<p><strong>Rules:</strong> The dimension of a product is the sum of the exponents of its factors, and of a quotient the difference. The dimension of a square root is half the exponents. A numerical factor has dimension (0, 0, 0). An equation is balanced if and only if the left and right dimension triples are equal. Each exponent the learner enters is a whole number with minimum −3, maximum 3, step 1, and starting value 0 (exponents have no unit).</p>
+<p><strong>Learner Activity:</strong></p>
+<ol>
+<li>The learner sees equation 1 with the meaning of each symbol and chooses "Balanced" or "Not balanced".</li>
+<li>The sim locks that choice and asks the learner to enter the exponents of M, L, and T for the left side and for the right side.</li>
+<li>The learner presses Check. The sim shows the correct triples, whether the verdict was right, and the reason. For an unbalanced equation it also shows the corrected equation.</li>
+<li>The learner continues until all 8 equations are done. A summary lists the verdicts and the three corrected equations.</li>
+</ol>
+<p><strong>Feedback:</strong> Eight equations, fixed order. One attempt at the verdict, which is locked once chosen. Two attempts at each dimension triple. Verdict correct: "Correct: <Balanced or Not balanced>." Verdict incorrect: "Not quite: this one is <correct verdict>." Both messages then show the Reason and fix text from Content. A wrong triple shows "Recompute: <step-by-step dimension of each factor>". The correct triples are revealed after the second wrong attempt. A running count "Verdicts correct: n of 8" is shown.</p>
+<p><strong>Starting State:</strong> Equation 1 (F = m a) with its symbol meanings and the question "Do both sides of this equation have the same dimensions?"</p>
+<p><strong>Chapter Anchors:</strong> The chapter says force has dimension M L T⁻², speed L T⁻¹, and acceleration L T⁻². The chapter's worked example shows v = a t is balanced and that t_p = 2π√(g/L) is not, with the correct form t_p = 2π√(L/g).</p>
+</details>
+<h2 id="scientific-notation-and-significant-figures">Scientific Notation and Significant Figures<a class="headerlink" href="#scientific-notation-and-significant-figures" title="Permanent link">&para;</a></h2>
+<p>Engineers handle numbers from the size of an atom to the mass of the Earth. Scientific notation keeps those numbers readable, and significant figures keep them honest about how well they are known.</p>
+<h3 id="scientific-notation">Scientific Notation<a class="headerlink" href="#scientific-notation" title="Permanent link">&para;</a></h3>
+<p><strong>Scientific notation</strong> writes a number as a value between 1 and 10 multiplied by a power of ten.</p>
+<h4 id="scientific-notation-form">Scientific Notation Form<a class="headerlink" href="#scientific-notation-form" title="Permanent link">&para;</a></h4>
+<div class="arithmatex">\[ x = a \times 10^{n} \]</div>
+<p>where:</p>
+<ul>
+<li><span class="arithmatex">\( x \)</span> is the number being written</li>
+<li><span class="arithmatex">\( a \)</span> is the coefficient, with <span class="arithmatex">\( 1 \le |a| &lt; 10 \)</span></li>
+<li><span class="arithmatex">\( n \)</span> is an integer exponent that gives the power of ten</li>
+</ul>
+<p>To convert, move the decimal point until exactly one nonzero digit sits to its left, and let the exponent count how many places you moved. Moving left gives a positive exponent, and moving right gives a negative one. The speed of light is 299,792,458 m/s, which is <span class="arithmatex">\( 2.998 \times 10^{8} \)</span> m/s to four significant figures. A thickness of 0.0000473 m is <span class="arithmatex">\( 4.73 \times 10^{-5} \)</span> m.</p>
+<p>Scientific notation makes multiplying and dividing easy because exponents add and subtract:</p>
+<div class="arithmatex">\[ (3 \times 10^{4})(2 \times 10^{-2}) = 6 \times 10^{2} \qquad \frac{8 \times 10^{6}}{4 \times 10^{2}} = 2 \times 10^{4} \]</div>
+<p><strong>Engineering notation</strong> is a close relative that restricts the exponent to multiples of three, so that it lines up with the SI prefixes. The value 0.0000473 m is <span class="arithmatex">\( 47.3 \times 10^{-6} \)</span> m, which is 47.3 µm.</p>
+<p><strong>Worked example.</strong> The table shows three quantities from this chapter in several forms.</p>
+<table>
+<thead>
+<tr>
+<th>Plain number</th>
+<th>Scientific notation</th>
+<th>Engineering notation</th>
+<th>With an SI prefix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.0000473 m</td>
+<td><span class="arithmatex">\( 4.73 \times 10^{-5} \)</span> m</td>
+<td><span class="arithmatex">\( 47.3 \times 10^{-6} \)</span> m</td>
+<td>47.3 µm</td>
+</tr>
+<tr>
+<td>101,325 Pa</td>
+<td><span class="arithmatex">\( 1.01325 \times 10^{5} \)</span> Pa</td>
+<td><span class="arithmatex">\( 101.325 \times 10^{3} \)</span> Pa</td>
+<td>101.325 kPa</td>
+</tr>
+<tr>
+<td>5,970,000,000,000,000,000,000,000 kg (mass of the Earth)</td>
+<td><span class="arithmatex">\( 5.97 \times 10^{24} \)</span> kg</td>
+<td><span class="arithmatex">\( 5.97 \times 10^{24} \)</span> kg</td>
+<td>No common prefix, so keep the exponent</td>
+</tr>
+</tbody>
+</table>
+<p>Calculators and programming languages write scientific notation with an E: the value <span class="arithmatex">\( 4.73 \times 10^{-5} \)</span> appears as <code>4.73E-5</code> on a calculator and <code>4.73e-05</code> in Python. If you see <code>e-05</code> in a program's output, the number is 0.0000473, not a negative number. For how Python stores and prints numbers, see the companion book's chapter on <a href="https://dmccreary.github.io/learning-python/chapters/03-variables-and-numbers/">variables and numbers</a>.</p>
+<h3 id="significant-figures">Significant Figures<a class="headerlink" href="#significant-figures" title="Permanent link">&para;</a></h3>
+<p><strong>Significant figures</strong> are the digits in a number that carry information about how well the quantity is known. A measurement of 0.029 N·m has two significant figures. Digits beyond the precision of the measurement are false precision and should not be written.</p>
+<p>The counting rules are short. Nonzero digits always count. Zeros between nonzero digits count. Leading zeros never count, so 0.029 has two. Trailing zeros after a decimal point count, so 2.50 has three. Trailing zeros in a whole number such as 1,500 are ambiguous, and scientific notation settles it: <span class="arithmatex">\( 1.5 \times 10^{3} \)</span> has two and <span class="arithmatex">\( 1.50 \times 10^{3} \)</span> has three.</p>
+<p>In a multiplication or division, report the answer with as many significant figures as the input with the fewest. Carry extra digits through the middle of a calculation and round only at the end. The marker-arm torque from earlier came out of the calculator as 0.02943 N·m. The inputs had two significant figures, so the honest answer is 0.029 N·m. AI assistants often print many digits for inputs known to two, and trimming them is part of checking. A caliper reading has its own limit; the companion book explains <a href="https://dmccreary.github.io/3d-printing-course/chapters/11-dfam-and-metrology/#measuring-what-you-made-introduction-to-metrology">measuring with calipers</a>.</p>
+<h2 id="order-of-magnitude">Order of Magnitude<a class="headerlink" href="#order-of-magnitude" title="Permanent link">&para;</a></h2>
+<p>The <strong>order of magnitude</strong> of a quantity is its size expressed as the nearest power of ten. Two quantities within a factor of about three are of the same order, and each factor of ten changes the order by one. To find it, write the number in scientific notation and round the coefficient: a coefficient below about 3.16 rounds down to the power of ten shown, and a coefficient above 3.16 rounds up to the next power (because 3.16 is the square root of 10, the midpoint on a logarithmic scale). So <span class="arithmatex">\( 2.1 \times 10^{-2} \)</span> m is of order <span class="arithmatex">\( 10^{-2} \)</span>, and <span class="arithmatex">\( 8.6 \times 10^{4} \)</span> s is of order <span class="arithmatex">\( 10^{5} \)</span>.</p>
+<p>Orders of magnitude matter because most gross errors are errors of ten, a hundred, or a thousand: a misplaced decimal, a missing prefix, a wrong unit. These show up as a mismatch of orders, even when you do not know the exact answer. The table gives a ladder of lengths to build a feel for the scale.</p>
+<table>
+<thead>
+<tr>
+<th>Order</th>
+<th>Length in meters</th>
+<th>Something about that size</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\( 10^{-6} \)</span></td>
+<td>0.000001</td>
+<td>A bacterium</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\( 10^{-3} \)</span></td>
+<td>0.001</td>
+<td>A grain of salt, about half a millimeter</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\( 10^{0} \)</span></td>
+<td>1</td>
+<td>One stride</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\( 10^{3} \)</span></td>
+<td>1,000</td>
+<td>A kilometer walk, about ten minutes</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\( 10^{6} \)</span></td>
+<td>1,000,000</td>
+<td>Minneapolis to Chicago, roughly 570 km in a straight line</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Worked example.</strong> An AI assistant says a small hobby servo draws about 25 A when it stalls. Is that plausible? A standard USB 2.0 port supplies at most about 0.5 A, so a servo running from one cannot draw more than that.</p>
+<div class="arithmatex">\[ \frac{25\ \text{A}}{0.5\ \text{A}} = 50 \]</div>
+<p>The claim is 50 times the USB limit, nearly two orders of magnitude too large. A real micro servo stalls at well under one ampere. A check that took ten seconds exposed an error of nearly two orders of magnitude.</p>
+<div class="admonition mascot-tip">
+<p class="admonition-title">Guess Before You Ask</p>
+<p><img alt="Gage giving a tip" class="mascot-admonition-img" src="../../img/mascot/tip.png" />
+Write your own rough estimate before you open the AI chat. Then the assistant's answer is something you can compare, not something you merely accept.</p>
+</div>
+<h4 id="diagram-powers-of-ten-ruler">Diagram: Powers of Ten Ruler<a class="headerlink" href="#diagram-powers-of-ten-ruler" title="Permanent link">&para;</a></h4>
+<details>
+<summary>Powers of Ten Ruler</summary>
+<p>Type: microsim
+<strong>sim-id:</strong> powers-of-ten-ruler<br/>
+<strong>Library:</strong> p5.js<br/>
+<strong>Status:</strong> Specified<br/>
+<strong>Bloom Level:</strong> Apply<br/>
+<strong>Bloom Verb:</strong> apply<br/>
+<strong>Learning Objective:</strong> The learner will apply order-of-magnitude reasoning to estimate the power of ten of 10 everyday and engineering quantities, with at least 8 of the 10 estimates within one power of ten of the true order.</p>
+<p><strong>Prerequisites:</strong> scientific notation, order of magnitude, SI units and prefixes (all defined in the sections above).</p>
+<p><strong>Evidence of Mastery:</strong> For each of 10 quantities the learner commits an integer exponent before the value is shown. An estimate is correct when it is within ±1 of the true exponent in Content. Mastery is 8 of 10 correct. Exactly matching the true exponent is labeled "Exact" and is also correct. Moving the choice before committing is exploration.</p>
+<p><strong>Misconceptions:</strong> (1) The order of magnitude is the number of digits. (2) A number such as 8.6 × 10⁴ is of order 10⁴ rather than 10⁵. (3) Quantities in different units cannot be compared by order.</p>
+<p><strong>Instructional Rationale:</strong> Apply-level estimation needs the learner to make a commitment about a size they have not been told, then compare it with the true value. Seeing the exact value in scientific notation next to the learner's guess connects the everyday quantity to the notation and to the rounding rule.</p>
+<p><strong>Content:</strong></p>
+<p>Each quantity is described with its unit but without its value. The learner chooses an integer exponent from −6 to 9. The true exponent is the integer nearest to log10 of the value in SI units, as the chapter's rule states. The 10 quantities, in this fixed order:</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Quantity shown</th>
+<th>Value revealed</th>
+<th>True exponent</th>
+<th>Why (shown as feedback)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Thickness of one sheet of printer paper, in m</td>
+<td>1 × 10⁻⁴ m</td>
+<td>−4</td>
+<td>A sheet is about 0.1 mm, and 0.1 mm = 10⁻⁴ m.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Width of a Raspberry Pi Pico board, in m</td>
+<td>2.1 × 10⁻² m</td>
+<td>−2</td>
+<td>The board is 21 mm wide, and 0.021 is nearer 10⁻² than 10⁻¹.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Mass of a paperclip, in kg</td>
+<td>1 × 10⁻³ kg</td>
+<td>−3</td>
+<td>A paperclip is about 1 g, and 1 g = 10⁻³ kg.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Height of a doorway, in m</td>
+<td>2.0 m</td>
+<td>0</td>
+<td>A door is about 2 m, and 2 is nearer 10⁰ than 10¹.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Time between two heartbeats at rest, in s</td>
+<td>0.8 s</td>
+<td>0</td>
+<td>About 75 beats a minute is 0.8 s between beats, nearer 10⁰ than 10⁻¹.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Length of an American football field, in m</td>
+<td>9.144 × 10¹ m</td>
+<td>2</td>
+<td>100 yd is 91.44 m, and 91 is nearer 10² than 10¹.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Mass of a car, in kg</td>
+<td>1.5 × 10³ kg</td>
+<td>3</td>
+<td>A family car is about 1,500 kg.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Number of seconds in one day</td>
+<td>8.64 × 10⁴ s</td>
+<td>5</td>
+<td>24 × 3600 = 86,400, and 8.64 is above 3.16, so it rounds up to 10⁵.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Diameter of the Earth, in m</td>
+<td>1.27 × 10⁷ m</td>
+<td>7</td>
+<td>The diameter is about 12,700 km, which is 1.27 × 10⁷ m.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Speed of light, in m/s</td>
+<td>3.0 × 10⁸ m/s</td>
+<td>8</td>
+<td>The speed is 299,792,458 m/s, which is 3.0 × 10⁸ to two figures.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Provenance:</strong> Values 1, 3, 4, 5, and 7 are typical approximate values labeled "typical" in the sim. Value 2 is the Pico board's 21 mm width. Value 6 is exact from the definition 1 yd = 0.9144 m. Value 8 is exact (24 h × 3600 s). Value 9 is the Earth's mean diameter. Value 10 is the exact defined speed of light, rounded.</p>
+<p><strong>Rules:</strong> The true exponent is round(log10(value in SI units)) to the nearest integer; no value in Content sits on a rounding tie. The learner's exponent has minimum −6, maximum 9, step 1, and starting position 0, in powers of ten. A choice is "Exact" when it equals the true exponent, "Close" when it differs by exactly 1, and "Off" when it differs by 2 or more. Exact and Close both count as correct.</p>
+<p><strong>Learner Activity:</strong></p>
+<ol>
+<li>The learner reads the quantity (for example "Thickness of one sheet of printer paper, in m") and sets an exponent on the scale.</li>
+<li>The learner presses Commit. The sim then shows the true value in scientific notation, the true exponent, whether the choice was Exact, Close, or Off, and the Why sentence.</li>
+<li>The learner continues through all 10 quantities. A summary places all 10 true values on a single scale labeled in powers of ten, next to the learner's choices.</li>
+</ol>
+<p><strong>Feedback:</strong> Ten quantities, fixed order, one attempt each. Exact: "Exact: <value> is of order 10^<exponent>. <Why>". Close: "Close: <value> is of order 10^<exponent>; you chose <choice>. <Why>". Off: "Off by <difference> powers of ten: <value> is of order 10^<exponent>. <Why>". A running count "Within one power of ten: n of 10" is shown. The summary reports "Mastery reached" at 8 or more.</p>
+<p><strong>Starting State:</strong> The scale from 10⁻⁶ to 10⁹ with the marker at 0 and quantity 1 ("Thickness of one sheet of printer paper, in m"), asking "About what power of ten is this?"</p>
+<p><strong>Chapter Anchors:</strong> The chapter states that a coefficient below about 3.16 rounds down and above rounds up, that 2.1 × 10⁻² m is of order 10⁻², and that 8.6 × 10⁴ s is of order 10⁵.</p>
+</details>
+<h2 id="fermi-estimate">Fermi Estimate<a class="headerlink" href="#fermi-estimate" title="Permanent link">&para;</a></h2>
+<p>A <strong>Fermi estimate</strong> is a quick calculation of a quantity you cannot look up, built by breaking it into smaller pieces you can reasonably guess and multiplying them together. It is named for the physicist Enrico Fermi, who was known for such back-of-the-envelope reasoning. The goal is not the exact answer. It is an answer within about a factor of ten, which is enough to decide whether a design is possible or whether another number is nonsense.</p>
+<p>The method has four steps:</p>
+<ol>
+<li><strong>Break it down.</strong> Write the quantity as a product of factors you can estimate.</li>
+<li><strong>Estimate each factor.</strong> Use one significant figure and write the unit with every number.</li>
+<li><strong>Multiply and check units.</strong> The units of the product must match the kind of quantity you want.</li>
+<li><strong>State the order of magnitude.</strong> Then compare with an independent check, such as a known value or a different breakdown.</li>
+</ol>
+<p>Fermi estimates work better than you would expect because errors tend to cancel. If one factor is guessed too high and another too low, the product stays close, so the result is usually much nearer the truth than the worst single guess.</p>
+<p><strong>Worked example.</strong> How many times does a human heart beat in an 80-year life? Break the question into rates and times.</p>
+<div class="arithmatex">\[ \text{beats} = 70\ \tfrac{\text{beats}}{\text{min}} \times 60\ \tfrac{\text{min}}{\text{h}} \times 24\ \tfrac{\text{h}}{\text{day}} \times 365\ \tfrac{\text{day}}{\text{yr}} \times 80\ \text{yr} \]</div>
+<p>The units cancel to leave beats. The product is <span class="arithmatex">\( 70 \times 60 \times 24 \times 365 \times 80 = 2.9 \times 10^{9} \)</span>, so the estimate is about <span class="arithmatex">\( 3 \times 10^{9} \)</span> beats, a few billion. It is of order <span class="arithmatex">\( 10^{9} \)</span>, which matches commonly quoted lifetime figures of a few billion.</p>
+<p>The same approach checks an AI answer. If the assistant says a heart beats <span class="arithmatex">\( 10^{11} \)</span> times in a lifetime, your estimate exposes a factor of about 35. Estimating is also a design tool: you can estimate whether a battery will last a week, how many servos a power supply can run, or whether a printed link is far too heavy, long before you have exact numbers.</p>
+<div class="admonition mascot-encourage">
+<p class="admonition-title">Guessing Feels Uncomfortable</p>
+<p><img alt="Gage encouraging" class="mascot-admonition-img" src="../../img/mascot/encouraging.png" />
+It is normal to feel that a guess is "not allowed" when you were trained to find one right answer. Start with a number you can defend loosely, write it down, and let the cancelling errors do their work.</p>
+</div>
+<p>The practice exercise below applies the method to a physical quantity: the mass of the air in a room. It uses <em>density</em>, which is mass per unit volume and is measured in kilograms per cubic meter (kg/m³). Water has a density of about 1,000 kg/m³.</p>
+<h4 id="diagram-fermi-estimate-stepper">Diagram: Fermi Estimate Stepper<a class="headerlink" href="#diagram-fermi-estimate-stepper" title="Permanent link">&para;</a></h4>
+<details>
+<summary>Fermi Estimate Stepper</summary>
+<p>Type: microsim
+<strong>sim-id:</strong> fermi-estimate-stepper<br/>
+<strong>Library:</strong> p5.js<br/>
+<strong>Status:</strong> Specified<br/>
+<strong>Bloom Level:</strong> Apply<br/>
+<strong>Bloom Verb:</strong> solve<br/>
+<strong>Learning Objective:</strong> The learner will solve a Fermi estimate of the mass of air in a classroom by estimating four factors and multiplying them, with each factor within a factor of two of its reference value and the final answer within one power of ten of the reference result.</p>
+<p><strong>Prerequisites:</strong> Fermi estimate, order of magnitude, density (kg/m³), volume, unit checking (all defined in the sections above; density is defined in the section "Fermi Estimate").</p>
+<p><strong>Evidence of Mastery:</strong> The learner types an estimate for each of four factors before the reference value is shown, then types the product. A factor is correct when it lies within the accepted range in Content, which is a factor of two either way of the reference value. The product is correct when it is within ±5% of the product of the learner's own four values. The final answer is correct when its exponent is within ±1 of the reference exponent. Mastery is all four factors correct within two attempts each and a correct final answer.</p>
+<p><strong>Misconceptions:</strong> (1) A Fermi estimate needs exact facts. (2) A wrong factor must ruin the result. (3) Air has no mass.</p>
+<p><strong>Instructional Rationale:</strong> An Apply-level skill needs the learner to carry out all the steps of the method with real numbers. Committing each factor before the reference value is revealed gives practice at making a defensible guess, and the accepted ranges show that rough guesses can still produce a useful answer.</p>
+<p><strong>Content:</strong></p>
+<p>The question shown: "Estimate the mass of the air in a typical classroom, in kg." The mass is the product volume × density, and volume is length × width × height, so there are four factors. The learner is told the breakdown and is asked for each factor, with its unit.</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Factor</th>
+<th>Unit</th>
+<th>Reference value</th>
+<th>Accepted range (factor of two)</th>
+<th>Hint shown after one wrong attempt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Classroom length</td>
+<td>m</td>
+<td>10</td>
+<td>5 to 20</td>
+<td>A classroom is about ten strides long.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Classroom width</td>
+<td>m</td>
+<td>8</td>
+<td>4 to 16</td>
+<td>The width is a little less than the length.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Classroom height</td>
+<td>m</td>
+<td>3</td>
+<td>1.5 to 6</td>
+<td>A door is about 2 m tall, and the ceiling is higher.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Density of air</td>
+<td>kg/m³</td>
+<td>1.2</td>
+<td>0.6 to 2.4</td>
+<td>Water is 1,000 kg/m³, and air is about 800 times lighter.</td>
+</tr>
+</tbody>
+</table>
+<p>The reference result is 10 m × 8 m × 3 m × 1.2 kg/m³ = 288 kg, written 2.9 × 10² kg, of order 10².</p>
+<p><strong>Provenance:</strong> The room dimensions are illustrative typical values and are labeled "illustrative" in the sim. The density of air, 1.2 kg/m³, is the standard value near room temperature at sea level. The accepted ranges follow the rule in the Rules field.</p>
+<p><strong>Rules:</strong> The accepted range for each factor is from half to double its reference value, inclusive (&gt;= half and &lt;= double). Every input is a positive number, with these limits and units: length and width and height, minimum 0.1, maximum 100, step 0.1, in meters; density, minimum 0.01, maximum 5000, step 0.01, in kg/m³. The input boxes start empty, and Check is disabled until a value in range has been entered. The product of the learner's four values is volume (m³) times density (kg/m³), giving kg. The reference exponent is 2, since log10(288) = 2.46 rounds to 2.</p>
+<p><strong>Learner Activity:</strong></p>
+<ol>
+<li>The learner reads the question and the breakdown, and types an estimate for the length with its unit shown.</li>
+<li>The learner presses Check. The sim shows whether the estimate is in the accepted range, and then reveals the reference value for that factor. The learner repeats this for width, height, and density.</li>
+<li>The learner types the product of their own four values, in kg, and presses Check. The sim shows the product of the learner's values.</li>
+<li>The sim shows the reference result of 288 kg, the learner's order of magnitude, and the reference order of magnitude, and states whether they are within one power of ten.</li>
+</ol>
+<p><strong>Feedback:</strong> Four factors in fixed order, two attempts each. In range: "In range: the reference is <value> <unit>." Out of range, first attempt: the Hint text for that step and the invitation to try again. Out of range, second attempt: "The reference is <value> <unit>. Any value from <low> to <high> counts as within a factor of two." Product incorrect: "Recompute: <length> × <width> × <height> × <density> = <product>." Final answer: "Your answer is of order 10^<exponent>; the reference is of order 10^2." A running count "Factors in range: n of 4" is shown.</p>
+<p><strong>Starting State:</strong> The question, the four-factor breakdown, and an empty box for the classroom length in meters, with the prompt "About how long is the room?"</p>
+<p><strong>Chapter Anchors:</strong> The chapter states the four steps of the Fermi method and that a Fermi estimate aims to be within about a factor of ten. The chapter's own worked example is the heartbeat count, which the sim does not use.</p>
+</details>
+<h2 id="summary-and-key-takeaways">Summary and Key Takeaways<a class="headerlink" href="#summary-and-key-takeaways" title="Permanent link">&para;</a></h2>
+<p>You now have the basic toolkit of an engineer who checks. The chapter's ideas fit together as one habit: know what you are being asked, state what you are assuming, keep the units attached, and test every number against something you already trust.</p>
+<ul>
+<li><strong>Engineering</strong> designs things that meet a need within limits. <strong>Mechanical engineering</strong> applies forces, motion, energy, heat, and materials.</li>
+<li>An <strong>engineering problem</strong> has givens, unknowns, assumptions, and constraints. Writing the assumptions down shows where to measure.</li>
+<li><strong>Professional responsibility</strong>, <strong>public safety</strong>, and the <strong>code of ethics</strong> mean you own every number you submit, whether or not an AI produced it.</li>
+<li>A <strong>physical quantity</strong> is a number times a unit, and only quantities of the same kind can be compared or added.</li>
+<li><strong>SI base units</strong> and <strong>derived units</strong> give one consistent system. Use kilograms and meters inside formulas. <strong>US customary units</strong> convert exactly, but a pound can mean mass or force.</li>
+<li><strong>Unit conversion</strong> multiplies by factors equal to one and checks that the units cancel.</li>
+<li><strong>Dimensional analysis</strong> proves some equations wrong, but it cannot prove an equation right.</li>
+<li><strong>Scientific notation</strong> and <strong>significant figures</strong> keep very large and very small numbers readable and honest.</li>
+<li>An <strong>order of magnitude</strong> check catches errors of ten, a hundred, or a thousand, and a <strong>Fermi estimate</strong> builds that check from pieces you can guess.</li>
+</ul>
+<div class="admonition mascot-celebration">
+<p class="admonition-title">You Can Check an Answer Now</p>
+<p><img alt="Gage celebrating" class="mascot-admonition-img" src="../../img/mascot/celebration.png" />
+You can now convert units, test an equation's dimensions, and make a Fermi estimate, which are three checks you can run on any AI answer. That is the foundation for the rest of the course, and you built it yourself.</p>
+</div>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Previous: List of Chapters">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                List of Chapters
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../02-how-ai-assistants-work/" class="md-footer__link md-footer__link--next" aria-label="Next: 2. How AI Assistants Work and Where They Fail">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                2. How AI Assistants Work and Where They Fail
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Dan McCreary. Licensed under <a href="license/">CC BY-NC-SA 4.0</a> for non-commercial use.
+    </div>
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.copy", "content.action.edit", "navigation.expand", "navigation.path", "navigation.prune", "navigation.indexes", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "search.share"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../js/katex.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+      
+    
+  </body>
+</html>

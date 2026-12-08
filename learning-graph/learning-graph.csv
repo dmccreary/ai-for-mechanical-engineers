@@ -1,0 +1,312 @@
+ConceptID,ConceptLabel,Dependencies,TaxonomyID
+1,Engineering,,FOUND
+2,Mechanical Engineering,1,FOUND
+3,Engineering Problem,1,FOUND
+4,Physical Quantity,,FOUND
+5,Unit of Measure,4,FOUND
+6,SI Base Units,5,FOUND
+7,Derived Units,6,FOUND
+8,US Customary Units,5,FOUND
+9,Unit Conversion,6|8,FOUND
+10,Dimensional Analysis,7,FOUND
+11,Scientific Notation,4,FOUND
+12,Significant Figures,11,FOUND
+13,Order of Magnitude,11,FOUND
+14,Fermi Estimate,13|9,FOUND
+15,Engineering Assumption,3,FOUND
+16,Givens and Unknowns,3|4,FOUND
+17,Problem Decomposition,16,FOUND
+18,Engineering Sketch,16,FOUND
+19,Structured Problem Solving,17|15|18,FOUND
+20,Requirement,3,FOUND
+21,Constraint,20,FOUND
+22,Engineering Judgment,14|15,FOUND
+23,Professional Responsibility,1,FOUND
+24,Public Safety,23,FOUND
+25,Artificial Intelligence,,AILIT
+26,Machine Learning,25,AILIT
+27,Training Data,26,AILIT
+28,Neural Network,26,AILIT
+29,Large Language Model,28|27,AILIT
+30,AI Chat Assistant,29,AILIT
+31,Token,29,AILIT
+32,Context Window,31,AILIT
+33,Next-Token Prediction,31,AILIT
+34,Probabilistic Output,33,AILIT
+35,Training Cutoff Date,27|29,AILIT
+36,Hallucination,34,AILIT
+37,Confident Wrong Answer,36,AILIT
+38,Invented Reference,36,AILIT
+39,Reasoning Model,29,AILIT
+40,Multimodal Input,30,AILIT
+41,Image Understanding Limits,40,AILIT
+42,Web Search Tool,30|35,AILIT
+43,Code Execution Tool,30,AILIT
+44,Arithmetic Errors in AI,33|43,AILIT
+45,Model Version,29|35,AILIT
+46,Conversation Memory,32,AILIT
+47,Context Overflow,32,AILIT
+48,Prompt,30,PRMT
+49,Prompt Goal Statement,48,PRMT
+50,Givens in a Prompt,49|16,PRMT
+51,Units in a Prompt,50|6,PRMT
+52,Assumptions in a Prompt,50|15,PRMT
+53,Constraints in a Prompt,49|21,PRMT
+54,Output Format Request,48,PRMT
+55,Audience and Level Setting,48,PRMT
+56,Role Prompting,48,PRMT
+57,Worked Example in a Prompt,54,PRMT
+58,Step-by-Step Request,54,PRMT
+59,Ask Before Answering,49,PRMT
+60,Context Engineering,32|50,PRMT
+61,Device Context in a Prompt,60|45,PRMT
+62,Attaching Source Documents,60|40,PRMT
+63,Iterative Refinement,48,PRMT
+64,Follow-Up Question,63,PRMT
+65,Fresh Conversation Reset,47|63,PRMT
+66,Leading Question Bias,64|34,PRMT
+67,Prompt Template,53|52|54,PRMT
+68,Prompt Comparison,63,PRMT
+69,Assistant Comparison,68|45,PRMT
+70,AI Output as a Claim,37,VERIF
+71,Predict-Ask-Check Loop,70|22,VERIF
+72,Prediction Before Asking,71,VERIF
+73,Unit Check,70|10,VERIF
+74,Magnitude Check,70|14,VERIF
+75,Sign and Direction Check,70|18,VERIF
+76,Limiting Case Check,73|74,VERIF
+77,Special Value Check,76,VERIF
+78,Conservation Law Check,76,VERIF
+79,Independent Method Check,74,VERIF
+80,Hand Calculation Spot Check,79|44,VERIF
+81,Hidden Assumption,70|15,VERIF
+82,Missing Constraint,81|21,VERIF
+83,First Wrong Step,73|19,VERIF
+84,Primary Source,70,VERIF
+85,Source Reliability,84,VERIF
+86,Reference Verification,85|38,VERIF
+87,Datasheet,84,VERIF
+88,Engineering Handbook,84,VERIF
+89,Self-Consistency Check,65|70,VERIF
+90,Cross-Assistant Check,69|89,VERIF
+91,Stakes-Based Verification,24|79,VERIF
+92,Verification Checklist,76|86|81,VERIF
+93,Verification Log,92,VERIF
+94,Learning with AI,30,LEARN
+95,Productive Struggle,94,LEARN
+96,Cognitive Offloading,94,LEARN
+97,Attempt-First Rule,95,LEARN
+98,Socratic Tutoring Prompt,56|97,LEARN
+99,Hint Ladder,98,LEARN
+100,Explain-Back Technique,94,LEARN
+101,Analogy Request,55|94,LEARN
+102,Analogy Breakdown,101|70,LEARN
+103,AI-Generated Practice Problems,94|67,LEARN
+104,Retrieval Practice,103,LEARN
+105,Misconception Diagnosis,100,LEARN
+106,Unaided Competence Check,96|104,LEARN
+107,Study Plan with AI,106,LEARN
+108,When Not to Use AI,96,LEARN
+109,Scalar and Vector,4,MECH
+110,Vector Components,109,MECH
+111,Mass and Weight,7,MECH
+112,Force,111|109,MECH
+113,Free-Body Diagram,112|18,MECH
+114,Newtons Second Law,112,MECH
+115,Static Equilibrium,113|110,MECH
+116,Moment of a Force,115,MECH
+117,Center of Mass,111|116,MECH
+118,Friction,113,MECH
+119,Stress and Strain,112|7,MECH
+120,Factor of Safety,119|24,MECH
+121,Displacement and Velocity,109,MECH
+122,Acceleration,121,MECH
+123,Pendulum Period,122|15,MECH
+124,Work and Energy,114|121,MECH
+125,Power,124,MECH
+126,Efficiency,125,MECH
+127,Temperature and Heat,4|7,MECH
+128,Newtons Law of Cooling,127,MECH
+129,Mathematical Model,19|4,MECH
+130,Model Assumptions,129|15,MECH
+131,Model Validity Range,130|76,MECH
+132,AI-Assisted Problem Setup,19|52,MECH
+133,AI Diagram Errors,113|41,MECH
+134,Computer Program,,PROG
+135,Python Language,134,PROG
+136,Thonny Editor,135,PROG
+137,Variable,135,PROG
+138,Data Type,137,PROG
+139,Arithmetic Expression,137,PROG
+140,Print Statement,137,PROG
+141,Conditional Statement,138,PROG
+142,For Loop,138,PROG
+143,While Loop,141,PROG
+144,List,142,PROG
+145,Function,139,PROG
+146,Module Import,145,PROG
+147,Comment and Docstring,145,PROG
+148,Syntax Error,135,PROG
+149,Runtime Error,141|148,PROG
+150,Logic Error,149,PROG
+151,Error Message Reading,148,PROG
+152,AI Code Generation,135|48,PROG
+153,Code Reading,141|142|145,PROG
+154,Line-by-Line Explanation,153|152,PROG
+155,Test Case,145|77,PROG
+156,Print Debugging,140|150,PROG
+157,AI-Assisted Debugging,151|152|156,PROG
+158,Minimal Failing Example,157,PROG
+159,Invented Library Function,152|36|146,PROG
+160,Code Review Checklist,153|155|92,PROG
+161,Version Saving,135,PROG
+162,Microcontroller,134,PICO
+163,Raspberry Pi Pico,162,PICO
+164,Raspberry Pi Pico 2 W,163,PICO
+165,Board Differences,164|45,PICO
+166,MicroPython,135|162,PICO
+167,MicroPython Firmware,166|165,PICO
+168,REPL,166|136,PICO
+169,Main Program File,168,PICO
+170,Pinout Diagram,163|87,PICO
+171,GPIO Pin,170,PICO
+172,Machine Module,166|146,PICO
+173,Digital Output,171|172,PICO
+174,Onboard LED,173|165,PICO
+175,Time Delay,172,PICO
+176,Digital Input,173|141,PICO
+177,Pull-Up Resistor Setting,176,PICO
+178,Switch Debouncing,177|175,PICO
+179,Analog-to-Digital Converter,171|172,PICO
+180,ADC Reading Conversion,179|9|139,PICO
+181,Pulse Width Modulation,173,PICO
+182,I2C Bus,171,PICO
+183,Millisecond Timing,175,PICO
+184,File Writing on the Pico,169|144,PICO
+185,Wi-Fi on Pico 2 W,165|169,PICO
+186,Outdated Pico Advice,61|165|159,PICO
+187,Voltage,7,SENSE
+188,Electric Current,187,SENSE
+189,Resistance,188,SENSE
+190,Ohms Law,189,SENSE
+191,Breadboard,171,SENSE
+192,LED Current Limiting Resistor,190|173|191,SENSE
+193,Digital Multimeter,190,SENSE
+194,Voltage Divider,190,SENSE
+195,Pico Voltage Limits,187|171|87,SENSE
+196,Short Circuit,189|191,SENSE
+197,Electrical Safety Check,195|196|24,SENSE
+198,AI Wiring Advice Check,197|92,SENSE
+199,Sensor,4|187,SENSE
+200,Transducer Equation,199|129,SENSE
+201,Potentiometer,194|179,SENSE
+202,Onboard Temperature Sensor,199|180|127,SENSE
+203,Ultrasonic Distance Sensor,199|183|194,SENSE
+204,Accelerometer,199|182|122,SENSE
+205,Load Cell,199|119,SENSE
+206,Actuator,173|124,SENSE
+207,Servo Motor,206|181,SENSE
+208,DC Motor,206|181,SENSE
+209,Motor Driver,208|195,SENSE
+210,Feedback Control Idea,199|206|143,SENSE
+211,Hardware Fault Isolation,193|157|191,SENSE
+212,Measurement,5,DATA
+213,Measurement Resolution,212,DATA
+214,Accuracy,212,DATA
+215,Precision,212,DATA
+216,Random Error,215,DATA
+217,Systematic Error,214,DATA
+218,Mean,212,DATA
+219,Standard Deviation,218|216,DATA
+220,Measurement Uncertainty,219|213,DATA
+221,Uncertainty Propagation,220|129,DATA
+222,Reference Standard,214,DATA
+223,Calibration,222|217|200,DATA
+224,Sampling Rate,212|183,DATA
+225,Signal Noise,199|216,DATA
+226,Moving Average Filter,225|144|218,DATA
+227,Experimental Variable Control,212|15,DATA
+228,Experiment Plan,227|20,DATA
+229,Falsifiable Prediction,228|72,DATA
+230,Data Logging,184|224|199,DATA
+231,CSV File,184,DATA
+232,Data Plot,231|146,DATA
+233,Axis Labels and Units,232|6,DATA
+234,Error Bars,232|220,DATA
+235,Linear Fit,232,DATA
+236,Fit Residuals,235,DATA
+237,Outlier,219|232,DATA
+238,AI-Assisted Data Analysis,235|152,DATA
+239,Misleading Plot,233,DATA
+240,Model vs Measurement Gap,229|220|131,DATA
+241,Error Source Analysis,240|217,DATA
+242,Predict-Measure-Explain Loop,241|71,DATA
+243,Simulation,129|142,DATA
+244,Engineering Design Process,20|19,DESGN
+245,Need Statement,244,DESGN
+246,Measurable Requirement,245|212,DESGN
+247,AI-Assisted Brainstorming,245|63,DESGN
+248,Idea Fixation,247,DESGN
+249,Concept Sketching,247|18,DESGN
+250,Trade Study,246|21,DESGN
+251,Decision Matrix,250,DESGN
+252,Weight Sensitivity Check,251,DESGN
+253,Material Property,119|7,DESGN
+254,Materials Selection,253|250|88,DESGN
+255,Manufacturing Process,244,DESGN
+256,Design for Manufacturability,255|21,DESGN
+257,Computer-Aided Design,249,DESGN
+258,Parametric Model,257|137,DESGN
+259,AI Geometry Limits,257|41,DESGN
+260,3D Printing,257|255,DESGN
+261,Dimensional Tolerance,220|255,DESGN
+262,Bill of Materials,254,DESGN
+263,Prototype,249|255,DESGN
+264,Design Verification Test,263|246|228,DESGN
+265,Design Iteration,264,DESGN
+266,Failure Mode Analysis,120|263,DESGN
+267,Design Review,264|266,DESGN
+268,Engineering Notebook,19,COMM
+269,AI Use Log,268|48,COMM
+270,Technical Writing,268,COMM
+271,AI Writing Assistance,270|30,COMM
+272,Author Voice and Ownership,271,COMM
+273,Lab Report,270|234,COMM
+274,Verification Report,273|93,COMM
+275,Figure and Caption,232|270,COMM
+276,Technical Presentation,270|275,COMM
+277,Team Collaboration,244,COMM
+278,Team AI Agreement,277|269,COMM
+279,Engineering Code of Ethics,23,ETHIC
+280,Accountability for AI Output,23|70,ETHIC
+281,Academic Integrity,94,ETHIC
+282,AI Use Disclosure,281,ETHIC
+283,AI Citation,282|84,ETHIC
+284,Course AI Policy,281,ETHIC
+285,Data Privacy,30,ETHIC
+286,Confidential Information,285|23,ETHIC
+287,Intellectual Property,27,ETHIC
+288,AI Bias,27,ETHIC
+289,Environmental Cost of AI,29|125,ETHIC
+290,Safety-Critical Decision,24|91,ETHIC
+291,Human in the Loop,280,ETHIC
+292,Ethical Dilemma Analysis,279|286|290,ETHIC
+293,Capstone Project,265|242|277,DESGN
+294,Capstone Proposal,293|246,DESGN
+295,Capstone Demonstration,294|274|276,DESGN
+296,Robot Arm,2|206,ROBOT
+297,Links and Joints,296,ROBOT
+298,Degrees of Freedom,297,ROBOT
+299,Joint Angle and Limits,297|207,ROBOT
+300,Servo Power Supply,207|197,ROBOT
+301,Joint Calibration,299|223,ROBOT
+302,Arm Workspace,298|299,ROBOT
+303,Forward Kinematics,299|110,ROBOT
+304,Inverse Kinematics,303|302,ROBOT
+305,Joint Torque,116|297,ROBOT
+306,Robot Repeatability,296|214|215,ROBOT
+307,Smooth Motion Profile,299|122,ROBOT
+308,Emergency Stop,296|24,ROBOT
+309,Two-Joint Arm Prototype,303|300|263,ROBOT
+310,AI Agent,30|43,ROBOT
+311,AI Command Validation,310|299|308|291,ROBOT

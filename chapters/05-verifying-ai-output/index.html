@@ -1,0 +1,3785 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="How to treat an AI answer as a claim and test it: predict first, then check units, magnitude, sign, limiting cases, assumptions, independent methods, data sheets and references, find the first wrong step, match effort to stakes, and keep a verification log.">
+      
+      
+        <meta name="author" content="Dan McCreary">
+      
+      
+        <link rel="canonical" href="https://dmccreary.github.io/ai-for-mechanical-engineers/chapters/05-verifying-ai-output/">
+      
+      
+        <link rel="prev" href="../04-context-privacy-iteration/">
+      
+      
+        <link rel="next" href="../06-learning-with-ai-integrity/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../img/favicon.ico">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Verifying AI Output - AI for Mechanical Engineers</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../css/extra.css">
+    
+      <link rel="stylesheet" href="../../css/mascot.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#verifying-ai-output" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="AI for Mechanical Engineers" class="md-header__button md-logo" aria-label="AI for Mechanical Engineers" data-md-component="logo">
+      
+  <img src="../../img/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            AI for Mechanical Engineers
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Verifying AI Output
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="orange"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="orange"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Share" aria-label="Share" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/dmccreary/ai-for-mechanical-engineers" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub Repo
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="AI for Mechanical Engineers" class="md-nav__button md-logo" aria-label="AI for Mechanical Engineers" data-md-component="logo">
+      
+  <img src="../../img/logo.png" alt="logo">
+
+    </a>
+    AI for Mechanical Engineers
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/dmccreary/ai-for-mechanical-engineers" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub Repo
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../course-description/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Course Description
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapters
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Chapters
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-engineering-units-estimation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Engineering, Units, and Estimation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-how-ai-assistants-work/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. How AI Assistants Work and Where They Fail
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-framing-problems-prompts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Framing Engineering Problems and Writing Prompts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-context-privacy-iteration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Context, Privacy, and Prompt Iteration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Verifying AI Output
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Verifying AI Output
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#concepts-covered" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Concepts Covered
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#prerequisites" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prerequisites
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ai-output-as-a-claim" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AI Output as a Claim
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-predict-ask-check-loop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Predict-Ask-Check Loop
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The Predict-Ask-Check Loop">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#prediction-before-asking" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prediction Before Asking
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#checks-on-numbers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Checks on Numbers
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Checks on Numbers">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#unit-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Unit Check
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#magnitude-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Magnitude Check
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sign-and-direction-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sign and Direction Check
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hand-calculation-spot-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hand Calculation Spot Check
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#checks-on-reasoning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Checks on Reasoning
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Checks on Reasoning">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#limiting-case-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limiting Case Check
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#special-value-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Special Value Check
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Special Value Check">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#diagram-limiting-case-probe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagram: Limiting Case Probe
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#conservation-law-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conservation Law Check
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#self-consistency-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Self-Consistency Check
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#checks-on-assumptions-and-method" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Checks on Assumptions and Method
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Checks on Assumptions and Method">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#hidden-assumption" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hidden Assumption
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#missing-constraint" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Missing Constraint
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#independent-method-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Independent Method Check
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cross-assistant-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cross-Assistant Check
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#checks-on-sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Checks on Sources
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Checks on Sources">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#primary-source" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Primary Source
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#datasheet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Datasheet
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Datasheet">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#diagram-datasheet-claim-reader" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagram: Datasheet Claim Reader
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#engineering-handbook" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Engineering Handbook
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#source-reliability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Source Reliability
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Source Reliability">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#diagram-source-trail-ranker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagram: Source Trail Ranker
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reference-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reference Verification
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#finding-the-error" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Finding the Error
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Finding the Error">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#first-wrong-step" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        First Wrong Step
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#deciding-how-much-to-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Deciding How Much to Check
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Deciding How Much to Check">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#stakes-based-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stakes-Based Verification
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-routine-you-can-repeat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A Routine You Can Repeat
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="A Routine You Can Repeat">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#verification-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verification Checklist
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Verification Checklist">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#diagram-check-selector-drill" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagram: Check Selector Drill
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verification-log" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verification Log
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#key-takeaways" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key Takeaways
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-learning-with-ai-integrity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Learning with AI and Academic Integrity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07-python-fundamentals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Python Fundamentals with Thonny
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08-errors-ai-code-debugging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Errors, AI-Generated Code, and Debugging
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../09-mechanics-models-ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Mechanics Models Checked with AI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../10-pico-micropython/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Raspberry Pi Pico and MicroPython
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../11-electricity-circuit-safety/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Electricity and Circuit Safety
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../12-sensors-actuators/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Sensors, Actuators, and Fault Isolation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../13-measurement-uncertainty/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Measurement, Uncertainty, and Calibration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../14-logging-plotting-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Logging, Plotting, and Comparing Predictions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../15-engineering-design-ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Engineering Design with AI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../16-robot-arms-safe-ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    16. Robot Arms and Safe AI Control
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../17-communication-capstone/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    17. Communicating Results and the Capstone Project
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../learning-graph/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Learning Graph
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../sims/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MicroSims
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../references/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    References
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../license/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    License
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contact/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contact
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#concepts-covered" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Concepts Covered
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#prerequisites" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prerequisites
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ai-output-as-a-claim" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AI Output as a Claim
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-predict-ask-check-loop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Predict-Ask-Check Loop
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The Predict-Ask-Check Loop">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#prediction-before-asking" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prediction Before Asking
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#checks-on-numbers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Checks on Numbers
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Checks on Numbers">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#unit-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Unit Check
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#magnitude-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Magnitude Check
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sign-and-direction-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sign and Direction Check
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hand-calculation-spot-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hand Calculation Spot Check
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#checks-on-reasoning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Checks on Reasoning
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Checks on Reasoning">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#limiting-case-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limiting Case Check
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#special-value-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Special Value Check
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Special Value Check">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#diagram-limiting-case-probe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagram: Limiting Case Probe
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#conservation-law-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conservation Law Check
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#self-consistency-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Self-Consistency Check
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#checks-on-assumptions-and-method" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Checks on Assumptions and Method
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Checks on Assumptions and Method">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#hidden-assumption" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hidden Assumption
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#missing-constraint" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Missing Constraint
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#independent-method-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Independent Method Check
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cross-assistant-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cross-Assistant Check
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#checks-on-sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Checks on Sources
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Checks on Sources">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#primary-source" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Primary Source
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#datasheet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Datasheet
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Datasheet">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#diagram-datasheet-claim-reader" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagram: Datasheet Claim Reader
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#engineering-handbook" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Engineering Handbook
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#source-reliability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Source Reliability
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Source Reliability">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#diagram-source-trail-ranker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagram: Source Trail Ranker
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reference-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reference Verification
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#finding-the-error" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Finding the Error
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Finding the Error">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#first-wrong-step" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        First Wrong Step
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#deciding-how-much-to-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Deciding How Much to Check
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Deciding How Much to Check">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#stakes-based-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stakes-Based Verification
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-routine-you-can-repeat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A Routine You Can Repeat
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="A Routine You Can Repeat">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#verification-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verification Checklist
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Verification Checklist">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#diagram-check-selector-drill" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagram: Check Selector Drill
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verification-log" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verification Log
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#key-takeaways" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key Takeaways
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Chapters
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/dmccreary/ai-for-mechanical-engineers/blob/main/docs/chapters/05-verifying-ai-output/index.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="verifying-ai-output">Verifying AI Output<a class="headerlink" href="#verifying-ai-output" title="Permanent link">&para;</a></h1>
+<h2 id="summary">Summary<a class="headerlink" href="#summary" title="Permanent link">&para;</a></h2>
+<p>This chapter is the core of the course. It teaches the predict, ask, check loop and a set of checks (units, magnitude, sign, limiting cases, conservation, and independent methods), plus how to check sources and datasheets, find the first wrong step, and keep a verification log. After it, students can decide how much checking an answer deserves.</p>
+<h2 id="concepts-covered">Concepts Covered<a class="headerlink" href="#concepts-covered" title="Permanent link">&para;</a></h2>
+<p>This chapter covers the following 24 concepts from the learning graph:</p>
+<table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Concept Impact Score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AI Output as a Claim</td>
+<td>170</td>
+</tr>
+<tr>
+<td>Predict-Ask-Check Loop</td>
+<td>13</td>
+</tr>
+<tr>
+<td>Unit Check</td>
+<td>20</td>
+</tr>
+<tr>
+<td>Magnitude Check</td>
+<td>24</td>
+</tr>
+<tr>
+<td>Sign and Direction Check</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Hidden Assumption</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Primary Source</td>
+<td>97</td>
+</tr>
+<tr>
+<td>Self-Consistency Check</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Prediction Before Asking</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Limiting Case Check</td>
+<td>18</td>
+</tr>
+<tr>
+<td>Independent Method Check</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Missing Constraint</td>
+<td>1</td>
+</tr>
+<tr>
+<td>First Wrong Step</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Source Reliability</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Datasheet</td>
+<td>84</td>
+</tr>
+<tr>
+<td>Engineering Handbook</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Cross-Assistant Check</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Special Value Check</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Conservation Law Check</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Hand Calculation Spot Check</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Reference Verification</td>
+<td>7</td>
+</tr>
+<tr>
+<td>Stakes-Based Verification</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Verification Checklist</td>
+<td>6</td>
+</tr>
+<tr>
+<td>Verification Log</td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+<h2 id="prerequisites">Prerequisites<a class="headerlink" href="#prerequisites" title="Permanent link">&para;</a></h2>
+<p>This chapter builds on concepts from:</p>
+<ul>
+<li><a href="../01-engineering-units-estimation/">Chapter 1: Engineering, Units, and Estimation</a></li>
+<li><a href="../02-how-ai-assistants-work/">Chapter 2: How AI Assistants Work and Where They Fail</a></li>
+<li><a href="../03-framing-problems-prompts/">Chapter 3: Framing Engineering Problems and Writing Prompts</a></li>
+<li><a href="../04-context-privacy-iteration/">Chapter 4: Context, Privacy, and Prompt Iteration</a></li>
+</ul>
+<hr />
+<div class="admonition mascot-welcome">
+<p class="admonition-title">Your Checking Toolbox</p>
+<p><img alt="Gage waving welcome" class="mascot-admonition-img" src="../../img/mascot/welcome.png" />
+This is the chapter where the course loop earns its keep. By the end you will own a dozen quick checks, and you will know which one to reach for when an assistant hands you a confident number. Trust, then measure!</p>
+</div>
+<p>Chapter 4 ended with a reply that matched your hand estimate, and the advice was to stop rewording and go measure. Real replies seldom end that tidily. More often the answer is close but not equal, or you have no estimate to compare it with, or the reply holds five claims and gives no hint which one is shaky. This chapter is about what you do in that moment.</p>
+<p>One example runs through the chapter, the sensor-pod arm from Chapters 3 and 4: a 50 g pod on a 150 mm printed link of 25 g, held by one servo at the shoulder. All numbers are illustrative, and every "assistant reply" quoted here was written for this book. None came from a particular product.</p>
+<p>The chapter builds the checks in four groups. First comes the way of thinking that makes checking natural. Then come checks on numbers, checks on reasoning, checks on assumptions and method, and checks on sources. The last sections cover finding the step where a reply goes wrong, deciding how much checking a decision deserves, and putting it all into a routine with a written record.</p>
+<h2 id="ai-output-as-a-claim">AI Output as a Claim<a class="headerlink" href="#ai-output-as-a-claim" title="Permanent link">&para;</a></h2>
+<p><strong>AI output as a claim</strong> is the habit of treating every statement an assistant produces as a proposal that has not yet been tested. A claim may well be true. It has just not earned the name <em>result</em>. In this book a <strong>result</strong> is a claim that has survived at least one check that could have shown it wrong.</p>
+<p>Chapter 2 gave the reason. An assistant writes the text that fits, and its tone carries no information about whether the content is correct. So the evidence has to come from outside the reply. The table shows how a claim climbs from "read" to "relied on."</p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>What has happened to the claim</th>
+<th>Example with the pod torque</th>
+<th>What you may do with it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0. Unchecked</td>
+<td>You read it</td>
+<td>"The torque is 0.0736 N·m"</td>
+<td>Treat as a lead. Do not put it in a report.</td>
+</tr>
+<tr>
+<td>1. Plausible</td>
+<td>It passed your prediction or a magnitude check</td>
+<td>It sits inside your bracket of 0.07 to 0.11 N·m</td>
+<td>Use for a rough decision, and keep checking</td>
+</tr>
+<tr>
+<td>2. Corroborated</td>
+<td>It agrees with an independent method or a primary source</td>
+<td>A second calculation route and the data sheet agree</td>
+<td>Use in a design calculation</td>
+</tr>
+<tr>
+<td>3. Measured</td>
+<td>It agrees with a measurement on the real system</td>
+<td>The held pod does not make the servo overheat</td>
+<td>Use for a decision that matters</td>
+</tr>
+</tbody>
+</table>
+<p>Most of this chapter is about the move from level 0 to level 2, and the lab chapters later in the book supply level 3.</p>
+<p>A reply is not one claim. It is a bundle, and each kind of claim is best tested a different way. Splitting the bundle is the first skill.</p>
+<table>
+<thead>
+<tr>
+<th>Kind of claim</th>
+<th>Example</th>
+<th>Cheapest check that could catch it wrong</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A number</td>
+<td>"Torque is 0.0736 N·m"</td>
+<td>Compare with your prediction</td>
+</tr>
+<tr>
+<td>A unit or conversion</td>
+<td>"60 rpm is 60 rad/s"</td>
+<td>Carry the units through</td>
+</tr>
+<tr>
+<td>A formula</td>
+<td>"<span class="arithmatex">\( T = 2\pi\sqrt{g/L} \)</span>"</td>
+<td>Test it at a case where you know the answer</td>
+</tr>
+<tr>
+<td>A fact or property</td>
+<td>"6061-T6 has yield strength about 276 MPa"</td>
+<td>Read the data sheet</td>
+</tr>
+<tr>
+<td>A source</td>
+<td>"Hartwell and Ng (2019) shows this"</td>
+<td>Find the document yourself</td>
+</tr>
+<tr>
+<td>An assumption</td>
+<td>"Treat the link as massless"</td>
+<td>Compare with your problem card</td>
+</tr>
+<tr>
+<td>A verdict</td>
+<td>"The requirement is met"</td>
+<td>Check it against the number and the limit in the same reply</td>
+</tr>
+<tr>
+<td>Code behavior</td>
+<td>"This blinks the LED once per second"</td>
+<td>Run it and read the output (Chapters 7 and 8)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Worked example.</strong> You ask whether the shoulder servo can hold the pod, and the reply says: "The pod torque is 0.0736 N·m. The servo's stall torque is 0.18 N·m, so you are at 41% of stall and the design is safe." Split it into claims and decide how each can be tested.</p>
+<p><strong>Step 1: List the claims.</strong> (a) Pod torque is 0.0736 N·m. (b) Stall torque is 0.18 N·m. (c) The pod torque is 41% of stall. (d) The design is safe.</p>
+<p><strong>Step 2: Test what you can in a minute.</strong> For (a), <span class="arithmatex">\( 0.050 \times 9.81 \times 0.150 = 0.0736 \)</span> N·m, so (a) passes. For (c), <span class="arithmatex">\( 0.0736 / 0.18 = 0.41 \)</span>, so the arithmetic passes.</p>
+<p><strong>Step 3: Mark what you cannot test from the reply.</strong> Claim (b) names no voltage and no document, so it needs a data sheet. Claim (d) is a verdict, and it uses only the pod. The link's 25 g has been left out, and Chapter 3 showed that it changes the answer.</p>
+<p><strong>Step 4: State the status.</strong> Two claims are arithmetic that checks out, one is a fact with no source, and one is a verdict resting on an unstated assumption. Nothing here is false yet, and nothing is a result yet.</p>
+<div class="admonition mascot-thinking">
+<p class="admonition-title">A Check Must Be Able to Fail</p>
+<p><img alt="Gage thinking" class="mascot-admonition-img" src="../../img/mascot/thinking.png" />
+Before you run a check, ask what outcome would make you reject the claim. Asking the same assistant "Are you sure?" cannot fail in a new way, so it is not a check.</p>
+</div>
+<h2 id="the-predict-ask-check-loop">The Predict-Ask-Check Loop<a class="headerlink" href="#the-predict-ask-check-loop" title="Permanent link">&para;</a></h2>
+<p>The <strong>predict-ask-check loop</strong> is the first three steps of the course loop of predict, ask, check, measure, and explain. You write down what you expect, you ask the assistant, and you compare the reply with your expectation and test the parts that need testing. Chapter 4 used this loop to revise a prompt. Here it is the whole point, and the comparison has three possible outcomes.</p>
+<ul>
+<li><strong>Agree.</strong> The reply falls inside your tolerance and uses only assumptions you accepted. The claim reaches level 1, and your next move is an independent check or a measurement.</li>
+<li><strong>Disagree.</strong> The two numbers differ by more than your tolerance. Do not average them. One of three suspects is wrong: the reply, your prediction, or the problem statement you gave the assistant.</li>
+<li><strong>No prediction.</strong> You have nothing to compare with, so every reply looks equally believable. This is the failure the next section prevents.</li>
+</ul>
+<h3 id="prediction-before-asking">Prediction Before Asking<a class="headerlink" href="#prediction-before-asking" title="Permanent link">&para;</a></h3>
+<p><strong>Prediction before asking</strong> means writing your own estimate, with a tolerance, before you open the chat. The order matters because of anchoring. <strong>Anchoring</strong> is the pull of the first number you see: once you have read 0.094, your own guess drifts toward 0.094 without your noticing. An estimate written first cannot drift.</p>
+<p>A usable prediction has two parts. The first is a number from a quick calculation, using the methods of Chapter 1 such as a Fermi estimate or rounding <span class="arithmatex">\( g \)</span> to 10 m/s². The second is a tolerance, which you choose from how rough the estimate is. A rounded hand calculation is good to about 30%. A careful calculation with measured inputs can be held to 5%.</p>
+<p><strong>Worked example.</strong> A second pod of 80 g sits 120 mm from the shoulder axis. You want the pod torque.</p>
+<p><strong>Step 1: Predict.</strong> The weight is about <span class="arithmatex">\( 0.08 \times 10 = 0.8 \)</span> N. Times 0.12 m gives about 0.096 N·m. Call it 0.1 N·m with a tolerance of 30%, so the bracket is 0.07 to 0.13 N·m.</p>
+<p><strong>Step 2: Ask.</strong> The assistant replies "The pod torque is 0.942 N·m."</p>
+<p><strong>Step 3: Compare.</strong> 0.942 is more than seven times the top of the bracket. The outcome is <em>disagree</em>, so run through the three suspects.</p>
+<p><strong>Step 4: Test each suspect.</strong> Your estimate: the exact calculation is <span class="arithmatex">\( 0.080 \times 9.81 \times 0.120 = 0.0942 \)</span> N·m, so the prediction holds. The problem statement: you read your prompt and it says "80 g," so it is fine. That leaves the reply. Its number is ten times the exact value, which is what you get by using 0.8 kg in place of 0.080 kg.</p>
+<p><strong>Step 5: Decide.</strong> You discard the reply's number and keep your own. You do not yet know <em>why</em> the assistant slipped, and you do not need to. Finding the step where it went wrong is the topic of a later section.</p>
+<div class="admonition mascot-tip">
+<p class="admonition-title">Stamp It Before You Open the Chat</p>
+<p><img alt="Gage giving a tip" class="mascot-admonition-img" src="../../img/mascot/tip.png" />
+Write the prediction in your notebook with the time, then open the chat. If you cannot write one, that is useful news. The problem is probably not framed yet, so go back to your problem card from Chapter 3.</p>
+</div>
+<h2 id="checks-on-numbers">Checks on Numbers<a class="headerlink" href="#checks-on-numbers" title="Permanent link">&para;</a></h2>
+<p>The first group of checks needs no physics beyond what you already know. Each one compares a number with something you trust. They are fast, so run them on every reply.</p>
+<h3 id="unit-check">Unit Check<a class="headerlink" href="#unit-check" title="Permanent link">&para;</a></h3>
+<p>A <strong>unit check</strong> is carrying the unit of every quantity through each step of a reply and confirming that the final unit is the one the question asked for. Chapter 1 taught dimensional analysis for equations. The unit check applies the same discipline to the <em>numbers in a reply</em>, where the slips are usually prefixes and special units. The common ones are listed here.</p>
+<table>
+<thead>
+<tr>
+<th>Slip</th>
+<th>What it looks like</th>
+<th>How it shows up</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Revolutions per minute used as radians per second</td>
+<td>"60 rpm" multiplied in directly</td>
+<td>The answer is off by about 9.5 times</td>
+</tr>
+<tr>
+<td>Degrees used as radians, or the reverse</td>
+<td>An angle of 30 put into a formula that expects radians</td>
+<td>A wrong trig value</td>
+</tr>
+<tr>
+<td>Grams used as kilograms</td>
+<td>"50 g" entered as 50</td>
+<td>An answer 1,000 times too large</td>
+</tr>
+<tr>
+<td>Millimeters used as meters</td>
+<td>"150 mm" entered as 150</td>
+<td>An answer 1,000 times too large</td>
+</tr>
+<tr>
+<td>Force and mass confused</td>
+<td>Newtons and kilograms mixed in one product</td>
+<td>A final unit that is not the one asked for</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Worked example.</strong> An assistant says: "The servo's output power is torque times speed: <span class="arithmatex">\( 0.050\ \text{N}\cdot\text{m} \times 60\ \text{rpm} = 3.0\ \text{W} \)</span>."</p>
+<p><strong>Step 1: Carry the units.</strong> The product has the unit N·m·rpm, which is torque times revolutions per minute. A watt is a joule per second, which is N·m per second. The unit does not match.</p>
+<p><strong>Step 2: Convert to a matching unit.</strong> One revolution is <span class="arithmatex">\( 2\pi \)</span> radians and one minute is 60 s, so</p>
+<div class="arithmatex">\[ 60\ \text{rpm} = 60 \times \frac{2\pi\ \text{rad}}{60\ \text{s}} = 6.283\ \text{rad/s} \]</div>
+<p>The radian is a ratio of two lengths, so it carries no dimension.</p>
+<p><strong>Step 3: Recompute.</strong> <span class="arithmatex">\( P = 0.050 \times 6.283 = 0.314 \)</span> W.</p>
+<p><strong>Step 4: Compare.</strong> The reply's 3.0 W is about 9.5 times the correct 0.314 W. It simply multiplied 0.050 by 60. The sentence around the number looked perfectly sound.</p>
+<div class="admonition mascot-warning">
+<p class="admonition-title">Check the Angle Unit in Code</p>
+<p><img alt="Gage warning" class="mascot-admonition-img" src="../../img/mascot/warning.png" />
+Python's math.sin and math.cos expect radians, and an assistant often forgets. With a 30 as input you get -0.988 instead of 0.5. Convert with math.radians(30) before the call, and print one test value you know, such as the sine of 30 degrees.</p>
+</div>
+<h3 id="magnitude-check">Magnitude Check<a class="headerlink" href="#magnitude-check" title="Permanent link">&para;</a></h3>
+<p>A <strong>magnitude check</strong> is comparing the size of an answer with your prediction and with a benchmark you trust, such as a physical limit, a known density, or a supply rating. Chapter 1 taught the order of magnitude. The magnitude check uses it as a test on one specific reply, and it adds a second kind of reference: limits that the answer must stay inside. Useful anchors for this course include the servo's stall torque, the 0.5 A that a USB 2.0 port supplies, and the densities of water (about 1 g/cm³) and steel (about 7.85 g/cm³).</p>
+<p><strong>Worked example.</strong> An assistant says: "A solid printed link, 150 mm long, 20 mm wide, and 5 mm thick, has a mass of 187 g."</p>
+<p><strong>Step 1: Find the volume.</strong> <span class="arithmatex">\( 150 \times 20 \times 5 = 15{,}000\ \text{mm}^3 = 15\ \text{cm}^3 \)</span>.</p>
+<p><strong>Step 2: Find the density the reply implies.</strong> <span class="arithmatex">\( 187\ \text{g} / 15\ \text{cm}^3 = 12.5\ \text{g/cm}^3 \)</span>.</p>
+<p><strong>Step 3: Compare with anchors.</strong> Steel is about 7.85 g/cm³ and lead is about 11.3 g/cm³. A plastic link cannot be denser than lead. Water would give 15 g, and plastics are a little denser than water.</p>
+<p><strong>Step 4: Estimate and conclude.</strong> A typical solid PLA density is about 1.24 g/cm³, a value to confirm against your filament's data sheet. That gives <span class="arithmatex">\( 15 \times 1.24 = 18.6 \)</span> g, and a printed link with infill weighs less. The reply is off by a factor of ten, and the likely cause is a misplaced decimal point. The check took one multiplication and a memory of two densities.</p>
+<h3 id="sign-and-direction-check">Sign and Direction Check<a class="headerlink" href="#sign-and-direction-check" title="Permanent link">&para;</a></h3>
+<p>A <strong>sign and direction check</strong> asks whether an answer moves the right way when an input changes, and whether its sign agrees with the physical situation. It needs no number at all. It asks "should this go up or down?" and "should this push or pull?" before reading the value. Sign mistakes are common in angles, torques, and velocities because conventions differ, and an assistant often picks one without saying so.</p>
+<p><strong>Worked example.</strong> A reply says: "Tilting the arm to 30° above horizontal raises the shoulder torque from 0.092 N·m to 0.106 N·m." Raising the arm moves the weights closer to the shoulder's vertical line, so the lever arm shrinks and the torque should fall. The reply moved the wrong way. The right value is <span class="arithmatex">\( 0.092 \cos 30^\circ = 0.0797 \)</span> N·m. The wrong number equals <span class="arithmatex">\( 0.092 / \cos 30^\circ \)</span>, so it divided where it should have multiplied.</p>
+<h3 id="hand-calculation-spot-check">Hand Calculation Spot Check<a class="headerlink" href="#hand-calculation-spot-check" title="Permanent link">&para;</a></h3>
+<p>A <strong>hand calculation spot check</strong> is recomputing one step of a reply yourself, with a calculator or a few lines of code, using the inputs the reply states. Choose the step that has the largest effect on the answer or the step that looks odd. The spot check verifies only that step. A pass tells you nothing about the steps you skipped, so treat it as a sample. Chapter 2 showed that arithmetic is where assistants slip while sounding sure. The cure is to let a calculator do the arithmetic.</p>
+<p><strong>Worked example.</strong> A reply gives the link's torque as "0.025 × 9.81 × 0.075 = 0.0214 N·m." Recomputing the product gives 0.0184 N·m. The reply is 16% too high, a slip small enough to pass a rough magnitude check. Only the spot check finds it.</p>
+<h2 id="checks-on-reasoning">Checks on Reasoning<a class="headerlink" href="#checks-on-reasoning" title="Permanent link">&para;</a></h2>
+<p>The next group tests a formula or an argument, not a single number. They matter most when an assistant gives you an equation you did not already know.</p>
+<h3 id="limiting-case-check">Limiting Case Check<a class="headerlink" href="#limiting-case-check" title="Permanent link">&para;</a></h3>
+<p>A <strong>limiting case check</strong> tests a formula by pushing one quantity to an extreme where the physical outcome is known, such as zero, very large, or equal to another quantity. You say in words what must happen, then substitute and see whether the formula agrees. A formula that fails at an extreme is wrong. A formula that passes is only consistent at the extremes, and a wrong constant such as a missing ½ can survive.</p>
+<div class="admonition mascot-encourage">
+<p class="admonition-title">Choosing the Test Is the Hard Part</p>
+<p><img alt="Gage encouraging" class="mascot-admonition-img" src="../../img/mascot/encouraging.png" />
+If limiting cases feel slippery at first, that is normal, and you already did something similar when you checked units in Chapter 1. Start with three questions about any formula: what happens when one input is zero, what happens when it is huge, and what must equal what.</p>
+</div>
+<p><strong>Worked example.</strong> The HC-SR04 echo line puts out 5 V, and a Pico pin must never see it. A voltage divider cuts the voltage. The echo line connects through <span class="arithmatex">\( R_1 \)</span> to a junction, and <span class="arithmatex">\( R_2 \)</span> runs from the junction to ground. The Pico pin connects to the junction. An assistant gives the formula</p>
+<div class="arithmatex">\[ V_{\text{out}} = V_{\text{in}} \frac{R_1}{R_1 + R_2} \]</div>
+<p>With <span class="arithmatex">\( V_{\text{in}} = 5\ \text{V} \)</span>, <span class="arithmatex">\( R_1 = 1\ \text{k}\Omega \)</span>, and <span class="arithmatex">\( R_2 = 2\ \text{k}\Omega \)</span>, it gives 1.67 V. That value is believable, the unit is volts, and the size is sensible. A magnitude check passes it.</p>
+<p><strong>Step 1: Say what must happen.</strong> If <span class="arithmatex">\( R_2 \)</span> is replaced by a wire (0 Ω), the junction is tied to ground and <span class="arithmatex">\( V_{\text{out}} \)</span> must be 0 V. If <span class="arithmatex">\( R_2 \)</span> is removed (very large), no current flows, there is no drop across <span class="arithmatex">\( R_1 \)</span>, and <span class="arithmatex">\( V_{\text{out}} \)</span> must rise to <span class="arithmatex">\( V_{\text{in}} \)</span>.</p>
+<p><strong>Step 2: Substitute.</strong> At <span class="arithmatex">\( R_2 = 0 \)</span>, the reply's formula gives <span class="arithmatex">\( 5 \times 1000/1000 = 5\ \text{V} \)</span>. It should be 0 V. At <span class="arithmatex">\( R_2 = 1\ \text{M}\Omega \)</span>, it gives <span class="arithmatex">\( 5 \times 1000 / 1{,}001{,}000 = 0.005\ \text{V} \)</span>. It should be about 5 V.</p>
+<p><strong>Step 3: Conclude and repair.</strong> The formula fails both limits, because it has the resistors swapped. The correct form is <span class="arithmatex">\( V_{\text{out}} = V_{\text{in}} R_2/(R_1+R_2) \)</span>. That gives <span class="arithmatex">\( 5 \times 2000/3000 = 3.33 \)</span> V for these resistors, which is the value the divider is designed to deliver.</p>
+<p><strong>Step 4: Measure.</strong> Before the echo line goes anywhere near a Pico pin, feed the top of <span class="arithmatex">\( R_1 \)</span> from the 5 V supply you use for the sensor, leave the junction unconnected, and read the junction with a multimeter. You expect about 3.3 V. Connect the junction to the pin only after the reading is right. The <a href="https://dmccreary.github.io/learning-micropython/chapters/04-microcontrollers-hardware/#33-v-vs-5-v-logic-levels">3.3 V and 5 V logic</a> section of the Learning MicroPython book explains why the board needs it.</p>
+<h3 id="special-value-check">Special Value Check<a class="headerlink" href="#special-value-check" title="Permanent link">&para;</a></h3>
+<p>A <strong>special value check</strong> substitutes a value for which you know the exact answer, such as 0°, 60°, 90°, or two equal quantities, and checks that the formula returns it. It differs from the limiting case check in one way. A limiting case pushes toward an extreme, while a special value is any convenient point where the answer is exactly known, even in the middle of the range.</p>
+<p>The test value has to separate right formulas from wrong ones. At 45° the sine and cosine are equal, so a swapped sine and cosine pass.</p>
+<p><strong>Worked example.</strong> From Chapter 3, the pod and the 25 g link together load the shoulder with 0.092 N·m when the arm is horizontal. An assistant gives the torque at an angle <span class="arithmatex">\( \theta \)</span> above horizontal as</p>
+<div class="arithmatex">\[ \tau(\theta) = 0.092 \sin\theta\ \text{N}\cdot\text{m} \]</div>
+<p><strong>Step 1: Test the horizontal arm.</strong> At <span class="arithmatex">\( \theta = 0^\circ \)</span>, the horizontal torque must be 0.092 N·m. The formula gives 0. It fails.</p>
+<p><strong>Step 2: Test a second special value.</strong> At <span class="arithmatex">\( \theta = 60^\circ \)</span>, the lever arm is half its horizontal length, so the torque must be <span class="arithmatex">\( 0.092 \times 0.5 = 0.046 \)</span> N·m. The formula gives <span class="arithmatex">\( 0.092 \times 0.866 = 0.080 \)</span> N·m. It fails again.</p>
+<p><strong>Step 3: Try the bad test value.</strong> At <span class="arithmatex">\( \theta = 45^\circ \)</span> the formula gives 0.065 N·m, and the correct form gives the same. A check at 45° alone would have missed the error.</p>
+<p><strong>Step 4: Repair.</strong> The correct form is <span class="arithmatex">\( \tau(\theta) = 0.092\cos\theta \)</span>. It gives 0.092 at 0°, 0.046 at 60°, and 0 at 90°. A pass at those three points is still only partial evidence, so the next step is an independent method or a measurement.</p>
+<p>The simulation lets you practice both checks. For three pairs of formulas (the divider, the arm angle, and the pendulum period from Chapter 1), you choose the tests to run, watch both formulas answer, and keep the one that survives.</p>
+<h4 id="diagram-limiting-case-probe">Diagram: Limiting Case Probe<a class="headerlink" href="#diagram-limiting-case-probe" title="Permanent link">&para;</a></h4>
+<details>
+<summary>Limiting Case Probe</summary>
+<p>Type: microsim
+<strong>sim-id:</strong> limiting-case-probe<br/>
+<strong>Library:</strong> p5.js<br/>
+<strong>Status:</strong> Specified<br/>
+<strong>Bloom Level:</strong> Evaluate<br/>
+<strong>Bloom Verb:</strong> judge<br/>
+<strong>Learning Objective:</strong> The learner will judge which of two candidate formulas to keep in each of three scenarios, after choosing the limiting-case or special-value tests to run, with all three judgments correct.</p>
+<p><strong>Prerequisites:</strong> limiting case check, special value check, and the voltage divider, arm torque, and pendulum examples (all defined in the sections "Limiting Case Check" and "Special Value Check" above, and the pendulum period formula from Chapter 1).</p>
+<p><strong>Evidence of Mastery:</strong> In each scenario the learner runs at least one test, then commits to formula A or formula B. A commit is correct when it matches the key in Content. Mastery is 3 of 3 correct commits. Running tests is exploration. The commit is the evidence. The sim also records, for each scenario, whether the learner ran a test that separates the two formulas before committing.</p>
+<p><strong>Misconceptions:</strong> (1) A formula that gives a sensible-looking number is right. (2) Any test value is as good as any other. (3) A formula that passes one test is correct.</p>
+<p><strong>Instructional Rationale:</strong> Evaluate-level work needs a decision with a reason. Letting the learner choose the tests, and showing that some tests cannot tell the formulas apart, makes the skill the learner practices the choice of test and not only the reading of a result.</p>
+<p><strong>Content:</strong></p>
+<p>There are three scenarios, always in this order. Each shows two candidate formulas, A and B, labeled only "Formula A" and "Formula B". The learner may run any of four tests for the scenario, each as many times as wanted. A test shows what must happen physically, the value each formula gives, and whether each formula agrees.</p>
+<p>Scenario 1: the echo-line voltage divider. The echo line connects through R1 to a junction, R2 runs from the junction to ground, and the Pico pin connects to the junction. Fixed values: V_in = 5.0 V and R1 = 1.0 kΩ.</p>
+<ul>
+<li>Formula A: V_out = V_in × R2 / (R1 + R2)</li>
+<li>Formula B: V_out = V_in × R1 / (R1 + R2)</li>
+<li>Key: keep A.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Expected physical result</th>
+<th>Formula A</th>
+<th>Formula B</th>
+<th>Separates the formulas?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R2 = 0 Ω (junction tied to ground)</td>
+<td>0 V</td>
+<td>0 V, agrees</td>
+<td>5.0 V, disagrees</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>R2 = 1.0 MΩ (very large, almost open)</td>
+<td>About 5.0 V</td>
+<td>4.995 V, agrees</td>
+<td>0.005 V, disagrees</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>R2 = R1 = 1.0 kΩ</td>
+<td>2.5 V, half of V_in by symmetry</td>
+<td>2.5 V, agrees</td>
+<td>2.5 V, agrees</td>
+<td>No</td>
+</tr>
+<tr>
+<td>V_in = 0 V</td>
+<td>0 V</td>
+<td>0 V, agrees</td>
+<td>0 V, agrees</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<p>Scenario 2: shoulder torque against arm angle θ, measured above horizontal. The horizontal torque is 0.092 N·m (Chapter 3).</p>
+<ul>
+<li>Formula A: τ = 0.092 sin θ N·m</li>
+<li>Formula B: τ = 0.092 cos θ N·m</li>
+<li>Key: keep B.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Expected physical result</th>
+<th>Formula A</th>
+<th>Formula B</th>
+<th>Separates the formulas?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>θ = 0° (arm horizontal)</td>
+<td>0.092 N·m, the worst case</td>
+<td>0 N·m, disagrees</td>
+<td>0.092 N·m, agrees</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>θ = 90° (arm straight up)</td>
+<td>0 N·m, the weights are over the axis</td>
+<td>0.092 N·m, disagrees</td>
+<td>0 N·m, agrees</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>θ = 60°</td>
+<td>0.046 N·m, half the horizontal value</td>
+<td>0.080 N·m, disagrees</td>
+<td>0.046 N·m, agrees</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>θ = 45°</td>
+<td>0.065 N·m (0.092 × 0.707)</td>
+<td>0.065 N·m, agrees</td>
+<td>0.065 N·m, agrees</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<p>Scenario 3: period T of a simple pendulum of length L, with g = 9.81 m/s².</p>
+<ul>
+<li>Formula A: T = 2π √(g / L)</li>
+<li>Formula B: T = 2π √(L / g)</li>
+<li>Key: keep B.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Expected physical result</th>
+<th>Formula A</th>
+<th>Formula B</th>
+<th>Separates the formulas?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L = 1.00 m, then L = 4.00 m</td>
+<td>Quadrupling the length doubles the period</td>
+<td>19.68 s, then 9.84 s (halves), disagrees</td>
+<td>2.01 s, then 4.01 s (doubles), agrees</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>L = 1.00 m, then L = 100 m</td>
+<td>A longer pendulum has a longer period</td>
+<td>19.68 s, then 1.97 s (shorter), disagrees</td>
+<td>2.01 s, then 20.06 s (longer), agrees</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>L = 0.01 m (almost no length)</td>
+<td>A very short period</td>
+<td>196.8 s, disagrees</td>
+<td>0.20 s, agrees</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Bob mass doubled from 0.10 kg to 0.20 kg</td>
+<td>The period does not change</td>
+<td>Unchanged, agrees</td>
+<td>Unchanged, agrees</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Provenance:</strong> The divider and arm formulas and values come from this chapter's sections "Limiting Case Check" and "Special Value Check". The pendulum formula comes from Chapter 1. Computed values are rounded to the digits shown. The values are illustrative for a teaching circuit, a teaching arm, and an ideal pendulum.</p>
+<p><strong>Rules:</strong> All computed values come from the formulas shown, with the fixed values listed. Values are shown to the digits listed in Content. The "Separates the formulas?" column is not shown until the learner commits. A commit is allowed only after at least one test has been run. If every test run so far has been a non-separating test, committing gives a message and does not commit.</p>
+<p><strong>Learner Activity:</strong></p>
+<ol>
+<li>The learner reads the scenario and the two formulas, then chooses one of four tests. The sim shows the expected physical result and each formula's value and agreement.</li>
+<li>The learner may run more tests. Each result stays visible, with the tests run so far listed.</li>
+<li>The learner chooses A or B and commits. If only non-separating tests were run, the sim says "Both formulas agree on the tests you ran. Try a test that could tell them apart," and does not commit.</li>
+<li>After a commit, the sim reveals the key, the full table with the "Separates" column, and a one-sentence reason. The learner moves to the next scenario.</li>
+<li>After the third scenario, a summary lists the commits and, for each scenario, whether a separating test had been run first.</li>
+</ol>
+<p><strong>Feedback:</strong> One attempt per scenario. Correct: "Correct: Formula <letter> is consistent at every test. A pass at some tests is still partial evidence." Incorrect: "Not quite: Formula <letter> failed the test <name>: it gave <value> where <expected> was needed." The sim reveals the key only after the commit. The summary shows the count correct out of 3, and "Mastery reached" at 3.</p>
+<p><strong>Starting State:</strong> Scenario 1 is shown with the two formulas and four untouched tests. The question on screen is "Which formula should you keep, and which test will show it?"</p>
+<p><strong>Chapter Anchors:</strong> The 5.0 V, 1.0 kΩ, and 2.0 kΩ divider (3.33 V correct, 1.67 V from the swapped formula); the horizontal torque of 0.092 N·m; the values 0.046 N·m at 60° and 0.065 N·m at 45°; the pendulum period formula <span class="arithmatex">\( T = 2\pi\sqrt{L/g} \)</span> from Chapter 1.</p>
+</details>
+<h3 id="conservation-law-check">Conservation Law Check<a class="headerlink" href="#conservation-law-check" title="Permanent link">&para;</a></h3>
+<p>A <strong>conservation law check</strong> tests whether a claim creates or destroys something that physics says is conserved, such as energy, momentum, mass, or electric charge. The most useful form for a mechanical engineer is an energy check: a machine cannot deliver more power than it takes in, so its efficiency must be at most 100%. Current into a junction must equal current out.</p>
+<p><strong>Worked example.</strong> From the unit check, the servo's mechanical output is 0.314 W at 0.050 N·m and 60 rpm. An assistant adds: "At that load the servo draws about 0.04 A from its 5.0 V supply." The electrical power is <span class="arithmatex">\( 5.0 \times 0.04 = 0.2 \)</span> W. The ratio of out to in is <span class="arithmatex">\( 0.314 / 0.2 = 157\% \)</span>. That is impossible, so at least one of the two numbers is wrong. The check does not say which. It says where to look, and the multimeter can settle it, because a real servo under this load draws far more than 0.063 A (the minimum, which would be 100% efficient).</p>
+<h3 id="self-consistency-check">Self-Consistency Check<a class="headerlink" href="#self-consistency-check" title="Permanent link">&para;</a></h3>
+<p>A <strong>self-consistency check</strong> reads a reply against itself. Do the numbers in the steps match the numbers in the summary? Is the same quantity given the same value everywhere? Does the verdict follow from the numbers it cites? It needs no outside knowledge, so it is the cheapest check there is, and assistants fail it more often than you might expect. A reply that says "the total is 0.1104 N·m, under the 0.09 N·m limit, so the requirement is met" contradicts itself, because 0.1104 is larger than 0.09. When a reply fails this check, you know it is wrong before you know why.</p>
+<h2 id="checks-on-assumptions-and-method">Checks on Assumptions and Method<a class="headerlink" href="#checks-on-assumptions-and-method" title="Permanent link">&para;</a></h2>
+<p>The third group asks what the answer <em>depends on</em>, and whether a different route reaches the same place.</p>
+<h3 id="hidden-assumption">Hidden Assumption<a class="headerlink" href="#hidden-assumption" title="Permanent link">&para;</a></h3>
+<p>A <strong>hidden assumption</strong> is a condition an answer relies on that neither your prompt nor the reply states. Chapter 3 taught you to write assumptions on the problem card. The hidden kind is the one nobody wrote down. It usually arrives as a default the assistant chose silently: a temperature, a supply voltage, a unit system, which angle is measured from where, a material condition, a board model, or friction taken as zero.</p>
+<p>To find hidden assumptions, ask the assistant to list every assumption it used, including every value it picked that you did not give. Then go through the list with your problem card. For each item, decide to confirm it, replace it with a measured value, or test how much the answer changes if it is wrong. Chapter 4 called the question-asking version of this move <em>ask before answering</em>.</p>
+<p><strong>Worked example.</strong> An assistant converts an HC-SR04 echo time of 5.83 ms into a distance with the speed of sound, and says "The object is 1.000 m away." The sensor measures the round trip, so the distance is half of the speed times the time.</p>
+<p><strong>Step 1: Read the assumption off the number.</strong> The result is reproduced by <span class="arithmatex">\( 343 \times 0.00583 / 2 = 1.000 \)</span> m. The assistant used 343 m/s, which is the speed of sound in air at 20 °C. The reply never mentioned temperature.</p>
+<p><strong>Step 2: Compare with your situation.</strong> The sensor is in a cold garage at 5 °C. A common approximation for the speed of sound in air is <span class="arithmatex">\( c \approx 331.3 + 0.606\,T \)</span> m/s, with <span class="arithmatex">\( T \)</span> in °C. At 5 °C that gives 334.3 m/s.</p>
+<p><strong>Step 3: Test the effect.</strong> <span class="arithmatex">\( 334.3 \times 0.00583 / 2 = 0.975 \)</span> m. The hidden assumption shifts the distance by 25 mm, about 2.5%.</p>
+<p><strong>Step 4: Decide.</strong> For detecting an object near 1 m, 25 mm is acceptable. For positioning a gripper to within 2 mm, it is not, and the temperature must go into the prompt, or into the code as a measured input. The <a href="https://dmccreary.github.io/learning-micropython/chapters/09-temp-distance-sensors/#hc-sr04-ultrasonic-distance-sensor">HC-SR04 section</a> of the Learning MicroPython book gives the 343 m/s figure and the 58 µs per centimeter shortcut that uses it.</p>
+<div class="admonition mascot-tip">
+<p class="admonition-title">Circle Every Number You Did Not Give</p>
+<p><img alt="Gage giving a tip" class="mascot-admonition-img" src="../../img/mascot/tip.png" />
+Print the reply and circle every number that does not appear in your prompt, such as a 343, a 25 g, or a 6 V. Each circled number is a hidden assumption, and you can check it in about a minute.</p>
+</div>
+<h3 id="missing-constraint">Missing Constraint<a class="headerlink" href="#missing-constraint" title="Permanent link">&para;</a></h3>
+<p>A <strong>missing constraint</strong> is a limit on your choices that the reply fails to respect because you never gave it. Chapter 3 defined a constraint as a limit on the choices or resources you may use. A hidden assumption is something the answer takes as true. A missing constraint is something the answer is not allowed to do. For example, a reply to the failed pod requirement might say "use a servo with 0.35 N·m stall torque." The answer is physically right and no use to you, because the lab kit has one servo model and the prompt never said so. The cure is a constraint line in the prompt, and a check, when you read any recommendation, of whether it uses a choice you do not have.</p>
+<h3 id="independent-method-check">Independent Method Check<a class="headerlink" href="#independent-method-check" title="Permanent link">&para;</a></h3>
+<p>An <strong>independent method check</strong> reaches the same quantity by a different route, one that shares no step with the first. A different formula, a different physical principle, a scale drawing, or a measurement can each serve. Independence is the point. Asking the same assistant to redo the calculation with the same prompt repeats the same assumptions and may repeat the same slip.</p>
+<p><strong>Worked example.</strong> A two-link arm has a 100 mm link and an 80 mm link. The shoulder joint is at 30° above horizontal. The elbow joint is 45°, measured from the line of the first link. An assistant gives the straight-line distance from shoulder to hand as 178.5 mm.</p>
+<p><strong>Step 1: Choose a different method.</strong> The assistant probably added horizontal and vertical components. Use the law of cosines instead. With the elbow angle <span class="arithmatex">\( \theta_2 \)</span> measured from the first link, the reach <span class="arithmatex">\( d \)</span> is</p>
+<div class="arithmatex">\[ d = \sqrt{L_1^2 + L_2^2 + 2 L_1 L_2 \cos\theta_2} \]</div>
+<p><strong>Step 2: Check the method itself.</strong> At <span class="arithmatex">\( \theta_2 = 0^\circ \)</span> the arm is straight, and the formula gives <span class="arithmatex">\( \sqrt{100^2 + 80^2 + 2 \times 100 \times 80} = 180 \)</span> mm, which is <span class="arithmatex">\( L_1 + L_2 \)</span>. It passes a special value check.</p>
+<p><strong>Step 3: Compute.</strong> <span class="arithmatex">\( d = \sqrt{10{,}000 + 6{,}400 + 2 \times 100 \times 80 \times 0.7071} = \sqrt{27{,}714} = 166.5 \)</span> mm. Notice that the shoulder angle does not appear. Reach depends only on the elbow.</p>
+<p><strong>Step 4: Compare and investigate.</strong> The two routes differ by 12 mm, so one has a problem. Rebuild the assistant's number with components, using the 45° as if it were measured from horizontal. The hand is at <span class="arithmatex">\( (100\cos 30^\circ + 80\cos 45^\circ,\ 100\sin 30^\circ + 80\sin 45^\circ) = (143.2,\ 106.6) \)</span> mm, and <span class="arithmatex">\( \sqrt{143.2^2 + 106.6^2} = 178.5 \)</span> mm. That is the assistant's number. The reply had treated the elbow angle as absolute, which is a hidden assumption about the angle convention.</p>
+<p><strong>Step 5: Repair.</strong> With the stated convention, the components are <span class="arithmatex">\( (100\cos 30^\circ + 80\cos 75^\circ,\ 100\sin 30^\circ + 80\sin 75^\circ) = (107.3,\ 127.3) \)</span> mm, and the reach is 166.5 mm. Both methods now agree, and the final step is a ruler on the real arm.</p>
+<h3 id="cross-assistant-check">Cross-Assistant Check<a class="headerlink" href="#cross-assistant-check" title="Permanent link">&para;</a></h3>
+<p>A <strong>cross-assistant check</strong> is asking a second assistant, or a different version of the first, the same question and comparing replies. Chapter 4 introduced this as an assistant comparison. Its role in verification is narrow. Disagreement tells you which line to check first, and agreement is only weak evidence, since both assistants may have learned the same mistake. Never settle a disagreement by counting votes. Settle it with a calculation or a source.</p>
+<h2 id="checks-on-sources">Checks on Sources<a class="headerlink" href="#checks-on-sources" title="Permanent link">&para;</a></h2>
+<p>The last group of checks leaves the calculation and goes to the documents. Chapter 2 showed that an assistant can state a property value or a citation with no basis. This group teaches you where the real numbers live and how to read them.</p>
+<h3 id="primary-source">Primary Source<a class="headerlink" href="#primary-source" title="Permanent link">&para;</a></h3>
+<p>A <strong>primary source</strong> is the document or record produced by whoever made the measurement, built the product, or wrote the rule. For an engineer that means the manufacturer's data sheet for your exact part, a published standard, the original paper that reports an experiment, and your own measurement log. Everything else sits further from the facts, as the table shows.</p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>What it is</th>
+<th>Examples</th>
+<th>How to use it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Primary</td>
+<td>Made by the party that measured, built, or defined the thing</td>
+<td>Data sheet for your part, a standard, the original paper, your own measurements</td>
+<td>It settles the question</td>
+</tr>
+<tr>
+<td>Secondary</td>
+<td>Collects or explains primary sources</td>
+<td>Engineering handbook, textbook, review article, a companion book in this course</td>
+<td>Good for formulas and tables, and follow it back for a critical value</td>
+</tr>
+<tr>
+<td>Unsourced</td>
+<td>Repeats what it read, with no trail</td>
+<td>Forum posts, videos, seller summaries, assistant replies</td>
+<td>A lead to follow, not evidence</td>
+</tr>
+</tbody>
+</table>
+<p>Each retelling can drop a condition or change a digit. An assistant is built from retellings, so its reply sits at the bottom row of the table. That is why a good assistant answer ends with "check the data sheet," and a good engineer does.</p>
+<p><strong>Worked example.</strong> An assistant says: "The stall torque of the lab's SV-9 servo is 0.18 N·m." SV-9 is an invented model name used throughout this chapter. Trace the claim to its source.</p>
+<p><strong>Step 1: Ask the assistant for its source.</strong> Ask for the document title, the revision, and the page. Treat the answer as a lead. An assistant can name a data sheet that does not exist, as Chapter 2 showed.</p>
+<p><strong>Step 2: Find the document yourself.</strong> Read the model number printed on the servo, then search for the manufacturer's own page for that model. Prefer the maker's site over a reseller's.</p>
+<p><strong>Step 3: Confirm that it is the right document.</strong> Match the model number, the revision, and the date against what you hold.</p>
+<p><strong>Step 4: Read the line, with its conditions.</strong> The data sheet's table lists 0.15 N·m at a 4.8 V supply and 0.18 N·m at 6.0 V. The assistant's number is real, but it belongs to the 6.0 V row.</p>
+<p><strong>Step 5: Record it.</strong> Write the value, the condition, the document, and the date in your notebook.</p>
+<p>A true number attached to the wrong condition is the most common way a real number misleads. The next section reads a data sheet closely.</p>
+<h3 id="datasheet">Datasheet<a class="headerlink" href="#datasheet" title="Permanent link">&para;</a></h3>
+<p>A <strong>datasheet</strong> (also written <em>data sheet</em>) is the document in which a manufacturer states what a part is, what it can do, and what it must never be asked to do. It is the primary source for almost every number you will need for a motor, a sensor, a filament, or a microcontroller. The 3D Printing Course explains how to <a href="https://dmccreary.github.io/3d-printing-course/chapters/06-materials-science/#reading-a-material-data-sheet">read a material data sheet</a> and warns that two values that look alike may have been measured by different test methods. The same habits apply to a servo.</p>
+<p>A data sheet reports three kinds of number, and they mean different things.</p>
+<table>
+<thead>
+<tr>
+<th>Kind of number</th>
+<th>Where it appears</th>
+<th>What it means for your design</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Absolute maximum rating</td>
+<td>A table of limits, often marked "do not exceed"</td>
+<td>The part can be damaged beyond it. Stay well inside.</td>
+</tr>
+<tr>
+<td>Recommended operating range</td>
+<td>A table of conditions for normal use</td>
+<td>Design inside this range</td>
+</tr>
+<tr>
+<td>Typical or characteristic value</td>
+<td>A table with conditions in a column</td>
+<td>What to expect on average. It is not a guarantee. Min and max columns are the guarantees.</td>
+</tr>
+</tbody>
+</table>
+<p>Every characteristic value has a <strong>condition</strong>, such as a supply voltage, a temperature, or a test method. A value with its condition removed is not a fact you can use. The title block also lists the revision and date, because makers update data sheets.</p>
+<p>The table shows part of the illustrative SV-9 data sheet. SV-9 is not a real product, and the numbers are invented for this book.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Condition</th>
+<th>Min</th>
+<th>Typical</th>
+<th>Max</th>
+<th>Unit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Operating supply voltage</td>
+<td>Recommended</td>
+<td>4.8</td>
+<td></td>
+<td>6.0</td>
+<td>V</td>
+</tr>
+<tr>
+<td>Absolute maximum supply voltage</td>
+<td>Do not exceed</td>
+<td></td>
+<td></td>
+<td>7.2</td>
+<td>V</td>
+</tr>
+<tr>
+<td>Stall torque</td>
+<td>At 4.8 V</td>
+<td></td>
+<td>0.15</td>
+<td></td>
+<td>N·m</td>
+</tr>
+<tr>
+<td>Stall torque</td>
+<td>At 6.0 V</td>
+<td></td>
+<td>0.18</td>
+<td></td>
+<td>N·m</td>
+</tr>
+<tr>
+<td>No-load speed</td>
+<td>At 6.0 V</td>
+<td></td>
+<td>0.11</td>
+<td></td>
+<td>s per 60°</td>
+</tr>
+<tr>
+<td>Operating temperature</td>
+<td>Ambient</td>
+<td>0</td>
+<td></td>
+<td>50</td>
+<td>°C</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Worked example.</strong> The lab runs the shoulder servo from a separate 5.0 V supply that shares ground with the Pico. Chapter 3's requirement limits the shoulder torque to half the stall torque. Which stall torque applies, and how does that change the verdict?</p>
+<p><strong>Step 1: Check the supply against the ratings.</strong> 5.0 V lies inside the recommended range of 4.8 to 6.0 V and below the absolute maximum of 7.2 V.</p>
+<p><strong>Step 2: Choose the row that matches the condition.</strong> Stall torque is listed at 4.8 V and 6.0 V, and the lab supply is 5.0 V. Use the lower row, 0.15 N·m. It is the conservative choice, because the table shows torque rising with voltage and 5.0 V is above 4.8 V. Interpolating between the two rows would give about 0.155 N·m, but that fills a gap the data sheet does not state.</p>
+<p><strong>Step 3: Recompute the limit.</strong> Half of 0.15 N·m is 0.075 N·m. In Chapter 3 the limit was 0.09 N·m, which came from the 0.18 N·m value at 6.0 V.</p>
+<p><strong>Step 4: Compare.</strong> The pod alone gives 0.0736 N·m, which is 98% of 0.075. The pod and the 25 g link give 0.092 N·m, which is 123% of 0.075. The design was already marginal at 6.0 V, and at the lab's supply it clearly fails.</p>
+<p><strong>Step 5: Note the status of the number.</strong> The 0.15 N·m figure is typical, not guaranteed, since the table has no minimum column for it. A careful engineer leaves margin, and the half-of-stall rule does exactly that.</p>
+<div class="admonition mascot-warning">
+<p class="admonition-title">Match the Part Number, Not the Name</p>
+<p><img alt="Gage warning" class="mascot-admonition-img" src="../../img/mascot/warning.png" />
+Look-alike servos and sensor modules often share a name while their ratings differ. Read the model number printed on your part and open the data sheet with that exact number. If the part has no number you can read, treat every rating as unknown and measure.</p>
+</div>
+<p>The simulation below gives you a data sheet and six questions, each with conditions to match.</p>
+<h4 id="diagram-datasheet-claim-reader">Diagram: Datasheet Claim Reader<a class="headerlink" href="#diagram-datasheet-claim-reader" title="Permanent link">&para;</a></h4>
+<details>
+<summary>Datasheet Claim Reader</summary>
+<p>Type: microsim
+<strong>sim-id:</strong> datasheet-claim-reader<br/>
+<strong>Library:</strong> p5.js<br/>
+<strong>Status:</strong> Specified<br/>
+<strong>Bloom Level:</strong> Apply<br/>
+<strong>Bloom Verb:</strong> use<br/>
+<strong>Learning Objective:</strong> The learner will use an illustrative servo data sheet to answer six questions by selecting the row that applies to the stated condition and then choosing the correct verdict, with at least 5 of 6 correct on the first attempt.</p>
+<p><strong>Prerequisites:</strong> datasheet, absolute maximum rating, recommended operating range, typical value, condition, stall torque (all defined in the sections "Primary Source" and "Datasheet" above).</p>
+<p><strong>Evidence of Mastery:</strong> For each question the learner selects one table row as evidence and chooses one of three answers. A question is correct when both the row and the answer match the key in Content. Mastery is 5 of 6 correct. Reading the table without committing is not evidence.</p>
+<p><strong>Misconceptions:</strong> (1) The largest number in the table is the one to design with. (2) A typical value is guaranteed. (3) A value is true without its condition. (4) Operating a part above its recommended range but below its damage point is acceptable.</p>
+<p><strong>Instructional Rationale:</strong> Apply-level skill needs practice on a realistic document with the answer committed before feedback. Each question is built so that the headline number is the wrong one, so the learner practices matching the condition instead of grabbing a value.</p>
+<p><strong>Content:</strong></p>
+<p>The data sheet shown is the illustrative SV-9 sheet. It is labeled "illustrative, not a real product," and its rows are numbered:</p>
+<table>
+<thead>
+<tr>
+<th>Row</th>
+<th>Parameter</th>
+<th>Condition</th>
+<th>Min</th>
+<th>Typical</th>
+<th>Max</th>
+<th>Unit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Operating supply voltage</td>
+<td>Recommended</td>
+<td>4.8</td>
+<td></td>
+<td>6.0</td>
+<td>V</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Absolute maximum supply voltage</td>
+<td>Do not exceed</td>
+<td></td>
+<td></td>
+<td>7.2</td>
+<td>V</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Stall torque</td>
+<td>At 4.8 V</td>
+<td></td>
+<td>0.15</td>
+<td></td>
+<td>N·m</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Stall torque</td>
+<td>At 6.0 V</td>
+<td></td>
+<td>0.18</td>
+<td></td>
+<td>N·m</td>
+</tr>
+<tr>
+<td>5</td>
+<td>No-load speed</td>
+<td>At 6.0 V</td>
+<td></td>
+<td>0.11</td>
+<td></td>
+<td>s per 60°</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Operating temperature</td>
+<td>Ambient</td>
+<td>0</td>
+<td></td>
+<td>50</td>
+<td>°C</td>
+</tr>
+</tbody>
+</table>
+<p>Six questions, in fixed order, each with three answers shown in a fixed order:</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Question</th>
+<th>Answers</th>
+<th>Correct answer</th>
+<th>Row</th>
+<th>Why (shown as feedback)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>The lab supply is 5.0 V. Is it a suitable supply?</td>
+<td>(a) Yes, it is inside the recommended range. (b) No, it is below the recommended range. (c) No, it is above the absolute maximum.</td>
+<td>(a)</td>
+<td>1</td>
+<td>4.8 V ≤ 5.0 V ≤ 6.0 V, so the supply is inside the recommended range</td>
+</tr>
+<tr>
+<td>2</td>
+<td>A student proposes a 9 V battery. What does the data sheet say?</td>
+<td>(a) Acceptable, since a servo is rugged. (b) Acceptable if the servo is not stalled. (c) Not acceptable, because 9 V exceeds the 7.2 V absolute maximum.</td>
+<td>(c)</td>
+<td>2</td>
+<td>9 V is above 7.2 V, which is the level at which damage is possible</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Which stall torque do you design with at the 5.0 V lab supply?</td>
+<td>(a) 0.18 N·m, the largest value. (b) 0.15 N·m, the row at 4.8 V. (c) 0.165 N·m, the average of the rows.</td>
+<td>(b)</td>
+<td>3</td>
+<td>The 4.8 V row is the published point at or below the supply, and the 0.18 N·m value belongs to 6.0 V</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Is the 0.15 N·m a guaranteed minimum?</td>
+<td>(a) Yes, it is in the table. (b) No, it is a typical value, and the table gives no minimum. (c) Yes, because it is at 4.8 V.</td>
+<td>(b)</td>
+<td>3</td>
+<td>The value is in the Typical column, and a typical value is not a guarantee</td>
+</tr>
+<tr>
+<td>5</td>
+<td>How long does a 60° move take at 6.0 V with the arm carrying the pod?</td>
+<td>(a) 0.11 s. (b) Longer than 0.11 s, because the value is for no load. (c) 0.11 s, because speed does not depend on load.</td>
+<td>(b)</td>
+<td>5</td>
+<td>The speed is a no-load value, and a load slows the servo</td>
+</tr>
+<tr>
+<td>6</td>
+<td>The servo sits in an enclosure that reaches 55 °C. Is that inside the specification?</td>
+<td>(a) Yes. (b) Yes, if the servo is not moving. (c) No, the ambient maximum is 50 °C.</td>
+<td>(c)</td>
+<td>6</td>
+<td>55 °C is above the 50 °C maximum, and the table gives no exception for a stationary servo</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Provenance:</strong> The data sheet is invented for this book and labeled "illustrative." Its values appear in the chapter's section "Datasheet." The questions are constructed.</p>
+<p><strong>Rules:</strong> A question is correct only if the selected row equals the Row column and the chosen answer equals the Correct answer column. One attempt per question. Rows 3 and 4 are different rows, and selecting the wrong one counts as incorrect even if the answer text is right.</p>
+<p><strong>Learner Activity:</strong></p>
+<ol>
+<li>The learner reads question 1, selects the table row that answers it, and chooses one of three answers.</li>
+<li>The learner presses Check. The sim marks the row and the answer separately and shows the "Why" text.</li>
+<li>The learner moves through the six questions in order.</li>
+<li>A summary lists the six results and the rows the learner selected against the correct rows.</li>
+</ol>
+<p><strong>Feedback:</strong> One attempt per question. Correct: "Correct: row <n> answers this. <Why>". Row right and answer wrong: "The right row, but check the condition: <Why>". Row wrong: "Look again at the condition in the question. <Why>". The summary says "Mastery reached" at 5 or more.</p>
+<p><strong>Starting State:</strong> The data sheet and question 1, with no row selected.</p>
+<p><strong>Chapter Anchors:</strong> The SV-9 values: 4.8 V to 6.0 V operating, 7.2 V absolute maximum, 0.15 N·m at 4.8 V, 0.18 N·m at 6.0 V, and the 5.0 V lab supply. The 9 V battery appears in the chapter's drill. The pod torque of 0.0736 N·m appears in the chapter's worked example for the data sheet.</p>
+</details>
+<h3 id="engineering-handbook">Engineering Handbook<a class="headerlink" href="#engineering-handbook" title="Permanent link">&para;</a></h3>
+<p>An <strong>engineering handbook</strong> is a reference book that collects formulas, tables, and standard data compiled and edited by specialists. <em>Machinery's Handbook</em> and <em>Marks' Standard Handbook for Mechanical Engineers</em> are two long-standing examples, and a university library usually lets you read them. A handbook is a secondary source. It is not as close to the facts as a data sheet, but a careful editor has checked it, so it is the right place to confirm an established formula.</p>
+<p>Use a handbook for three jobs. It confirms a formula that an assistant gave you, it shows which loading case a formula belongs to, and it supplies standard sizes and tables. Always check the edition and read the diagram that goes with the formula, because the same letters mean different things in different cases.</p>
+<p><strong>Worked example.</strong> A printed bracket is a cantilever: a bar 150 mm long, 20 mm wide, and 5 mm thick, fixed at one end, with a 5 N load at the free end. The material is a plastic with a stiffness <span class="arithmatex">\( E \)</span> of 3.0 GPa, an illustrative value to confirm against your filament's data sheet. An assistant says the tip deflection is 0.56 mm.</p>
+<p><strong>Step 1: Compute the section property.</strong> For a rectangle bent about the thin direction, <span class="arithmatex">\( I = b h^3 / 12 = 20 \times 5^3 / 12 = 208.3\ \text{mm}^4 = 2.083 \times 10^{-10}\ \text{m}^4 \)</span>. The stiffness term is <span class="arithmatex">\( EI = 3.0 \times 10^{9} \times 2.083 \times 10^{-10} = 0.625\ \text{N}\cdot\text{m}^2 \)</span>.</p>
+<p><strong>Step 2: Find the formula in a handbook's beam table.</strong> The row for a cantilever with a load at the free end gives <span class="arithmatex">\( \delta = P L^3 / (3 E I) \)</span>.</p>
+<p><strong>Step 3: Compute.</strong> <span class="arithmatex">\( \delta = 5 \times 0.150^3 / (3 \times 0.625) = 0.016875 / 1.875 = 0.0090\ \text{m} = 9.0\ \text{mm} \)</span>.</p>
+<p><strong>Step 4: Find the assistant's case.</strong> The value 0.56 mm comes from <span class="arithmatex">\( P L^3 / (48 E I) \)</span>, the formula for a beam <em>supported at both ends</em> with a load in the middle. The ratio of the two formulas is 16. The assistant used the right kind of formula for a different problem.</p>
+<p><strong>Step 5: Check by feel.</strong> A 9 mm sag for a 5 N tip load on a 150 mm plastic bar is plausible, and a bar that stiff, with a 0.56 mm sag, would be surprising. A handbook table and one diagram resolved it.</p>
+<h3 id="source-reliability">Source Reliability<a class="headerlink" href="#source-reliability" title="Permanent link">&para;</a></h3>
+<p><strong>Source reliability</strong> is how far you can trust a source for a specific claim. It is not a property of a website's name. It depends on the claim, because the same source can be excellent for one thing and useless for another. Judge a source with four questions.</p>
+<ul>
+<li><strong>Accountability.</strong> Does a named person or organization stand behind it, and could they be held to the statement?</li>
+<li><strong>Closeness.</strong> Did the author measure, build, or define the thing, or is this a retelling?</li>
+<li><strong>Conditions and version.</strong> Does it give the conditions, the revision, and the date?</li>
+<li><strong>Traceability.</strong> Can you follow the claim back to a primary source?</li>
+</ul>
+<p>A source with a commercial interest is not automatically wrong, but it needs more care. A seller wants to sell, so a seller's summary should be matched to the maker's document.</p>
+<p><strong>Worked example.</strong> Four sources give the maximum supply voltage of the SV-9 servo.</p>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Says</th>
+<th>Accountable</th>
+<th>Close</th>
+<th>Conditions and version</th>
+<th>Traceable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A. Manufacturer's data sheet, current revision</td>
+<td>Absolute maximum 7.2 V</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes, it is the origin</td>
+</tr>
+<tr>
+<td>B. Distributor's listing</td>
+<td>"Voltage 4.8 to 7.2 V", links to the data sheet and names the revision</td>
+<td>Yes</td>
+<td>No, a copy</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>C. Comment under a video</td>
+<td>"Ran mine at 8 V for a week, no problem"</td>
+<td>No</td>
+<td>Partly, a personal report</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td>D. Assistant reply</td>
+<td>"Most hobby servos tolerate about 7.4 V"</td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Step 1: Rank.</strong> Source A settles the question. Source B counts once you confirm that its numbers match A, because it is a copy that names its origin. Sources C and D are leads.</p>
+<p><strong>Step 2: Explain what C and D are worth.</strong> C is a survivor story. A servo that lasted a week at 8 V says nothing about its life, and it may be a different model. D is a generic statement. If you followed it, you would exceed the 7.2 V limit by 0.2 V.</p>
+<p><strong>Step 3: Act.</strong> Use 7.2 V as the limit, and for design stay inside the recommended 4.8 to 6.0 V range.</p>
+<p>The simulation below lets you sort twelve sources in three scenarios by how far each can be trusted for its claim.</p>
+<h4 id="diagram-source-trail-ranker">Diagram: Source Trail Ranker<a class="headerlink" href="#diagram-source-trail-ranker" title="Permanent link">&para;</a></h4>
+<details>
+<summary>Source Trail Ranker</summary>
+<p>Type: microsim
+<strong>sim-id:</strong> source-trail-ranker<br/>
+<strong>Library:</strong> p5.js<br/>
+<strong>Status:</strong> Specified<br/>
+<strong>Bloom Level:</strong> Evaluate<br/>
+<strong>Bloom Verb:</strong> assess<br/>
+<strong>Learning Objective:</strong> The learner will assess twelve sources across three scenarios by placing each in one of three bins (settles it, confirm first, lead only), with at least 10 of 12 placed correctly on the first attempt.</p>
+<p><strong>Prerequisites:</strong> primary source, datasheet, engineering handbook, source reliability and its four questions: accountability, closeness, conditions and version, traceability (all defined in the sections "Primary Source" through "Source Reliability" above).</p>
+<p><strong>Evidence of Mastery:</strong> For each source the learner places it in a bin before the key is revealed. A placement is correct when it matches the Bin column in Content. Mastery is 10 of 12 correct. Reading the explanations is not evidence.</p>
+<p><strong>Misconceptions:</strong> (1) An assistant that names a source has given you a source. (2) A professional-looking seller page is as good as the maker's document. (3) A personal success story proves a rating.</p>
+<p><strong>Instructional Rationale:</strong> Evaluate-level judgment needs the learner to rank trust in a stated claim, with a reason, in a setting where the sources look alike. The bin labels describe what the learner may do with a source, so a placement is also a decision about action.</p>
+<p><strong>Content:</strong></p>
+<p>The three bins and their meaning:</p>
+<ul>
+<li>Settles it: you may use the source's value for this claim.</li>
+<li>Confirm first: you may use it after checking it against a primary source or a measurement.</li>
+<li>Lead only: use it to find where to look, not as evidence.</li>
+</ul>
+<p>Scenario 1, the claim is "the maximum supply voltage of the lab's SV-9 servo" (illustrative part):</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Source shown</th>
+<th>Bin</th>
+<th>Why (shown as feedback)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>The manufacturer's SV-9 data sheet, current revision, absolute maximum table</td>
+<td>Settles it</td>
+<td>The maker's own document states the limit with its conditions</td>
+</tr>
+<tr>
+<td>2</td>
+<td>A distributor's listing that copies the voltage range and names the data sheet revision</td>
+<td>Confirm first</td>
+<td>It is a copy with a trail, so match it to the data sheet</td>
+</tr>
+<tr>
+<td>3</td>
+<td>A video comment: "I ran mine at 8 V for a week"</td>
+<td>Lead only</td>
+<td>An anecdote on an unnamed unit says nothing about the rating</td>
+</tr>
+<tr>
+<td>4</td>
+<td>An assistant reply giving 7.2 V with no document named</td>
+<td>Lead only</td>
+<td>The value may be right, but nothing lets you trace it</td>
+</tr>
+</tbody>
+</table>
+<p>Scenario 2, the claim is "the tip deflection formula for a cantilever with an end load":</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Source shown</th>
+<th>Bin</th>
+<th>Why (shown as feedback)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5</td>
+<td>A mechanical engineering handbook's beam table, current edition, with the loading diagram</td>
+<td>Settles it</td>
+<td>An edited reference shows the case, and the formula is established mechanics</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Lecture slides with the formula, no author named, no diagram</td>
+<td>Confirm first</td>
+<td>Likely right but unaccountable, so match it to a handbook</td>
+</tr>
+<tr>
+<td>7</td>
+<td>A forum answer that gives a formula without naming its loading case</td>
+<td>Lead only</td>
+<td>The case is missing, and the same letters could mean a different beam</td>
+</tr>
+<tr>
+<td>8</td>
+<td>An assistant reply giving a formula with no source</td>
+<td>Lead only</td>
+<td>It may be the formula for a different loading case</td>
+</tr>
+</tbody>
+</table>
+<p>Scenario 3, the claim is "the voltage on the echo pin of the lab's HC-SR04 module when it is powered at 5 V":</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Source shown</th>
+<th>Bin</th>
+<th>Why (shown as feedback)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>9</td>
+<td>Your own multimeter reading of the echo pin with the Pico disconnected</td>
+<td>Settles it</td>
+<td>It is a measurement on your own module</td>
+</tr>
+<tr>
+<td>10</td>
+<td>A seller's data sheet copy that does not name the maker of the module</td>
+<td>Confirm first</td>
+<td>Modules sold under one name can differ, so match it to a measurement</td>
+</tr>
+<tr>
+<td>11</td>
+<td>The Learning MicroPython book's section on 3.3 V and 5 V logic</td>
+<td>Confirm first</td>
+<td>A trustworthy secondary source, not a measurement of your module</td>
+</tr>
+<tr>
+<td>12</td>
+<td>An assistant reply saying "about 5 V"</td>
+<td>Lead only</td>
+<td>It is a guess about a generic module</td>
+</tr>
+</tbody>
+</table>
+<p>The key has 3 "Settles it", 4 "Confirm first", and 5 "Lead only". Whatever the bins say, the lab rule holds: a 5 V signal never goes to a Pico pin without the divider.</p>
+<p><strong>Provenance:</strong> The sources are constructed for this chapter and labeled "illustrative." The values (7.2 V and the divider guidance) match the chapter's examples.</p>
+<p><strong>Rules:</strong> Each source is a card that the learner places into a bin. A scenario is complete when all four of its cards are placed. Placements can be changed until the learner presses Check for that scenario. After Check, that scenario is locked.</p>
+<p><strong>Learner Activity:</strong></p>
+<ol>
+<li>The learner reads the claim for a scenario and the four source cards.</li>
+<li>The learner places each card in one bin and presses Check.</li>
+<li>The sim shows the key and the "Why" for each card, and marks correct and incorrect placements.</li>
+<li>The learner repeats for scenarios 2 and 3. A final summary lists the count correct and the cards misplaced.</li>
+</ol>
+<p><strong>Feedback:</strong> One check per scenario. Correct: "Correct: <bin>. <Why>". Incorrect: "Not quite: this belongs under <bin>. <Why>". The summary shows "x of 12" and says "Mastery reached" at 10 or more.</p>
+<p><strong>Starting State:</strong> Scenario 1 with its claim and four unplaced cards, and the question "How far can each source take you on this claim?"</p>
+<p><strong>Chapter Anchors:</strong> The 7.2 V maximum from the illustrative SV-9 data sheet, the four questions of source reliability, and the rule that a 5 V signal never goes to a Pico pin without a divider.</p>
+</details>
+<h3 id="reference-verification">Reference Verification<a class="headerlink" href="#reference-verification" title="Permanent link">&para;</a></h3>
+<p><strong>Reference verification</strong> is the routine for checking a citation that an assistant gave you before you rely on it or list it. Chapter 2 taught that an invented reference looks exactly like a real one. The routine has four tests, in this order, and you stop at the first one that fails.</p>
+<ol>
+<li><strong>Exists.</strong> Search the exact title, and the DOI if one is given, in a library catalog or a scholarly search, and open the record.</li>
+<li><strong>Matches.</strong> The authors, year, journal, volume, and pages in the record equal those in the reply.</li>
+<li><strong>Says.</strong> Open the paper or at least its abstract, and find the passage that supports the claim. A real paper can be cited for something it never says.</li>
+<li><strong>Fits.</strong> The paper's conditions, such as material, scale, and year, match yours.</li>
+</ol>
+<p><strong>Worked example.</strong> An assistant gives the reference from Chapter 2, "Hartwell and Ng (2019), Torque Estimation in Servo Arms," and says it shows that, for a fixed load, servo torque scales with the square of arm length. Run the tests.</p>
+<p><strong>Step 1: Exists.</strong> A search of the exact title and of the journal's name finds no record. The reference fails the first test, so there is nothing to cite and no reason to go on. Ask the assistant for a source if you wish, but you must find the document yourself.</p>
+<p><strong>Step 2: A harder case.</strong> Suppose a different reply cites a paper that <em>does</em> exist. The record exists, but its authors differ from the reply's, and its topic is thermal cameras. Test 2 fails. The reply built a plausible reference by combining a real title with the wrong details, so do not cite it as given.</p>
+<p><strong>Step 3: Test the claim itself.</strong> A short calculation also contradicts the claim, since the torque of a fixed load grows with the first power of distance, <span class="arithmatex">\( \tau = m g d \)</span>. A search can be skipped when physics already refutes the statement.</p>
+<p><strong>Step 4: Write what you found.</strong> Record each test and its outcome in the verification log, described later in the chapter.</p>
+<h2 id="finding-the-error">Finding the Error<a class="headerlink" href="#finding-the-error" title="Permanent link">&para;</a></h2>
+<h3 id="first-wrong-step">First Wrong Step<a class="headerlink" href="#first-wrong-step" title="Permanent link">&para;</a></h3>
+<p>The <strong>first wrong step</strong> is the earliest step in a multi-step reply whose result does not follow from its own inputs. Finding it matters because later steps inherit the error. A wrong value early on can be passed along through steps that are perfectly correct arithmetic, and the final line looks tidy and wrong.</p>
+<p>Two rules find it. First, test each step from the numbers <em>it</em> states, not from whether the final answer looks right. Second, check that each step's inputs equal the previous step's outputs, because handoffs are where values change. With a short reply, go in order. With a long one, test the middle step, then move toward the side where the error lives.</p>
+<p><strong>Worked example.</strong> A reply to the first pod problem gives four steps. Step 1: "50 g = 0.5 kg." Step 2: "Weight is 0.5 × 9.81 = 4.905 N." Step 3: "Torque is 4.905 × 0.150 = 0.736 N·m." Step 4: "0.736 N·m exceeds the 0.09 N·m limit, so the servo cannot hold the pod." Steps 2, 3, and 4 each follow from the step before. Only step 1 fails its own check, because 50 g is 0.050 kg. It is the first wrong step. A magnitude check on the final line would show only that something was wrong, and the step-by-step test shows where. Repair step 1 and recompute, and the pod torque is 0.0736 N·m, ten times smaller, below the limit.</p>
+<h2 id="deciding-how-much-to-check">Deciding How Much to Check<a class="headerlink" href="#deciding-how-much-to-check" title="Permanent link">&para;</a></h2>
+<h3 id="stakes-based-verification">Stakes-Based Verification<a class="headerlink" href="#stakes-based-verification" title="Permanent link">&para;</a></h3>
+<p><strong>Stakes-based verification</strong> is matching the amount of checking to the cost of being wrong. Checking everything to the limit would leave no time to work. Checking nothing is how a wrong number reaches a part. Rate a decision on three factors.</p>
+<ul>
+<li><strong>Severity.</strong> 1 is an inconvenience, 2 is lost time, money, or a grade, and 3 is injury, a safety hazard, or damage to shared equipment.</li>
+<li><strong>Reversibility.</strong> 1 means you can undo it in minutes, 2 means you can undo it with effort, and 3 means it cannot be undone.</li>
+<li><strong>Exposure.</strong> 1 means only you, 2 means your team, and 3 means other people, such as anyone near a moving machine.</li>
+</ul>
+<p>Take the highest of the three scores. That score is the verification level. This is a rule of thumb for deciding, not a law, but it forces you to ask the three questions every time.</p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Checks to run</th>
+<th>Who else looks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>A prediction, a unit check, and a magnitude check</td>
+<td>No one</td>
+</tr>
+<tr>
+<td>2</td>
+<td>The full checklist items that apply, one independent method or a primary source, and a log entry</td>
+<td>A teammate reads the log</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Everything in level 2, plus a measurement, plus the lab's own procedure for the equipment</td>
+<td>An instructor or lab technician, before anything moves</td>
+</tr>
+</tbody>
+</table>
+<p>An assistant's answer is never the only basis for a level 3 decision.</p>
+<p><strong>Worked example.</strong> Rate three decisions the team faces this week.</p>
+<table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Severity</th>
+<th>Reversibility</th>
+<th>Exposure</th>
+<th>Level</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rename a variable in a script, with the assistant's help</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Put the shoulder torque margin into the design report</td>
+<td>2</td>
+<td>2</td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Run an assistant-written motion command on a shared lab arm</td>
+<td>3</td>
+<td>3</td>
+<td>3</td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Step 1: Level 1 decision.</strong> If the new name breaks the script, the error message says so and you change it back. A quick run is enough.</p>
+<p><strong>Step 2: Level 2 decision.</strong> A wrong margin costs the team a grade, and the report is read by others. Use the full checklist, a data sheet value, and a log entry.</p>
+<p><strong>Step 3: Level 3 decision.</strong> The lab owns two shared arms. Before any command, state which arm it is, the Feetech-servo kit or the Hiwonder kit, and read the label on the supply that goes with that arm. Never mix supplies. For example, a 12 V adapter on the Feetech kit's leader arm can destroy its servos, as the robot arm book explains in its section on <a href="https://dmccreary.github.io/robot-arm/appendices/hiwonder/#power-the-difference-that-can-destroy-a-servo">the power difference that can destroy a servo</a>. Then complete the lab's sign-up, and do the emergency-stop check described in the book's <a href="https://dmccreary.github.io/robot-arm/chapters/03-electricity-power-and-safety/#emergency-stop">emergency stop</a> section, before any command that moves the arm. An assistant may draft the command. The lab's procedure and your instructor decide whether it runs.</p>
+<div class="admonition mascot-thinking">
+<p class="admonition-title">Stakes Change the Question</p>
+<p><img alt="Gage thinking" class="mascot-admonition-img" src="../../img/mascot/thinking.png" />
+At level 1 the question is "Could this be wrong enough to matter?" At level 3 it is "What would I have to see before I let this move?" The second question changes what counts as an acceptable check, because a calculation alone is never enough there.</p>
+</div>
+<h2 id="a-routine-you-can-repeat">A Routine You Can Repeat<a class="headerlink" href="#a-routine-you-can-repeat" title="Permanent link">&para;</a></h2>
+<h3 id="verification-checklist">Verification Checklist<a class="headerlink" href="#verification-checklist" title="Permanent link">&para;</a></h3>
+<p>A <strong>verification checklist</strong> is a short ordered list of checks that you run on every reply, from cheapest to most costly, so that nothing is skipped because the answer looked right. Two terms that the list uses need a definition first. An <strong>assumption list</strong> is the assistant's own list of every assumption and every chosen value in its reply, which you request and compare with your problem card. A <strong>source lookup</strong> is finding the primary source or a handbook entry for a fact, property, or citation yourself, and reading the line that applies.</p>
+<ol>
+<li><strong>Predict.</strong> Write a number and a tolerance before you ask.</li>
+<li><strong>Split the claims.</strong> List the numbers, formulas, facts, sources, and verdicts in the reply.</li>
+<li><strong>Unit check</strong> every number, and <strong>sign and direction check</strong> every change.</li>
+<li><strong>Magnitude check</strong> against your prediction and a physical limit.</li>
+<li><strong>Self-consistency check.</strong> Do the steps and the verdict agree?</li>
+<li><strong>Formula tests.</strong> Run a limiting case check, a special value check, and a conservation law check on any formula you did not already know.</li>
+<li><strong>Assumption list.</strong> Ask for it, and compare it with your problem card for hidden assumptions and missing constraints.</li>
+<li><strong>Independent method.</strong> Run an independent method check, or at least a hand calculation spot check of the largest step.</li>
+<li><strong>Source lookup.</strong> Verify each fact, property, and citation against a primary source.</li>
+<li><strong>Decide and record.</strong> Set the level by the stakes, write the log entry, and then measure.</li>
+</ol>
+<p>You will rarely run all ten. Level 1 uses items 1, 3, and 4. The rest are added as the stakes rise.</p>
+<p><strong>Worked example.</strong> Run the checklist on this reply to the pod problem. Your prompt gave the pod (50 g), the link (25 g), 150 mm, a horizontal arm, the SV-9 servo on a 5.0 V supply, and the requirement of half the stall torque, which the prompt gave as 0.18 N·m. You predicted 0.092 N·m in Chapter 3. The reply, illustrative like all of them, said:</p>
+<blockquote>
+<p>Step 1: Pod torque = 0.050 × 9.81 × 0.150 = 0.0736 N·m.
+Step 2: Link torque = 0.025 × 9.81 × 0.150 = 0.0368 N·m.
+Step 3: Total = 0.1104 N·m.
+Step 4: Half the stall torque is 0.09 N·m. The total is under the limit, so the requirement is met.</p>
+</blockquote>
+<p><strong>Items 1 and 2.</strong> The prediction is 0.092 N·m with a 5% tolerance, which gives 0.087 to 0.097. The reply has numbers, a unit, and a verdict.</p>
+<p><strong>Items 3 and 4.</strong> Every torque is in N·m. The total, 0.1104, is 20% above the prediction and outside the tolerance, so the outcome is <em>disagree</em>.</p>
+<p><strong>Item 5.</strong> The total is 0.1104, and the limit is 0.09. The verdict says "under the limit." The reply contradicts itself, so it is wrong no matter what the other numbers are.</p>
+<p><strong>Item 7.</strong> The reply lists no assumptions, but reading step 2 shows one. It placed the link's weight at the end of the link, 0.150 m out, an assumption you never gave and one that is wrong for a uniform link, whose weight acts at the midpoint.</p>
+<p><strong>First wrong step.</strong> Step 1 passes. Step 2 fails its own check, because the link's torque is <span class="arithmatex">\( 0.025 \times 9.81 \times 0.075 = 0.0184 \)</span> N·m. Step 3 follows from step 2, and step 4 does not follow from step 3.</p>
+<p><strong>Item 9.</strong> The data sheet's stall torque is 0.18 N·m at 6.0 V and 0.15 N·m at 4.8 V. The lab supply is 5.0 V, so the limit is <span class="arithmatex">\( 0.15 / 2 = 0.075 \)</span> N·m.</p>
+<p><strong>Item 10.</strong> Your prompt carried the 0.18 N·m value forward from Chapter 3. The corrected total is <span class="arithmatex">\( 0.0736 + 0.0184 = 0.092 \)</span> N·m, which agrees with the prediction. It is 123% of the 0.075 N·m limit, so the requirement is not met. The reply's final verdict was the wrong way round, and 0.18 N·m was the wrong row for the lab supply. The stakes are level 2 for a design report, so the next steps are the log entry and then a measurement, and no arm moves.</p>
+<p>The simulation below gives you ten claims, each wrong in a different way, and asks which check would expose each one.</p>
+<h4 id="diagram-check-selector-drill">Diagram: Check Selector Drill<a class="headerlink" href="#diagram-check-selector-drill" title="Permanent link">&para;</a></h4>
+<details>
+<summary>Check Selector Drill</summary>
+<p>Type: microsim
+<strong>sim-id:</strong> check-selector-drill<br/>
+<strong>Library:</strong> p5.js<br/>
+<strong>Status:</strong> Specified<br/>
+<strong>Bloom Level:</strong> Evaluate<br/>
+<strong>Bloom Verb:</strong> recommend<br/>
+<strong>Learning Objective:</strong> The learner will recommend the single check most likely to expose the error in each of ten assistant claims, choosing from ten named checks, with at least 8 of 10 correct on the first attempt.</p>
+<p><strong>Prerequisites:</strong> AI output as a claim, and the ten checks: unit check, magnitude check, sign and direction check, limiting case check, special value check, conservation law check, self-consistency check, independent method check, assumption list, and source lookup (all defined in the sections above).</p>
+<p><strong>Evidence of Mastery:</strong> For each claim the learner commits to one check before the key is revealed. A choice is correct when it matches the Correct check column, or the Also accepted column where one is given. Mastery is 8 of 10 correct. Reading the reasons is not evidence.</p>
+<p><strong>Misconceptions:</strong> (1) Every error is found by the same check. (2) Asking the assistant again is a check. (3) A claim with the right unit and a believable size is correct.</p>
+<p><strong>Instructional Rationale:</strong> Evaluate-level judgment needs the learner to pick the check that fits the failure, with every claim written in the same confident voice, so that tone gives no clue and the reason must come from the claim.</p>
+<p><strong>Content:</strong></p>
+<p>The ten checks the learner chooses from, shown in a fixed order: Unit check, Magnitude check, Sign and direction check, Limiting case check, Special value check, Conservation law check, Self-consistency check, Independent method check, Assumption list, Source lookup.</p>
+<p>Each claim is shown in an assistant's plain, confident style. The key, in fixed order:</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Claim shown</th>
+<th>Correct check</th>
+<th>Also accepted</th>
+<th>Why (shown as feedback)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>"Output power is torque times speed: 0.050 N·m × 60 rpm = 3.0 W."</td>
+<td>Unit check</td>
+<td></td>
+<td>rpm is not rad/s. Converting gives 0.314 W, so the claim is about 9.5 times too large.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>"A solid printed link, 150 mm by 20 mm by 5 mm, has a mass of 187 g."</td>
+<td>Magnitude check</td>
+<td></td>
+<td>The volume is 15 cm³, so 187 g implies 12.5 g/cm³, denser than lead.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>"Tilting the arm to 30° above horizontal raises the shoulder torque from 0.092 N·m to 0.106 N·m."</td>
+<td>Sign and direction check</td>
+<td></td>
+<td>Raising the arm shortens the lever arm, so the torque falls, to 0.0797 N·m.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>"For the echo divider, V_out = V_in × R1 / (R1 + R2)."</td>
+<td>Limiting case check</td>
+<td>Special value check</td>
+<td>With R2 = 0 it gives 5 V where 0 V is required. The resistors are swapped.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>"The shoulder torque is 0.092 sin θ N·m, with θ above horizontal."</td>
+<td>Special value check</td>
+<td>Limiting case check</td>
+<td>At θ = 0° it gives 0, where the horizontal torque is 0.092 N·m.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>"At that load the servo draws about 0.04 A from its 5.0 V supply while delivering 0.314 W to the arm."</td>
+<td>Conservation law check</td>
+<td></td>
+<td>The input is 0.2 W and the output 0.314 W, an efficiency of 157%.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>"The total torque is 0.1104 N·m, which is under the 0.09 N·m limit, so the requirement is met."</td>
+<td>Self-consistency check</td>
+<td></td>
+<td>The verdict contradicts the numbers in the same sentence.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>"The hand of the arm (links 100 mm and 80 mm, shoulder 30°, elbow 45° from the first link) is 178.5 mm from the shoulder."</td>
+<td>Independent method check</td>
+<td></td>
+<td>The law of cosines gives 166.5 mm, and the 12 mm gap exposes an angle-convention error.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>"An echo time of 5.83 ms means the object is 1.000 m away." (The sensor is in a 5 °C garage.)</td>
+<td>Assumption list</td>
+<td></td>
+<td>The result used 343 m/s, the speed of sound at 20 °C. At 5 °C the distance is 0.975 m.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>"The SV-9 servo can run from a 9 V battery."</td>
+<td>Source lookup</td>
+<td></td>
+<td>The data sheet gives an absolute maximum of 7.2 V.</td>
+</tr>
+</tbody>
+</table>
+<p>Each check is the correct answer to exactly one claim. Claims 4 and 5 accept both limiting case check and special value check, and the feedback explains the difference.</p>
+<p><strong>Provenance:</strong> All ten claims are constructed errors of the kinds described in the chapter's sections, with values taken from those sections. They are not quotations from any assistant. The SV-9 is an illustrative part.</p>
+<p><strong>Rules:</strong> Ten claims, fixed order, one attempt each. A choice is correct when it equals the Correct check, or the Also accepted check where given. The key is revealed only after the choice is committed. If a learner picks an accepted alternative, the feedback names the preferred one and explains why.</p>
+<p><strong>Learner Activity:</strong></p>
+<ol>
+<li>The learner reads a claim and the ten check names.</li>
+<li>The learner commits to one check.</li>
+<li>The sim shows the key and the "Why" text, and marks the choice correct or incorrect.</li>
+<li>The learner moves to the next claim. After claim 10, a summary lists the results.</li>
+</ol>
+<p><strong>Feedback:</strong> Correct: "Correct: <check>. <Why>". Accepted alternative: "Accepted. <preferred check> is the more direct test here. <Why>". Incorrect: "Not quite. The check that exposes this is <check>. <Why>". The summary shows "x of 10" and says "Mastery reached" at 8 or more. "Ask the assistant again" is not on the list, and the sim says why in the introduction: "Asking again can repeat the same error."</p>
+<p><strong>Starting State:</strong> Claim 1 and the ten check names, with the question "Which check would catch this?"</p>
+<p><strong>Chapter Anchors:</strong> The ten checks and their names in this chapter; the pod and link values (0.092 N·m horizontal, 0.0797 N·m at 30°); the arm reach of 166.5 mm and the wrong 178.5 mm; the 5.83 ms echo and 0.975 m at 5 °C; the 9 V battery against the 7.2 V maximum.</p>
+</details>
+<h3 id="verification-log">Verification Log<a class="headerlink" href="#verification-log" title="Permanent link">&para;</a></h3>
+<p>A <strong>verification log</strong> is a dated written record of what you checked, how you checked it, what you found, and what you decided. It is an engineering notebook applied to AI output. A log matters for three reasons. It lets you or a teammate repeat a check six weeks later. It shows which checks you actually ran, so you do not overstate your confidence. And it is the record of where each fact in a report came from, which Chapter 6 will use when it explains integrity. The 3D Printing Course describes the habits of a good <a href="https://dmccreary.github.io/3d-printing-course/chapters/03-engineering-design-process/#the-engineering-notebook">engineering notebook</a>, including dating every entry and crossing out mistakes instead of erasing them.</p>
+<p>A log entry has six parts: the date, the question and the assistant (name the model version if you can, plus the board and part for hardware), the claim, the check, the result, and the decision. Keep the reply itself or a pointer to it.</p>
+<p><strong>Worked example.</strong> Here is the log for the pod torque reply from the checklist worked example. The date is illustrative.</p>
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Claim</th>
+<th>Check</th>
+<th>Result</th>
+<th>Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Oct 14</td>
+<td>Total torque 0.1104 N·m, "requirement met" (Pico 2 W project, SV-9 on 5.0 V)</td>
+<td>Prediction (0.092 ± 5%)</td>
+<td>Reply is 20% high, outside tolerance</td>
+<td>Reject the number</td>
+</tr>
+<tr>
+<td>Oct 14</td>
+<td>Same reply, verdict</td>
+<td>Self-consistency</td>
+<td>0.1104 is above 0.09, but the reply says "under"</td>
+<td>Reject the verdict</td>
+</tr>
+<tr>
+<td>Oct 14</td>
+<td>Link torque 0.0368 N·m (step 2)</td>
+<td>First wrong step, hand spot check</td>
+<td>Used 0.150 m, should be 0.075 m. Correct value is 0.0184 N·m</td>
+<td>Corrected total is 0.092 N·m</td>
+</tr>
+<tr>
+<td>Oct 14</td>
+<td>Stall torque 0.18 N·m</td>
+<td>Source lookup, SV-9 data sheet, current revision</td>
+<td>0.15 N·m at 4.8 V, 0.18 N·m at 6.0 V, lab supply is 5.0 V</td>
+<td>Use 0.15, so the limit is 0.075 N·m. The requirement is not met. Next: shorten the link, then measure.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Step 1: Read it as a stranger would.</strong> Each row says what was claimed, what was done, and what happened. A teammate can repeat any row.</p>
+<p><strong>Step 2: Notice what is not in it.</strong> There is no row claiming the corrected 0.092 N·m has been measured. It has not been, and the log says so by omission. The next entry will be the measurement.</p>
+<p><strong>Step 3: Use it.</strong> The final report can say "The torque requirement is not met at 5.0 V, from the SV-9 data sheet (revision noted in the log) and a hand calculation." Every part of that sentence has a log row behind it.</p>
+<h2 id="key-takeaways">Key Takeaways<a class="headerlink" href="#key-takeaways" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>AI output as a claim</strong> means a reply is a bundle of claims, and none is a result until a check that could fail has failed to reject it.</li>
+<li>The <strong>predict-ask-check loop</strong> has three outcomes: agree, disagree, and no prediction. <strong>Prediction before asking</strong> writes a number and a tolerance first, so anchoring cannot move your estimate.</li>
+<li>A <strong>unit check</strong> carries units through every step, including rpm, degrees, and prefixes. A <strong>magnitude check</strong> compares the size with your prediction and a physical limit. A <strong>sign and direction check</strong> asks which way the answer should move.</li>
+<li>A <strong>hand calculation spot check</strong> recomputes the biggest or oddest step. A <strong>self-consistency check</strong> reads the reply against itself.</li>
+<li>A <strong>limiting case check</strong> pushes an input to an extreme. A <strong>special value check</strong> uses a point with a known answer, and the point must be able to separate right from wrong. A <strong>conservation law check</strong> tests energy and similar quantities.</li>
+<li>A <strong>hidden assumption</strong> is a condition the answer needs and nobody stated. Ask for the assumption list. A <strong>missing constraint</strong> is a limit you forgot to give.</li>
+<li>An <strong>independent method check</strong> shares no step with the first route. A <strong>cross-assistant check</strong> is a pointer, and agreement is weak evidence.</li>
+<li>A <strong>primary source</strong> is the party that measured, built, or defined the thing. A <strong>datasheet</strong> gives ratings, ranges, and conditions, and typical values are not guarantees. An <strong>engineering handbook</strong> confirms an established formula and its loading case.</li>
+<li><strong>Source reliability</strong> asks about accountability, closeness, conditions and version, and traceability. <strong>Reference verification</strong> asks whether the citation exists, matches, says it, and fits.</li>
+<li>The <strong>first wrong step</strong> is the earliest step that fails its own inputs. Later steps may be fine arithmetic on a wrong value.</li>
+<li><strong>Stakes-based verification</strong> sets the effort by the highest of severity, reversibility, and exposure. An assistant's answer is never the only basis for a level 3 decision.</li>
+<li>A <strong>verification checklist</strong> runs the checks from cheapest to costliest, and a <strong>verification log</strong> records what you checked and decided.</li>
+</ul>
+<div class="admonition mascot-celebration">
+<p class="admonition-title">You Can Test a Confident Answer</p>
+<p><img alt="Gage celebrating" class="mascot-admonition-img" src="../../img/mascot/celebration.png" />
+You can now take a confident assistant answer and test it with units, a magnitude check, a limiting case, an independent method, and a data sheet, then find the first wrong step and record all of it in a verification log. That is the skill the whole course rests on, and you practiced it on a real pod torque, a real divider, and a real data sheet.</p>
+</div>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../04-context-privacy-iteration/" class="md-footer__link md-footer__link--prev" aria-label="Previous: 4. Context, Privacy, and Prompt Iteration">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                4. Context, Privacy, and Prompt Iteration
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../06-learning-with-ai-integrity/" class="md-footer__link md-footer__link--next" aria-label="Next: 6. Learning with AI and Academic Integrity">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                6. Learning with AI and Academic Integrity
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Dan McCreary. Licensed under <a href="license/">CC BY-NC-SA 4.0</a> for non-commercial use.
+    </div>
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.copy", "content.action.edit", "navigation.expand", "navigation.path", "navigation.prune", "navigation.indexes", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "search.share"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../js/katex.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+      
+    
+  </body>
+</html>

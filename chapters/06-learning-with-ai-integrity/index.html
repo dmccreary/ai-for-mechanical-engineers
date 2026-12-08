@@ -1,0 +1,2981 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="How to use an AI assistant as a tutor that builds your own skill instead of an answer machine that replaces it, how to keep that skill honest with unaided checks, and how to disclose, cite, and take responsibility for AI help.">
+      
+      
+        <meta name="author" content="Dan McCreary">
+      
+      
+        <link rel="canonical" href="https://dmccreary.github.io/ai-for-mechanical-engineers/chapters/06-learning-with-ai-integrity/">
+      
+      
+        <link rel="prev" href="../05-verifying-ai-output/">
+      
+      
+        <link rel="next" href="../07-python-fundamentals/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../img/favicon.ico">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Learning with AI and Academic Integrity - AI for Mechanical Engineers</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../css/extra.css">
+    
+      <link rel="stylesheet" href="../../css/mascot.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#learning-with-ai-and-academic-integrity" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="AI for Mechanical Engineers" class="md-header__button md-logo" aria-label="AI for Mechanical Engineers" data-md-component="logo">
+      
+  <img src="../../img/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            AI for Mechanical Engineers
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Learning with AI and Academic Integrity
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="orange"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="orange"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Share" aria-label="Share" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/dmccreary/ai-for-mechanical-engineers" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub Repo
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="AI for Mechanical Engineers" class="md-nav__button md-logo" aria-label="AI for Mechanical Engineers" data-md-component="logo">
+      
+  <img src="../../img/logo.png" alt="logo">
+
+    </a>
+    AI for Mechanical Engineers
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/dmccreary/ai-for-mechanical-engineers" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub Repo
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../course-description/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Course Description
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapters
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Chapters
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-engineering-units-estimation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Engineering, Units, and Estimation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-how-ai-assistants-work/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. How AI Assistants Work and Where They Fail
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-framing-problems-prompts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Framing Engineering Problems and Writing Prompts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-context-privacy-iteration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Context, Privacy, and Prompt Iteration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-verifying-ai-output/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Verifying AI Output
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Learning with AI and Academic Integrity
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Learning with AI and Academic Integrity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#concepts-covered" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Concepts Covered
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#prerequisites" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prerequisites
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#learning-with-ai" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Learning with AI
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Learning with AI">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cognitive-offloading" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cognitive Offloading
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#productive-struggle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Productive Struggle
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#attempt-first-rule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Attempt-First Rule
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tutoring-techniques" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tutoring Techniques
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Tutoring Techniques">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#socratic-tutoring-prompt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Socratic Tutoring Prompt
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hint-ladder" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hint Ladder
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Hint Ladder">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#diagram-hint-ladder-climber" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagram: Hint Ladder Climber
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#explain-back-technique" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Explain-Back Technique
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analogy-request" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Analogy Request
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analogy-breakdown" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Analogy Breakdown
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#misconception-diagnosis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Misconception Diagnosis
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ai-generated-practice-problems" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AI-Generated Practice Problems
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#study-habits-that-keep-you-independent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Study Habits That Keep You Independent
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Study Habits That Keep You Independent">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#retrieval-practice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Retrieval Practice
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#unaided-competence-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Unaided Competence Check
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#when-not-to-use-ai" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When Not to Use AI
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#study-plan-with-ai" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Study Plan with AI
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#academic-integrity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Academic Integrity
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Academic Integrity">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#diagram-learning-use-sorter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagram: Learning Use Sorter
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#course-ai-policy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Course AI Policy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ai-use-disclosure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AI Use Disclosure
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="AI Use Disclosure">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#diagram-ai-log-gap-finder" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagram: AI Log Gap Finder
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ai-citation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AI Citation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#accountability-for-ai-output" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Accountability for AI Output
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ethics-ownership-and-bias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ethics, Ownership, and Bias
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#key-takeaways" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key Takeaways
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07-python-fundamentals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Python Fundamentals with Thonny
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08-errors-ai-code-debugging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Errors, AI-Generated Code, and Debugging
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../09-mechanics-models-ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Mechanics Models Checked with AI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../10-pico-micropython/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Raspberry Pi Pico and MicroPython
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../11-electricity-circuit-safety/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Electricity and Circuit Safety
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../12-sensors-actuators/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Sensors, Actuators, and Fault Isolation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../13-measurement-uncertainty/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Measurement, Uncertainty, and Calibration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../14-logging-plotting-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Logging, Plotting, and Comparing Predictions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../15-engineering-design-ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Engineering Design with AI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../16-robot-arms-safe-ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    16. Robot Arms and Safe AI Control
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../17-communication-capstone/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    17. Communicating Results and the Capstone Project
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../learning-graph/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Learning Graph
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../sims/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MicroSims
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../references/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    References
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../license/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    License
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contact/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contact
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#concepts-covered" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Concepts Covered
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#prerequisites" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prerequisites
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#learning-with-ai" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Learning with AI
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Learning with AI">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cognitive-offloading" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cognitive Offloading
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#productive-struggle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Productive Struggle
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#attempt-first-rule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Attempt-First Rule
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tutoring-techniques" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tutoring Techniques
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Tutoring Techniques">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#socratic-tutoring-prompt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Socratic Tutoring Prompt
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hint-ladder" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hint Ladder
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Hint Ladder">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#diagram-hint-ladder-climber" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagram: Hint Ladder Climber
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#explain-back-technique" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Explain-Back Technique
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analogy-request" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Analogy Request
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analogy-breakdown" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Analogy Breakdown
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#misconception-diagnosis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Misconception Diagnosis
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ai-generated-practice-problems" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AI-Generated Practice Problems
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#study-habits-that-keep-you-independent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Study Habits That Keep You Independent
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Study Habits That Keep You Independent">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#retrieval-practice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Retrieval Practice
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#unaided-competence-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Unaided Competence Check
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#when-not-to-use-ai" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When Not to Use AI
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#study-plan-with-ai" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Study Plan with AI
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#academic-integrity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Academic Integrity
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Academic Integrity">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#diagram-learning-use-sorter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagram: Learning Use Sorter
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#course-ai-policy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Course AI Policy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ai-use-disclosure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AI Use Disclosure
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="AI Use Disclosure">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#diagram-ai-log-gap-finder" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagram: AI Log Gap Finder
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ai-citation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AI Citation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#accountability-for-ai-output" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Accountability for AI Output
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ethics-ownership-and-bias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ethics, Ownership, and Bias
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#key-takeaways" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key Takeaways
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Chapters
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/dmccreary/ai-for-mechanical-engineers/blob/main/docs/chapters/06-learning-with-ai-integrity/index.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="learning-with-ai-and-academic-integrity">Learning with AI and Academic Integrity<a class="headerlink" href="#learning-with-ai-and-academic-integrity" title="Permanent link">&para;</a></h1>
+<h2 id="summary">Summary<a class="headerlink" href="#summary" title="Permanent link">&para;</a></h2>
+<p>This chapter shows how to use AI as a tutor without letting it do the thinking: attempt first, use hints, explain back, test yourself, and know when not to use AI. It also sets the course rules for academic integrity, disclosure, citation, and accountability for what a student submits.</p>
+<h2 id="concepts-covered">Concepts Covered<a class="headerlink" href="#concepts-covered" title="Permanent link">&para;</a></h2>
+<p>This chapter covers the following 20 concepts from the learning graph:</p>
+<table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Concept Impact Score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Learning with AI</td>
+<td>21</td>
+</tr>
+<tr>
+<td>Productive Struggle</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Cognitive Offloading</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Explain-Back Technique</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Academic Integrity</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Attempt-First Rule</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Analogy Request</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Misconception Diagnosis</td>
+<td>1</td>
+</tr>
+<tr>
+<td>When Not to Use AI</td>
+<td>1</td>
+</tr>
+<tr>
+<td>AI Use Disclosure</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Course AI Policy</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Socratic Tutoring Prompt</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Hint Ladder</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Analogy Breakdown</td>
+<td>1</td>
+</tr>
+<tr>
+<td>AI-Generated Practice Problems</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Accountability for AI Output</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Retrieval Practice</td>
+<td>3</td>
+</tr>
+<tr>
+<td>AI Citation</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Unaided Competence Check</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Study Plan with AI</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<h2 id="prerequisites">Prerequisites<a class="headerlink" href="#prerequisites" title="Permanent link">&para;</a></h2>
+<p>This chapter builds on concepts from:</p>
+<ul>
+<li><a href="../01-engineering-units-estimation/">Chapter 1: Engineering, Units, and Estimation</a></li>
+<li><a href="../02-how-ai-assistants-work/">Chapter 2: How AI Assistants Work and Where They Fail</a></li>
+<li><a href="../03-framing-problems-prompts/">Chapter 3: Framing Engineering Problems and Writing Prompts</a></li>
+<li><a href="../04-context-privacy-iteration/">Chapter 4: Context, Privacy, and Prompt Iteration</a></li>
+<li><a href="../05-verifying-ai-output/">Chapter 5: Verifying AI Output</a></li>
+</ul>
+<div class="admonition mascot-welcome">
+<p class="admonition-title">Keep Your Own Calipers Sharp</p>
+<p><img alt="Gage waving welcome" class="mascot-admonition-img" src="../../img/mascot/welcome.png" />
+A pair of calipers that measured by itself would be useless the day the battery died, and an assistant that does your thinking is the same kind of tool. This chapter shows you how to use one so you come out stronger, and how to be honest about the help so people trust your work. You will leave with a tutoring prompt, a hint ladder, an AI use log, and a weekly check that you can still do the work alone. Trust, then measure!</p>
+</div>
+<p>Chapter 5 taught you to doubt the assistant's answer. This chapter turns the doubt toward a harder target, which is you. An assistant can give you a correct answer in seconds, and that is exactly the danger: a correct answer you did not produce teaches you nothing, and the exam, the interview, and the job site will not have the assistant in the room.</p>
+<p>There is a second question as well. When you hand in work, the reader assumes it shows what you can do. If an assistant did part of it, the reader needs to know which part, or the work says something false about you. The first half of the chapter is about learning, and the second half is about honesty. They are one subject, because both ask whether your work is really yours and really understood.</p>
+<p>The chapter has four parts. The first explains the difference between learning with an assistant and being carried by one. The second gives you tutoring techniques that keep you thinking. The third gives you study habits that show whether it worked. The fourth sets this course's rules for disclosure, citation, and accountability.</p>
+<h2 id="learning-with-ai">Learning with AI<a class="headerlink" href="#learning-with-ai" title="Permanent link">&para;</a></h2>
+<p><strong>Learning with AI</strong> means using an assistant in ways that raise what you can do on your own. The test is not whether the answer on the screen is right. The test is what you can do tomorrow with the assistant closed.</p>
+<p>This gives two kinds of use, and the same chat window can host both. <strong>Tutor use</strong> is any use in which you stay the one who thinks: the assistant asks questions, gives hints, explains an idea, quizzes you, or finds a mistake in work you wrote. <strong>Answer-machine use</strong> is any use in which the assistant produces the work you were supposed to produce, and you copy it. Nothing about the text tells you which kind you are doing. What differs is who did the thinking.</p>
+<p><strong>Worked example.</strong> Two students get the same task: find the torque about the shoulder axis from a 40 g marker held 250 mm from the axis. The outcomes below are illustrative.</p>
+<p><strong>Step 1: Student A uses the assistant as an answer machine.</strong> A types the task and copies the reply, "0.0981 N·m." The number is right, because <span class="arithmatex">\( 0.040 \times 9.81 \times 0.250 = 0.0981 \)</span> N·m.</p>
+<p><strong>Step 2: Student B uses it as a tutor.</strong> B first writes an estimate, <span class="arithmatex">\( 0.04 \times 10 \times 0.25 = 0.10 \)</span> N·m, then asks the assistant to find the first wrong step in a written setup. B's answer, 0.0981 N·m, is within 2% of the estimate.</p>
+<p><strong>Step 3: Run the test that counts.</strong> The next day, with no assistant, both get a new task: a 30 g marker at 300 mm. The answer is <span class="arithmatex">\( 0.030 \times 9.81 \times 0.300 = 0.0883 \)</span> N·m. Student A cannot start. Student B writes an estimate of 0.09 N·m and then 0.0883 N·m.</p>
+<p><strong>Step 4: Judge.</strong> On day one the two students had the same correct number. On day two only one of them owned the skill. Learning is measured by the unaided result, so the rest of this chapter is a set of ways to make that result better.</p>
+<h3 id="cognitive-offloading">Cognitive Offloading<a class="headerlink" href="#cognitive-offloading" title="Permanent link">&para;</a></h3>
+<p><strong>Cognitive offloading</strong> is handing a mental task to an outside tool so that you do not have to do it in your head. A notebook offloads memory, a calculator offloads arithmetic, and an assistant can offload almost anything. Offloading is not bad in itself, because engineers offload arithmetic and look-ups every day. It becomes a problem when the task you hand off is the skill you are here to build, or when you hand off something you could not check.</p>
+<p>A short ledger makes the decision concrete.</p>
+<p><strong>Worked example.</strong> For one week, a student lists four tasks they might hand to an assistant.</p>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Skill it trains</th>
+<th>Can I do it unaided now?</th>
+<th>Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Multiply <span class="arithmatex">\( 0.040 \times 9.81 \times 0.250 \)</span></td>
+<td>Arithmetic</td>
+<td>Yes, and I can estimate 0.10 first</td>
+<td>Offload to a calculator, keep the estimate</td>
+</tr>
+<tr>
+<td>Choose "torque = force × perpendicular distance" for a new problem</td>
+<td>Setting up the physics</td>
+<td>Not yet</td>
+<td>Keep it. Attempt first, then ask</td>
+</tr>
+<tr>
+<td>Convert 3,600 rpm to rad/s</td>
+<td>The conversion chain from Chapter 1</td>
+<td>Mostly</td>
+<td>Do it by hand this week, then offload</td>
+</tr>
+<tr>
+<td>Write the conclusion of a lab report</td>
+<td>Explaining results</td>
+<td>No</td>
+<td>Keep it. Ask the assistant to critique the draft</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Step 1: Check the one row you can verify.</strong> Converting by hand, <span class="arithmatex">\( 3600\ \text{rev/min} \div 60 = 60\ \text{rev/s} \)</span>, and <span class="arithmatex">\( 60 \times 2\pi = 377 \)</span> rad/s. If the assistant says anything else, you will notice.</p>
+<p><strong>Step 2: Apply the rule.</strong> Offload a task only when you can do it yourself and can tell when the tool gets it wrong. The first and third rows meet that rule or nearly do. The second and fourth do not, so they stay with you.</p>
+<div class="admonition mascot-thinking">
+<p class="admonition-title">Offloading Is a Loan</p>
+<p><img alt="Gage thinking" class="mascot-admonition-img" src="../../img/mascot/thinking.png" />
+Every skill you hand off before you own it is borrowed against a day with no assistant, such as an exam or a field visit with no signal. The Unaided Competence Check later in this chapter is how you read your balance.</p>
+</div>
+<h3 id="productive-struggle">Productive Struggle<a class="headerlink" href="#productive-struggle" title="Permanent link">&para;</a></h3>
+<p><strong>Productive struggle</strong> is effortful work on a problem that sits just beyond what you can do easily, while you can still say what you have tried and what blocks you. It builds skill because the effort of finding the next step is the practice. Struggle stops being productive when you cannot say what the question means or when you repeat the same failed step. That second kind is plain frustration, and it calls for help.</p>
+<p>Two questions separate them. Can I state what I tried? Can I state what blocks me? Two yeses mean you are probably learning.</p>
+<p><strong>Worked example.</strong> Two students work on the same problem: the torque of a uniform 60 g link, 300 mm long, about its shoulder end.</p>
+<p><strong>Step 1: Student X estimates first.</strong> The weight acts at the midpoint, 0.150 m out, so <span class="arithmatex">\( 0.06 \times 10 \times 0.15 = 0.09 \)</span> N·m.</p>
+<p><strong>Step 2: X computes and gets a surprise.</strong> X multiplies <span class="arithmatex">\( 60 \times 9.81 \times 0.150 \)</span> and gets 88.3. That is a thousand times the estimate, so something is wrong.</p>
+<p><strong>Step 3: X answers the two questions.</strong> "I tried the formula with grams. I am stuck on why 88.3 is so far from 0.09." Both answers are specific, so this is productive. A few more minutes reveal the slip: the mass must be in kilograms. <span class="arithmatex">\( 0.060 \times 9.81 \times 0.150 = 0.0883 \)</span> N·m, within 2% of the estimate.</p>
+<p><strong>Step 4: Student Y is stuck differently.</strong> Y says, "I do not know what perpendicular distance means." Y cannot say what was tried, and ten more minutes of staring will not supply a missing definition. The right move is an explanation, which is the subject of the tutoring section below.</p>
+<div class="admonition mascot-encourage">
+<p class="admonition-title">Stuck Is Not Failing</p>
+<p><img alt="Gage encouraging" class="mascot-admonition-img" src="../../img/mascot/encouraging.png" />
+Ten minutes of feeling stuck is normal, and it is the same feeling you had before your first Fermi estimate finally clicked. Set a timer for ten minutes, and when it rings write one line, "I tried ___ and I am stuck on ___," before you ask for any help.</p>
+</div>
+<h3 id="attempt-first-rule">Attempt-First Rule<a class="headerlink" href="#attempt-first-rule" title="Permanent link">&para;</a></h3>
+<p>The <strong>attempt-first rule</strong> says that you make your own attempt before you ask an assistant for help, and you show that attempt in your prompt. An attempt has up to three parts. The first is a prediction with a number and a tolerance, which <a href="../05-verifying-ai-output/#prediction-before-asking">Chapter 5</a> called prediction before asking. The second is your setup: the givens, the unknown, and the equation you chose, in the form <a href="../03-framing-problems-prompts/#givens-and-unknowns">Chapter 3</a> taught. The third is your steps, even if they are wrong.</p>
+<p>The rule helps in three ways. It gives the assistant something specific to respond to, so the reply is about your gap and not about the average student's gap. It stops anchoring, because your estimate is on paper before you see the reply. And it shows you where you stand, since a blank attempt is itself information. The one exception is a topic you have never met. If you cannot write even a setup, read the section or ask for a plain explanation first, and then attempt.</p>
+<p><strong>Worked example.</strong> A 70 g pod sits 140 mm from the shoulder axis, and you want the torque of its weight.</p>
+<p><strong>Step 1: Make the attempt.</strong> You write <span class="arithmatex">\( W = 0.07 \times 10 = 0.7 \)</span> N and then "torque = 0.7 × 140 = 98." The 98 has no unit, and a unit slip is hiding in it.</p>
+<p><strong>Step 2: Show it.</strong> Your prompt says, "Here is my attempt: 0.7 N times 140 gives 98. Is it right? Point out the first problem and do not solve the whole thing." This is not the one-word request "Torque of a 70 g pod at 140 mm."</p>
+<p><strong>Step 3: Read the targeted reply.</strong> The assistant can say, "Your force and method are right. The 98 is in N·mm, because you multiplied newtons by millimeters. Convert to N·m." That fixes the slip you made and nothing else.</p>
+<p><strong>Step 4: Check.</strong> The exact value is <span class="arithmatex">\( 0.070 \times 9.81 \times 0.140 = 0.0961 \)</span> N·m, and your 0.098 N·m is within 2%. Without the attempt, the assistant would have returned "0.0961 N·m," and you would never have learned that you drop units when you multiply by millimeters.</p>
+<h2 id="tutoring-techniques">Tutoring Techniques<a class="headerlink" href="#tutoring-techniques" title="Permanent link">&para;</a></h2>
+<p>The attempt-first rule says when to ask. The techniques in this part say how to ask so that you do the thinking.</p>
+<h3 id="socratic-tutoring-prompt">Socratic Tutoring Prompt<a class="headerlink" href="#socratic-tutoring-prompt" title="Permanent link">&para;</a></h3>
+<p>A <strong>Socratic tutoring prompt</strong> tells the assistant to teach by asking questions instead of giving the answer. Put the rule in the first message, because an assistant's default is to answer.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Act as a tutor for a first-year mechanical engineering student.
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>Topic: [for example, torque on a shoulder joint].
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>Board, if this involves a Pico: [Pico or Pico 2 W].
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>Do not give me the final answer or a full solution.
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>Ask me one question at a time. Start by asking what I have already tried.
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>If my answer is wrong, do not fix it. Ask a question that helps me see the problem.
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>When I reach an answer, ask me to check it with units and a limiting case.
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>My attempt so far: [paste your attempt].
+</span></code></pre></div>
+<p>Assistants drift. After several turns one may start giving answers anyway. When that happens, restate the rule in one line, "Remember: questions only, no answers," or start a fresh conversation as Chapter 4 described. A Socratic prompt also needs your honest answers. If you reply "I do not know" to every question, you have turned a tutor back into an answer machine, slowly.</p>
+<div class="admonition mascot-tip">
+<p class="admonition-title">Make It a Template</p>
+<p><img alt="Gage giving a tip" class="mascot-admonition-img" src="../../img/mascot/tip.png" />
+Save this prompt in the <a href="../04-context-privacy-iteration/#prompt-template">prompt template</a> file from Chapter 4, with the topic and the board as the two slots you fill in each time. Then starting a tutoring session takes ten seconds, so you will actually do it.</p>
+</div>
+<h3 id="hint-ladder">Hint Ladder<a class="headerlink" href="#hint-ladder" title="Permanent link">&para;</a></h3>
+<p>A <strong>hint ladder</strong> is an ordered set of hints that go from the faintest nudge to a nearly complete solution, and you climb one rung at a time. After each rung you try again before you ask for the next. The point is to give up the least help that gets you unstuck. Ask the assistant to act as the ladder, or write the rungs yourself in advance.</p>
+<table>
+<thead>
+<tr>
+<th>Rung</th>
+<th>What it gives you</th>
+<th>Example for the torque of a link's weight</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Name the idea</td>
+<td>The concept that applies</td>
+<td>"This is torque from a weight: force times perpendicular distance."</td>
+</tr>
+<tr>
+<td>2. Ask a guiding question</td>
+<td>A question that points at the gap</td>
+<td>"Where does a uniform link's weight act?"</td>
+</tr>
+<tr>
+<td>3. Give the setup</td>
+<td>Quantities and units, no numbers combined</td>
+<td>"Convert grams to kilograms, then multiply by 9.81 m/s²."</td>
+</tr>
+<tr>
+<td>4. Fill in blanks</td>
+<td>The equation with one blank</td>
+<td>"<span class="arithmatex">\( \tau = (0.040\ \text{kg})(9.81\ \text{m/s}^2)(\_\_\ \text{m}) \)</span>"</td>
+</tr>
+<tr>
+<td>5. Show a similar solved problem</td>
+<td>A full solution with other numbers</td>
+<td>"A 25 g link, 150 mm long: <span class="arithmatex">\( 0.025 \times 9.81 \times 0.075 = 0.0184 \)</span> N·m. Now do yours."</td>
+</tr>
+</tbody>
+</table>
+<p>Note the order. Rungs 1 and 2 ask you to think, rung 3 hands you the method, and rungs 4 and 5 hand you nearly everything. Record the highest rung you needed, because that is a measure of what to practice. If you always need rung 5 on a topic, rung 5 is not helping you learn it. Go back to an explanation and try again tomorrow.</p>
+<p>The simulation below lets you climb the ladder on two torque problems.</p>
+<h4 id="diagram-hint-ladder-climber">Diagram: Hint Ladder Climber<a class="headerlink" href="#diagram-hint-ladder-climber" title="Permanent link">&para;</a></h4>
+<details>
+<summary>Hint Ladder Climber</summary>
+<p>Type: microsim
+<strong>sim-id:</strong> hint-ladder-climber<br/>
+<strong>Library:</strong> p5.js<br/>
+<strong>Status:</strong> Specified<br/>
+<strong>Bloom Level:</strong> Apply<br/>
+<strong>Bloom Verb:</strong> use<br/>
+<strong>Learning Objective:</strong> The learner will use a five-rung hint ladder, one rung at a time, to reach a correct torque within 0.0005 N·m on two problems, after first committing an unaided attempt.</p>
+<p><strong>Prerequisites:</strong> torque, uniform link, hint ladder, attempt-first rule, productive struggle (defined in this chapter above this block or in Chapters 1 and 5).</p>
+<p><strong>Evidence of Mastery:</strong> For each of two problems, the learner types an unaided first attempt before any hint is available. The attempt is correct when it is within ±0.0005 N·m of the model answer. If it is not, the learner requests rungs in order and re-answers after each. Each submitted answer is evidence. Reading a rung without answering is exploration. Mastery is a correct answer on both problems at rung 3 or lower.</p>
+<p><strong>Misconceptions:</strong> (1) The link's weight acts at its far end, which doubles the torque. (2) A mass in grams can be used directly in <span class="arithmatex">\( m g \)</span>. (3) Force alone is a torque. (4) Asking for the most help first is the efficient way to learn.</p>
+<p><strong>Instructional Rationale:</strong> Apply-level practice needs the learner to carry out the procedure, not watch it. Withholding the hints until after a committed attempt makes the learner do the retrieval and setup, and the rungs add only the help that the wrong answer calls for.</p>
+<p><strong>Content:</strong></p>
+<p>Problem A: A uniform link has a mass of 40 g and a length of 200 mm. Find the torque of its weight about the shoulder end, in N·m. Model answer: 0.0392 N·m, from <span class="arithmatex">\( 0.040 \times 9.81 \times 0.100 \)</span>.</p>
+<p>Problem B: A uniform link has a mass of 30 g and a length of 240 mm. Find the torque of its weight about the shoulder end, in N·m. Model answer: 0.0353 N·m, from <span class="arithmatex">\( 0.030 \times 9.81 \times 0.120 \)</span>.</p>
+<p>Rungs for Problem A:</p>
+<table>
+<thead>
+<tr>
+<th>Rung</th>
+<th>Text shown</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>This is torque from a weight: force times perpendicular distance.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Where does the weight of a uniform link act, and how far is that point from the shoulder?</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Convert 40 g to kilograms, multiply by 9.81 m/s² to get the force, then multiply by the distance in meters.</td>
+</tr>
+<tr>
+<td>4</td>
+<td><span class="arithmatex">\( \tau = (0.040\ \text{kg})(9.81\ \text{m/s}^2)(\_\_\ \text{m}) \)</span></td>
+</tr>
+<tr>
+<td>5</td>
+<td>A solved example: a 25 g link, 150 mm long, gives <span class="arithmatex">\( 0.025 \times 9.81 \times 0.075 = 0.0184 \)</span> N·m. Repeat with your numbers.</td>
+</tr>
+</tbody>
+</table>
+<p>Rungs for Problem B:</p>
+<table>
+<thead>
+<tr>
+<th>Rung</th>
+<th>Text shown</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>This is torque from a weight: force times perpendicular distance.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Where does the weight of a uniform link act, and how far is that point from the shoulder?</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Convert 30 g to kilograms, multiply by 9.81 m/s² to get the force, then multiply by the distance in meters.</td>
+</tr>
+<tr>
+<td>4</td>
+<td><span class="arithmatex">\( \tau = (0.030\ \text{kg})(9.81\ \text{m/s}^2)(\_\_\ \text{m}) \)</span></td>
+</tr>
+<tr>
+<td>5</td>
+<td>A solved example: a 50 g link, 100 mm long, gives <span class="arithmatex">\( 0.050 \times 9.81 \times 0.050 = 0.0245 \)</span> N·m. Repeat with your numbers.</td>
+</tr>
+</tbody>
+</table>
+<p>Known wrong answers and their feedback (a wrong answer matches when it is within 1% of the listed value):</p>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Wrong answer</th>
+<th>Cause</th>
+<th>Feedback shown</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>0.0785 N·m</td>
+<td>Used the full 0.200 m length</td>
+<td>The weight of a uniform link acts at its midpoint, 0.100 m out, not at the end.</td>
+</tr>
+<tr>
+<td>A</td>
+<td>39.2</td>
+<td>Used grams in <span class="arithmatex">\( m g \)</span></td>
+<td>The mass must be in kilograms. 40 g is 0.040 kg.</td>
+</tr>
+<tr>
+<td>A</td>
+<td>0.392</td>
+<td>Left out the distance</td>
+<td>0.392 N is a force. A torque is that force times a distance.</td>
+</tr>
+<tr>
+<td>B</td>
+<td>0.0706 N·m</td>
+<td>Used the full 0.240 m length</td>
+<td>The weight of a uniform link acts at its midpoint, 0.120 m out, not at the end.</td>
+</tr>
+<tr>
+<td>B</td>
+<td>35.3</td>
+<td>Used grams in <span class="arithmatex">\( m g \)</span></td>
+<td>The mass must be in kilograms. 30 g is 0.030 kg.</td>
+</tr>
+<tr>
+<td>B</td>
+<td>0.294</td>
+<td>Left out the distance</td>
+<td>0.294 N is a force. A torque is that force times a distance.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Provenance:</strong> Both problems and all numbers are invented for this chapter and are labeled illustrative in the sim. The rung texts follow the table in the chapter section "Hint Ladder". The value <span class="arithmatex">\( g = 9.81 \)</span> m/s² is the standard value used throughout the book.</p>
+<p><strong>Rules:</strong> The model answer is <span class="arithmatex">\( m g (L/2) \)</span> with <span class="arithmatex">\( m \)</span> in kilograms, <span class="arithmatex">\( L \)</span> in meters, and <span class="arithmatex">\( g = 9.81 \)</span> m/s², rounded to four decimal places. An answer is correct when its absolute difference from the model answer is &lt;= 0.0005 N·m. The learner may request only the next unrevealed rung, so rungs cannot be skipped. Revealed rungs stay visible. The rung count for a problem is the highest rung revealed when the correct answer is submitted, and 0 if the unaided attempt is correct.</p>
+<p><strong>Learner Activity:</strong></p>
+<ol>
+<li>The learner reads Problem A and types an unaided attempt in N·m before any rung is available.</li>
+<li>If the attempt is correct, the sim records rung 0 and moves on. If it is not, the sim shows the feedback for a known wrong answer, or "Not within 0.0005 N·m. Request a hint" for any other value.</li>
+<li>The learner requests rung 1, reads it, and types a new answer. This repeats up to rung 5. After a wrong answer at rung 5, the sim shows the full worked solution and records rung 5 as missed.</li>
+<li>The same sequence runs for Problem B.</li>
+<li>The sim then shows the rung count for each problem and the sentence "Fewer rungs mean more of the thinking was yours."</li>
+</ol>
+<p><strong>Feedback:</strong> Two problems, fixed order, unlimited answers per rung but only forward rung movement. Correct: "Correct: <span class="arithmatex">\( \tau \)</span> = <model answer> N·m, reached at rung <n>." Incorrect: the matching row of the feedback table, otherwise the generic message. At the end the sim reports rung counts only, and mastery is stated as met when both counts are &lt;= 3.</p>
+<p><strong>Starting State:</strong> Problem A is shown with an empty answer box and no rungs. The question on screen is "What can you do before asking for any help?"</p>
+<p><strong>Chapter Anchors:</strong> The chapter's hint ladder has five rungs named name the idea, ask a guiding question, give the setup, fill in blanks, and show a similar solved problem. The chapter's table uses the 40 g link and the 25 g solved example with the value 0.0184 N·m.</p>
+</details>
+<h3 id="explain-back-technique">Explain-Back Technique<a class="headerlink" href="#explain-back-technique" title="Permanent link">&para;</a></h3>
+<p>The <strong>explain-back technique</strong> is explaining an idea in your own words, from memory, after the assistant has explained it. Close the chat. Say or write the explanation in three or four sentences as if teaching a classmate, then compare it with the assistant's version, or paste it into the chat and ask what is missing or wrong. A good test is whether you can redo the explanation with different numbers. If you can read the assistant's paragraph and agree with it but cannot restate it, you recognized the idea and did not learn it.</p>
+<h3 id="analogy-request">Analogy Request<a class="headerlink" href="#analogy-request" title="Permanent link">&para;</a></h3>
+<p>An <strong>analogy request</strong> asks the assistant to explain a new idea by comparing it with something you already know. "Explain torque with an analogy from a wrench" often works, and you can name a familiar world such as cooking, bicycles, or plumbing. An analogy is a bridge and not the destination, so after crossing it, restate the idea in plain engineering terms.</p>
+<h3 id="analogy-breakdown">Analogy Breakdown<a class="headerlink" href="#analogy-breakdown" title="Permanent link">&para;</a></h3>
+<p>An <strong>analogy breakdown</strong> is the point where an analogy stops matching the real thing. Every analogy has one, and an unexamined analogy can leave you with a wrong rule. Ask the assistant directly: "Where does the wrench analogy fail for a robot arm?" A good answer is that a wrench's handle is usually at a fixed angle, while an arm's weight torque changes as the arm lifts, because the perpendicular distance shrinks as the cosine of the angle from horizontal. Check any breakdown it names against Chapter 1 or a handbook, since an assistant can invent a flaw as easily as it can invent a fact.</p>
+<h3 id="misconception-diagnosis">Misconception Diagnosis<a class="headerlink" href="#misconception-diagnosis" title="Permanent link">&para;</a></h3>
+<p>A <strong>misconception diagnosis</strong> is asking the assistant to look for errors in your own explanation of an idea. State your understanding in your own words, then ask it to list anything wrong, missing, or oversimplified, even if small. Then test the corrections against a source instead of just accepting them. For example, you might write, "A longer link needs a stronger servo only because the link weighs more." The useful correction is that a longer link also puts its weight farther from the joint. For a uniform link whose mass grows in proportion to its length, the weight torque <span class="arithmatex">\( mgL/2 \)</span> grows as the square of the length, so doubling the length quadruples it.</p>
+<div class="admonition mascot-warning">
+<p class="admonition-title">The Agreeable Assistant</p>
+<p><img alt="Gage warning" class="mascot-admonition-img" src="../../img/mascot/warning.png" />
+An assistant tends to agree with a confident explanation, so "Is this right?" may return "Yes" even when the idea is flawed, as <a href="../04-context-privacy-iteration/#leading-question-bias">leading question bias</a> showed. Ask "What is wrong or missing here?" instead, and confirm any correction with a hand calculation or a source.</p>
+</div>
+<h3 id="ai-generated-practice-problems">AI-Generated Practice Problems<a class="headerlink" href="#ai-generated-practice-problems" title="Permanent link">&para;</a></h3>
+<p><strong>AI-generated practice problems</strong> are exercises, with or without solutions, that you ask an assistant to write so you can practice a skill. They are a strong use of an assistant, because you can ask for as many as you like at the level you need. They also carry a risk, because the problem or the answer key can be wrong. A wrong key is not only a hazard. It is a chance to practice the checks from Chapter 5.</p>
+<p>Ask for the problems first and the key later: "Write four practice problems on torque from weights, with givens and units, at first-year level. Do not include answers." Solve them. Only then ask for the key, and compare.</p>
+<p><strong>Worked example.</strong> The assistant writes problem 3: "A 150 g gripper sits 0.12 m from the pivot. Find the torque of its weight about the pivot." After you solve all four, the key says problem 3 is 1.77 N·m.</p>
+<p><strong>Step 1: Solve before you look.</strong> Your estimate is <span class="arithmatex">\( 0.15 \times 10 \times 0.12 = 0.18 \)</span> N·m. The exact value is <span class="arithmatex">\( 0.150 \times 9.81 \times 0.12 = 0.177 \)</span> N·m.</p>
+<p><strong>Step 2: Compare.</strong> The key's 1.77 N·m is ten times your value.</p>
+<p><strong>Step 3: Decide who is wrong.</strong> A 150 g gripper at 0.12 m cannot produce a torque of 1.77 N·m, because that would need about 1.5 kg. The key is wrong, and your estimate shows it.</p>
+<p><strong>Step 4: Check the problem itself.</strong> It gives the mass, the distance, and the pivot, and it asks for one quantity with a unit, so the problem is fine. Record the bad key in your log and keep the problem.</p>
+<h2 id="study-habits-that-keep-you-independent">Study Habits That Keep You Independent<a class="headerlink" href="#study-habits-that-keep-you-independent" title="Permanent link">&para;</a></h2>
+<p>Tutoring techniques help while the assistant is open. The habits in this part show whether anything stayed with you after you closed it.</p>
+<h3 id="retrieval-practice">Retrieval Practice<a class="headerlink" href="#retrieval-practice" title="Permanent link">&para;</a></h3>
+<p><strong>Retrieval practice</strong> is recalling something from memory, with no notes and no assistant, and then checking what you got. Many studies of learning find that trying to recall strengthens memory more than rereading does, and the effort of recalling is what does the work. Spread the attempts over days instead of cramming them into one evening.</p>
+<p><strong>Worked example.</strong> Chapter 5's verification checklist has ten steps. Here is one student's cycle, with illustrative scores.</p>
+<p><strong>Step 1: Recall cold.</strong> With the book closed, the student writes down all the steps they can. They list six: predict, split the claims, unit check, magnitude check, independent method, and decide and record. Score: 6 of 10, or 60%.</p>
+<p><strong>Step 2: Check and mark the misses.</strong> The four missed steps are self-consistency, formula tests, assumption list, and source lookup.</p>
+<p><strong>Step 3: Study only the misses.</strong> Five minutes on those four, not the whole chapter.</p>
+<p><strong>Step 4: Repeat after a gap.</strong> Two days later, closed book again. The student recalls nine of ten, or 90%.</p>
+<p>An assistant can run the quiz, which is tutor use: "Ask me for the ten steps of the verification checklist one at a time, and do not reveal any until I have answered." Check its list against <a href="../05-verifying-ai-output/#verification-checklist">the chapter</a>, since the assistant can drop or reorder steps.</p>
+<h3 id="unaided-competence-check">Unaided Competence Check<a class="headerlink" href="#unaided-competence-check" title="Permanent link">&para;</a></h3>
+<p>An <strong>unaided competence check</strong> is a short, timed test of a skill you have been using the assistant for, taken with no assistant, no notes, and no search. It is the measurement that this chapter keeps asking for. A workable version is fifteen minutes a week: three problems of kinds you have been practicing with help. Score each one as correct, wrong with a good estimate, or blank. Two or more blanks mean the skill is being carried by the assistant. Go back to a tutoring technique, attempt first, and test again next week. Your instructor's quizzes and exams may well be unaided, so this check also shows how ready you are for them.</p>
+<h3 id="when-not-to-use-ai">When Not to Use AI<a class="headerlink" href="#when-not-to-use-ai" title="Permanent link">&para;</a></h3>
+<p><strong>When not to use AI</strong> is the list of situations where the right choice is to work without an assistant. They are:</p>
+<ul>
+<li>The rules of the assignment, quiz, or exam say no AI.</li>
+<li>You are making a first attempt at a new skill, as the attempt-first rule requires.</li>
+<li>You could not check the answer, because you have no estimate, no data sheet, and no test.</li>
+<li>The task is a safety decision about hardware, such as whether the supply label matches the arm or whether the emergency stop works. You must read the labels and test the stop yourself, because the assistant cannot see your bench.</li>
+<li>The content is private or restricted, as <a href="../04-context-privacy-iteration/#data-privacy">Chapter 4</a> described, such as an exam question your instructor marked not to share.</li>
+</ul>
+<h3 id="study-plan-with-ai">Study Plan with AI<a class="headerlink" href="#study-plan-with-ai" title="Permanent link">&para;</a></h3>
+<p>A <strong>study plan with AI</strong> is a weekly schedule that gives the assistant a role in each block and also reserves time without it. You can ask an assistant to draft one: give it your available hours, your deadlines, and the topics, and ask for a plan that includes attempt-first practice, retrieval practice, and an unaided check. The plan is a claim, so check it. Do the hours add to the time you really have, and do the topics match your syllabus, which the assistant cannot see?</p>
+<table>
+<thead>
+<tr>
+<th>Block</th>
+<th>Hours per week</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Attempt-first problem practice, no assistant</td>
+<td>3.0</td>
+</tr>
+<tr>
+<td>Retrieval practice, no notes</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>Tutoring sessions with the assistant</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>Unaided competence check</td>
+<td>0.5</td>
+</tr>
+<tr>
+<td>AI use log and review</td>
+<td>0.5</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>6.0</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The first block is the largest. In this plan the assistant gets about one hour in six.</p>
+<h2 id="academic-integrity">Academic Integrity<a class="headerlink" href="#academic-integrity" title="Permanent link">&para;</a></h2>
+<p><strong>Academic integrity</strong> is honest representation of your work, your data, and your sources. The work you submit shows what you can do. The data you report was measured. Help you received is acknowledged. It matters more in engineering than in most subjects, because a report's reader may act on it. A falsified test record can put a part into service that should have been rejected, and engineering codes of ethics rest on being truthful.</p>
+<p>Four questions test any use of an assistant on graded work.</p>
+<ol>
+<li>Does the assignment allow AI for this purpose?</li>
+<li>Is the thinking the assignment is meant to assess still mine?</li>
+<li>Have I disclosed and cited the help?</li>
+<li>Is every number I report real, from a measurement or a stated source?</li>
+</ol>
+<p><strong>Worked example.</strong> Four students complete a pendulum lab. Apply the four questions to each.</p>
+<table>
+<thead>
+<tr>
+<th>Student</th>
+<th>What they did</th>
+<th>Q1 Allowed</th>
+<th>Q2 Still mine</th>
+<th>Q3 Disclosed</th>
+<th>Q4 Data real</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Asked the assistant to explain the period formula, solved the problem alone, logged and disclosed the use</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Fits the course rules</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Pasted the handout, submitted the reply, said nothing</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+<td>Not known</td>
+<td>Fails Q2 and Q3</td>
+</tr>
+<tr>
+<td>C</td>
+<td>The timing sensor failed, so the student had an assistant make up "realistic" readings, and disclosed it</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+<td>Fabrication, which fails Q4 even though it was disclosed</td>
+</tr>
+<tr>
+<td>D</td>
+<td>The assignment sheet said no AI, and the student used one only to check the final answer</td>
+<td>No</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
+<td>Fails Q1, though the use was small</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Step 1: Notice what disclosure cannot fix.</strong> Student C was honest about the assistant and dishonest about the data. Disclosure covers help, and it does not turn invented measurements into real ones.</p>
+<p><strong>Step 2: Find the honest option for C.</strong> Report the sensor failure, use any data that was really recorded, say what was lost, and explain what the failure does to the conclusion. A report with an honest gap is far better engineering than one without gaps.</p>
+<p><strong>Step 3: Note D's size.</strong> The use was small and the rule still applied. Where the assignment says no AI, the answer to Q1 decides the matter.</p>
+<p>The simulation below mixes cases from the whole chapter, including good tutor use, answer-machine use, and the situations where no assistant belongs, and asks you to sort them.</p>
+<h4 id="diagram-learning-use-sorter">Diagram: Learning Use Sorter<a class="headerlink" href="#diagram-learning-use-sorter" title="Permanent link">&para;</a></h4>
+<details>
+<summary>Learning Use Sorter</summary>
+<p>Type: microsim
+<strong>sim-id:</strong> learning-use-sorter<br/>
+<strong>Library:</strong> p5.js<br/>
+<strong>Status:</strong> Specified<br/>
+<strong>Bloom Level:</strong> Evaluate<br/>
+<strong>Bloom Verb:</strong> judge<br/>
+<strong>Learning Objective:</strong> The learner will judge whether each of 12 described uses of an AI assistant is tutor use, answer-machine use, or a case for working without AI, with at least 10 of 12 correct on the first placement.</p>
+<p><strong>Prerequisites:</strong> tutor use, answer-machine use, cognitive offloading, attempt-first rule, when not to use AI, academic integrity (all defined in the chapter above this block).</p>
+<p><strong>Evidence of Mastery:</strong> The learner places each of the 12 items into one of three bins and then presses Check. A placement is correct when it matches the answer table in Content. Mastery is at least 10 of 12 correct on the first Check. Moving items between bins before Check and reading a reason after Check are exploration. Only the first Check counts as evidence.</p>
+<p><strong>Misconceptions:</strong> (1) Any use of an assistant is cheating. (2) Using an assistant only to check finished work is always acceptable. (3) A use that helps me finish faster is a learning use. (4) Disclosing a use makes any use acceptable.</p>
+<p><strong>Instructional Rationale:</strong> Judging requires applying criteria to cases. All twelve items mention an assistant, so the learner cannot sort by surface features and must apply the three criteria: who does the thinking, whether the answer can be checked, and whether the rules allow it.</p>
+<p><strong>Content:</strong></p>
+<p>The three bins are Tutor use, Answer-machine use, and Work without AI. The twelve items, in the answer table:</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Item shown to the learner</th>
+<th>Correct bin</th>
+<th>Why (shown as feedback)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>I wrote my own torque estimate and setup, then asked the assistant to point out the first step that looks wrong.</td>
+<td>Tutor use</td>
+<td>The learner made an attempt first and the assistant responds to it.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>I pasted the whole lab handout and asked for the finished report.</td>
+<td>Answer-machine use</td>
+<td>The assistant produced the work the learner was supposed to produce.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>I asked the assistant to quiz me on the ten verification steps and not reveal any answer until I replied.</td>
+<td>Tutor use</td>
+<td>This is retrieval practice, and the learner does the recall.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>During a quiz whose rules say no AI, I opened an assistant on my phone.</td>
+<td>Work without AI</td>
+<td>The rules of the quiz forbid it, so the right choice is to work unaided.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>I asked the assistant to write the MicroPython that reads my sensor and submitted it without running it.</td>
+<td>Answer-machine use</td>
+<td>The learner neither did nor checked the work.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>I asked the assistant for a second analogy for torque, then asked where the analogy fails.</td>
+<td>Tutor use</td>
+<td>An analogy request followed by an analogy breakdown keeps the learner thinking.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>I am starting the first practice problem on a new topic and have tried nothing yet.</td>
+<td>Work without AI</td>
+<td>The attempt-first rule says the first attempt is made without help.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>I asked for five practice problems with no answers, solved them, and then asked for the key.</td>
+<td>Tutor use</td>
+<td>The learner solved first and used the key to check.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>My sensor failed, so I asked the assistant to produce realistic readings for my lab table.</td>
+<td>Answer-machine use</td>
+<td>Invented readings are fabricated data, which breaks academic integrity even if disclosed.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Before powering the full arm, I asked the assistant to tell me it is safe to switch on.</td>
+<td>Work without AI</td>
+<td>The assistant cannot read the supply label or test the emergency stop on the bench.</td>
+</tr>
+<tr>
+<td>11</td>
+<td>I asked the assistant to explain the data sheet's stall torque table, then checked each row against the PDF.</td>
+<td>Tutor use</td>
+<td>The assistant explains and the learner checks against the primary source.</td>
+</tr>
+<tr>
+<td>12</td>
+<td>I wanted worked answers to a question my instructor marked as not to be shared, so I considered pasting it.</td>
+<td>Work without AI</td>
+<td>Restricted course material must not be pasted into an assistant.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Provenance:</strong> All twelve items are written for this chapter and are labeled illustrative in the sim. The criteria come from the chapter sections "Learning with AI", "Attempt-First Rule", "When Not to Use AI", and "Academic Integrity".</p>
+<p><strong>Rules:</strong> The 12 items are shown in a shuffled order each session. Check is available only when all 12 are placed. The score is the number of correct placements. Mastery is met when the score on the first Check is &gt;= 10. An item may be moved between bins any number of times before Check, and not after.</p>
+<p><strong>Learner Activity:</strong></p>
+<ol>
+<li>The learner reads each item and places it into one of the three bins.</li>
+<li>When all items are placed, the learner presses Check.</li>
+<li>The sim marks each placement and shows the "Why" text for every incorrect one. The learner should notice that items 4, 7, 10, and 12 are cases where no assistant should be used at all.</li>
+<li>The learner may press Try Again to shuffle and sort again. Only the first Check is recorded as evidence.</li>
+</ol>
+<p><strong>Feedback:</strong> One attempt counts. After Check, correct items show a confirmation and incorrect items show the "Why" text and the correct bin. The score is displayed as "<n> of 12 correct", with the line "Mastery needs 10 of 12 on the first Check."</p>
+<p><strong>Starting State:</strong> Twelve unplaced items and three empty bins. The question on screen is "In each case, who is doing the thinking, and is an assistant allowed?"</p>
+<p><strong>Chapter Anchors:</strong> The chapter defines tutor use and answer-machine use in "Learning with AI" and lists five situations under "When Not to Use AI": no-AI rules, a first attempt, an unverifiable answer, a hardware safety decision, and private or restricted content.</p>
+</details>
+<h3 id="course-ai-policy">Course AI Policy<a class="headerlink" href="#course-ai-policy" title="Permanent link">&para;</a></h3>
+<p>A <strong>course AI policy</strong> is the written statement of what AI use is allowed in a course and on each assignment. It differs among courses and among assignments within one course, so you must read it and not assume. This course's rules are:</p>
+<ul>
+<li>You may use an AI assistant for learning and for tasks where an assignment allows it.</li>
+<li>You disclose AI assistance in what you submit, and you cite it.</li>
+<li>You keep an AI use log.</li>
+<li>You remain responsible for everything you submit.</li>
+<li>You never fabricate data or sources.</li>
+</ul>
+<p>Treat these as this course's rules, not as a universal standard. If your instructor's syllabus or an assignment sheet says something different, such as banning AI on one assignment or asking for another style of citation, follow your instructor's document. When you are unsure, ask before you submit, not after.</p>
+<h3 id="ai-use-disclosure">AI Use Disclosure<a class="headerlink" href="#ai-use-disclosure" title="Permanent link">&para;</a></h3>
+<p>An <strong>AI use disclosure</strong> is a statement, in the work you submit, of whether and how an assistant helped. It tells the reader what the work is. Two parts work together. The first is a short statement with the submission, such as "I used an AI assistant to explain the period formula and to find an error in my setup. I wrote the solution and ran the checks myself. See my AI use log, entries 4 and 5." The second is the <strong>AI use log</strong>, a dated record of each time you used an assistant for course work.</p>
+<p>A log entry has six parts:</p>
+<ol>
+<li><strong>Date.</strong></li>
+<li><strong>Assistant and version</strong>, as exactly as the tool shows it. For hardware questions, the prompt also names the board.</li>
+<li><strong>Request:</strong> what you asked, in specific terms.</li>
+<li><strong>Use:</strong> which part of the reply you used in your work.</li>
+<li><strong>Check:</strong> what you did to test it.</li>
+<li><strong>Decision:</strong> what you kept, changed, or rejected.</li>
+</ol>
+<p>The log is broader than the verification log from <a href="../05-verifying-ai-output/#verification-log">Chapter 5</a>, which records checks on individual claims. Your verification entries can live inside the AI use log. The 3D Printing Course's section on the <a href="https://dmccreary.github.io/3d-printing-course/chapters/03-engineering-design-process/#the-engineering-notebook">engineering notebook</a> shows the habit of dating entries and crossing out mistakes, and the same habit applies here.</p>
+<div class="admonition mascot-warning">
+<p class="admonition-title">Write It at the Time</p>
+<p><img alt="Gage warning" class="mascot-admonition-img" src="../../img/mascot/warning.png" />
+A log filled in a week later is a log of what you remember, and the check and decision fields are the first to go vague. Paste the request into the log right after you send it, and finish the entry before you close the chat.</p>
+</div>
+<p>The simulation below gives you eight entries and asks which part, if any, is missing.</p>
+<h4 id="diagram-ai-log-gap-finder">Diagram: AI Log Gap Finder<a class="headerlink" href="#diagram-ai-log-gap-finder" title="Permanent link">&para;</a></h4>
+<details>
+<summary>AI Log Gap Finder</summary>
+<p>Type: microsim
+<strong>sim-id:</strong> ai-log-gap-finder<br/>
+<strong>Library:</strong> p5.js<br/>
+<strong>Status:</strong> Specified<br/>
+<strong>Bloom Level:</strong> Analyze<br/>
+<strong>Bloom Verb:</strong> distinguish<br/>
+<strong>Learning Objective:</strong> The learner will distinguish, for each of 8 AI use log entries, whether the entry is complete or which one of its six required parts is missing or too vague to count, with at least 7 of 8 correct.</p>
+<p><strong>Prerequisites:</strong> AI use disclosure, AI use log and its six parts (date, assistant and version, request, use, check, decision), and verification log (all defined in this chapter above this block or in Chapter 5).</p>
+<p><strong>Evidence of Mastery:</strong> For each entry, the learner chooses one of seven options: Complete, or the name of the one missing or vague part. A choice is correct when it matches the answer table in Content. Mastery is at least 7 of 8 correct. Each committed choice is evidence. Reading the six-part list is exploration.</p>
+<p><strong>Misconceptions:</strong> (1) A field that has text in it is a complete field. (2) "Looks right to me" counts as a check. (3) Naming the chat tool without a version is enough. (4) Recording the request alone is a log.</p>
+<p><strong>Instructional Rationale:</strong> Analyze-level work asks the learner to separate parts of a whole and decide which one fails a criterion. Entries that look alike but fail in different places make the learner compare each field against what the field must contain.</p>
+<p><strong>Content:</strong></p>
+<p>The six parts: Date, Assistant and version, Request, Use, Check, Decision. A part counts as missing if it is absent or too vague to let someone repeat it. The seven answer options are Complete, Date, Assistant and version, Request, Use, Check, Decision. The eight entries, in the answer table:</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Entry shown to the learner</th>
+<th>Correct answer</th>
+<th>Why (shown as feedback)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Date: Oct 14. Assistant: A, version 4.2. Request: explain why a uniform link's weight acts at its midpoint. Use: the midpoint idea, not its wording. Check: recomputed 0.025 × 9.81 × 0.075 = 0.0184 N·m by hand. Decision: kept my own wording.</td>
+<td>Complete</td>
+<td>All six parts are present and specific.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Assistant: A, version 4.2. Request: quiz me on the verification checklist. Use: its ten questions. Check: scored my answers against Chapter 5. Decision: restudy the three I missed.</td>
+<td>Date</td>
+<td>There is no date, so the entry cannot be placed in time.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Date: Oct 15. Assistant: A, version 4.2. Request: suggest a unit check for my servo torque calculation. Use: its suggestion to carry units through. Check: looked right to me. Decision: kept the calculation.</td>
+<td>Check</td>
+<td>"Looked right to me" names no test that could have failed.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Date: Oct 16. Assistant: the chat assistant. Request: explain a torque analogy. Use: the wrench analogy. Check: asked where the analogy fails and compared the answer with Chapter 1. Decision: used the wrench analogy in my notes.</td>
+<td>Assistant and version</td>
+<td>"The chat assistant" does not say which assistant or which version.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Date: Oct 17. Assistant: A, version 4.2. Request: find the first wrong step in my arm torque solution. Check: redid the step by hand and got 0.0392 N·m. Decision: corrected step 2.</td>
+<td>Use</td>
+<td>The entry does not say which part of the reply was used in the work.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Date: Oct 18. Assistant: A, version 4.2. Request: draft five practice problems with no answers. Use: problems 1, 2, and 4. Check: solved each by hand, then compared with the key and found the key for problem 3 was ten times too large.</td>
+<td>Decision</td>
+<td>There is no statement of what was kept, changed, or rejected.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Date: Oct 19. Assistant: A, version 4.2. Request: help with the lab. Use: its outline. Check: compared the outline with the lab handout. Decision: rewrote the outline in my own words.</td>
+<td>Request</td>
+<td>"Help with the lab" is too vague to say what was asked.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Date: Oct 21. Assistant: A, version 4.2. Request: explain why my servo on a Pico 2 W jitters when it moves. Use: its advice to power the servo from a separate supply with a shared ground. Check: wired the separate supply with a shared ground and watched the servo for 60 seconds. Decision: kept the separate supply and rejected its advice to change the signal pin.</td>
+<td>Complete</td>
+<td>All six parts are present, specific, and the board is named.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Provenance:</strong> All entries are written for this chapter, are illustrative, and are labeled so in the sim. The six parts come from the chapter section "AI Use Disclosure". "Assistant A, version 4.2" is a placeholder and not a real product.</p>
+<p><strong>Rules:</strong> The 8 entries are shown in a fixed order. Each entry has exactly one correct answer from the seven options. A choice is committed when the learner presses Answer. Mastery is met when the number of correct answers is &gt;= 7.</p>
+<p><strong>Learner Activity:</strong></p>
+<ol>
+<li>The learner reads an entry and the six-part list.</li>
+<li>The learner chooses Complete or the single part that is missing or too vague, and presses Answer.</li>
+<li>The sim shows whether the choice was correct and the "Why" text.</li>
+<li>After the eighth entry the sim shows the score and the list of entries answered incorrectly with their reasons. The learner should notice that three entries have text in every field and still fail or pass on how specific it is.</li>
+</ol>
+<p><strong>Feedback:</strong> Eight entries, fixed order, one attempt each. After each answer the sim shows correct or incorrect, the correct answer, and the "Why" text. The final score is "<n> of 8 correct", with the line "Mastery needs 7 of 8."</p>
+<p><strong>Starting State:</strong> Entry 1 and the six-part list are shown, with the question "Could a classmate repeat what this student did?"</p>
+<p><strong>Chapter Anchors:</strong> The chapter names the six parts of a log entry as date, assistant and version, request, use, check, and decision, and states that the board is named in the prompt for hardware questions.</p>
+</details>
+<h3 id="ai-citation">AI Citation<a class="headerlink" href="#ai-citation" title="Permanent link">&para;</a></h3>
+<p>An <strong>AI citation</strong> is a credit, at the point where assistant output appears in your work, that says which assistant produced it and where to find the record. It differs from disclosure. Disclosure says how you used AI in the whole piece of work. A citation marks the specific passage, figure, or code that came from it.</p>
+<p>This course's pattern for a citation has five elements.</p>
+<table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Assistant and version</td>
+<td>Assistant A, version 4.2</td>
+</tr>
+<tr>
+<td>Date</td>
+<td>Oct 14</td>
+</tr>
+<tr>
+<td>What it produced</td>
+<td>A draft explanation of torque about a joint</td>
+</tr>
+<tr>
+<td>What you did to it</td>
+<td>Rewrote and checked by hand</td>
+</tr>
+<tr>
+<td>Where the record is</td>
+<td>AI use log, entry 7</td>
+</tr>
+</tbody>
+</table>
+<p>If your instructor requires a particular citation style, follow that style's current guidance for AI tools. Never cite an assistant as the source of a fact. Cite the data sheet, handbook, or paper where you verified the fact, because an assistant is not a source you can look up. For code, put the citation in a comment, as in the program below. Its first two lines are comments that Python ignores. The rest blinks the onboard LED on and off every half second, and it runs on both the original Pico and the Pico 2 W.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># Draft written with an AI assistant (Assistant A, version 4.2; AI use log entry 7).</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="c1"># I changed the delay to 0.5 s and ran it on a Pico 2 W.</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">machine</span><span class="w"> </span><span class="kn">import</span> <span class="n">Pin</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="n">led</span> <span class="o">=</span> <span class="n">Pin</span><span class="p">(</span><span class="s2">"LED"</span><span class="p">,</span> <span class="n">Pin</span><span class="o">.</span><span class="n">OUT</span><span class="p">)</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>    <span class="n">led</span><span class="o">.</span><span class="n">toggle</span><span class="p">()</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>    <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mf">0.5</span><span class="p">)</span>
+</span></code></pre></div>
+<h2 id="accountability-for-ai-output">Accountability for AI Output<a class="headerlink" href="#accountability-for-ai-output" title="Permanent link">&para;</a></h2>
+<p><strong>Accountability for AI output</strong> means you, and not the tool, are answerable for everything you submit, sign, or build, including the parts an assistant wrote. <a href="../01-engineering-units-estimation/#professional-responsibility">Chapter 1</a> said "the software told me to" is no defense. An assistant has no name on the report, no license to lose, and no one who can hold it to account. Responsibility cannot be handed to the tool, so it falls on the person who used it.</p>
+<p>In practice this means that for every claim in your work that came from an assistant, you can say how you checked it. If you cannot, you either check it now or remove it.</p>
+<p><strong>Worked example.</strong> A student's report on the pod arm says, "The shoulder servo's stall torque is 0.18 N·m, so the pod's 0.092 N·m is within the half-of-stall limit." The assistant wrote that sentence. The class lab supply is 5.0 V.</p>
+<p><strong>Step 1: List the claims and mark what was checked.</strong> The student ran a hand calculation of the 0.092 N·m torque, so that is checked. The 0.18 N·m stall torque was never looked up, so it is not.</p>
+<p><strong>Step 2: Look it up.</strong> The SV-9 data sheet from Chapter 5 gives 0.15 N·m at 4.8 V and 0.18 N·m at 6.0 V. At 5.0 V the limit is half of 0.15, or 0.075 N·m. This is an illustrative servo, so a real project must read the real data sheet.</p>
+<p><strong>Step 3: Compare.</strong> The pod torque of 0.092 N·m is <span class="arithmatex">\( 0.092 / 0.075 = 1.23 \)</span>, or 123% of the limit. The requirement is not met, and the report's verdict was wrong.</p>
+<p><strong>Step 4: Decide who answers for the error.</strong> If the student had submitted the sentence unchecked, the error would be the student's, not the assistant's, and the disclosure would not have changed that. Because the student checked, the report says, "The limit at 5.0 V is 0.075 N·m (SV-9 data sheet). The requirement is not met."</p>
+<h2 id="ethics-ownership-and-bias">Ethics, Ownership, and Bias<a class="headerlink" href="#ethics-ownership-and-bias" title="Permanent link">&para;</a></h2>
+<p>Integrity connects to the wider duties of an engineer. <a href="../01-engineering-units-estimation/#engineering-code-of-ethics">Chapter 1</a> turned the engineering code of ethics into three habits: report honestly, say when you used an assistant and what you checked, and do not present unchecked work as checked. Three more issues sit beside them.</p>
+<p><strong>Attribution.</strong> Credit people and sources whose work you reuse, as you would without an assistant. An assistant may produce text or code that closely follows something it learned from, and it does not reliably tell you where. If a passage looks polished and unusual, find the source before you use it. If code came from an assistant or a web page, check the license first.</p>
+<p><strong>Ownership.</strong> What you paste and what you receive both involve intellectual property, as <a href="../04-context-privacy-iteration/#intellectual-property">Chapter 4</a> said. The 3D Printing Course explains how <a href="https://dmccreary.github.io/3d-printing-course/chapters/09-safety-ethics-sustainability/#intellectual-property-in-3d-printing">intellectual property</a> and <a href="https://dmccreary.github.io/3d-printing-course/chapters/09-safety-ethics-sustainability/#open-source-and-creative-commons-licensing">open licenses</a> decide what you may copy, change, and share. Rules for who owns AI-generated material differ by place and service, so follow your course or employer policy and do not guess.</p>
+<p><strong>Bias.</strong> <a href="../02-how-ai-assistants-work/#ai-bias">AI bias</a> means an assistant reproduces the imbalances in its training data. For an engineer, that means the design it suggests may suit the people and conditions that appear most often in its data and fit others badly. Ask, "Who is this design for, and who might it not fit?" and test the answer against your real users.</p>
+<p><strong>Worked example.</strong> A team lead says, "The assistant says the bracket is fine, so ship it." You have not seen a hand calculation.</p>
+<p><strong>Step 1: Apply the code.</strong> Public safety comes first, and a bracket that carries a load is a safety part. Competence means you check what you sign.</p>
+<p><strong>Step 2: Act.</strong> Run an independent calculation, find the source for the material strength, and record both in the log.</p>
+<p><strong>Step 3: Report honestly.</strong> Tell the lead what you checked, what you could not check, and what decision the evidence supports. If the evidence does not support shipping, say so.</p>
+<h2 id="key-takeaways">Key Takeaways<a class="headerlink" href="#key-takeaways" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Learning with AI</strong> is judged by what you can do unaided later. <strong>Tutor use</strong> keeps you thinking, and <strong>answer-machine use</strong> replaces your thinking.</li>
+<li><strong>Cognitive offloading</strong> is fine for tasks you can do and can check. Keep the skills you are here to build.</li>
+<li><strong>Productive struggle</strong> is effortful work in which you can state what you tried and what blocks you. When you cannot, ask for an explanation.</li>
+<li>The <strong>attempt-first rule</strong> puts your own prediction, setup, and steps into the prompt before you ask.</li>
+<li>A <strong>Socratic tutoring prompt</strong> tells the assistant to ask questions and withhold answers. A <strong>hint ladder</strong> gives the faintest help first, one rung at a time.</li>
+<li>The <strong>explain-back technique</strong>, <strong>analogy request</strong>, <strong>analogy breakdown</strong>, and <strong>misconception diagnosis</strong> keep you doing the explaining, and each answer still needs a check.</li>
+<li><strong>AI-generated practice problems</strong> work best when you solve them before you see the key, and the key may be wrong.</li>
+<li><strong>Retrieval practice</strong> and the <strong>unaided competence check</strong> measure whether the skill is really yours. A <strong>study plan with AI</strong> reserves time without it.</li>
+<li><strong>When not to use AI</strong> includes no-AI rules, first attempts, unverifiable answers, hardware safety decisions, and restricted material.</li>
+<li><strong>Academic integrity</strong> asks whether the work is allowed, still yours, disclosed, and based on real data. The <strong>course AI policy</strong> here is to disclose, cite, and keep a log, and your instructor's syllabus wins where it differs.</li>
+<li>An <strong>AI use disclosure</strong> and <strong>AI use log</strong> record date, assistant and version, request, use, check, and decision. An <strong>AI citation</strong> credits the specific passage, and a fact is cited to its primary source.</li>
+<li><strong>Accountability for AI output</strong> stays with you. Ownership and bias are checked the same way as any other claim.</li>
+</ul>
+<div class="admonition mascot-celebration">
+<p class="admonition-title">You Can Learn With AI and Still Own the Work</p>
+<p><img alt="Gage celebrating" class="mascot-admonition-img" src="../../img/mascot/celebration.png" />
+You can now run a Socratic tutoring session and a hint ladder, test yourself with retrieval practice and an unaided competence check, and write an AI use log entry and a citation that a reader can follow. You also know the question that settles most integrity cases: who did the thinking, and did I say so?</p>
+</div>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../05-verifying-ai-output/" class="md-footer__link md-footer__link--prev" aria-label="Previous: 5. Verifying AI Output">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                5. Verifying AI Output
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../07-python-fundamentals/" class="md-footer__link md-footer__link--next" aria-label="Next: 7. Python Fundamentals with Thonny">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                7. Python Fundamentals with Thonny
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Dan McCreary. Licensed under <a href="license/">CC BY-NC-SA 4.0</a> for non-commercial use.
+    </div>
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.copy", "content.action.edit", "navigation.expand", "navigation.path", "navigation.prune", "navigation.indexes", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "search.share"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../js/katex.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+      
+    
+  </body>
+</html>

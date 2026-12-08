@@ -1,0 +1,16 @@
+{
+  "FOUND": "Engineering Foundations",
+  "AILIT": "AI Literacy",
+  "PRMT": "Prompting and Context",
+  "VERIF": "Verification",
+  "LEARN": "Learning with AI",
+  "MECH": "Engineering Analysis",
+  "PROG": "Python Programming",
+  "PICO": "Pico Physical Computing",
+  "SENSE": "Sensors, Actuators and Safety",
+  "DATA": "Measurement and Data",
+  "DESGN": "Design and Capstone",
+  "COMM": "Communication",
+  "ETHIC": "Ethics and Responsibility",
+  "ROBOT": "Robot Arm Systems"
+}
