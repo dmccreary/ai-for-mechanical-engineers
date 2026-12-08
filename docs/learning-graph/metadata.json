@@ -1,0 +1,10 @@
+{
+  "title": "AI for Mechanical Engineers",
+  "description": "Concept dependency graph for a first-year course on using AI to become a better mechanical engineer, with Raspberry Pi Pico labs.",
+  "creator": "Dan McCreary",
+  "date": "2026-12-05",
+  "version": "0.1",
+  "format": "Learning Graph JSON v1.0",
+  "schema": "https://raw.githubusercontent.com/dmccreary/learning-graphs/refs/heads/main/src/schema/learning-graph-schema.json",
+  "license": "CC BY-NC-SA 4.0 DEED"
+}

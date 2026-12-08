@@ -1,0 +1,3982 @@
+{
+  "metadata": {
+    "title": "AI for Mechanical Engineers",
+    "description": "Concept dependency graph for a first-year course on using AI to become a better mechanical engineer, with Raspberry Pi Pico labs.",
+    "creator": "Dan McCreary",
+    "date": "2026-12-05",
+    "version": "0.1",
+    "format": "Learning Graph JSON v1.0",
+    "schema": "https://raw.githubusercontent.com/dmccreary/learning-graphs/refs/heads/main/src/schema/learning-graph-schema.json",
+    "license": "CC BY-NC-SA 4.0 DEED"
+  },
+  "groups": {
+    "FOUND": {
+      "classifierName": "Engineering Foundations",
+      "color": "SteelBlue",
+      "font": {
+        "color": "white"
+      }
+    },
+    "AILIT": {
+      "classifierName": "AI Literacy",
+      "color": "Orange",
+      "font": {
+        "color": "black"
+      }
+    },
+    "PRMT": {
+      "classifierName": "Prompting and Context",
+      "color": "Gold",
+      "font": {
+        "color": "black"
+      }
+    },
+    "VERIF": {
+      "classifierName": "Verification",
+      "color": "Crimson",
+      "font": {
+        "color": "white"
+      }
+    },
+    "LEARN": {
+      "classifierName": "Learning with AI",
+      "color": "HotPink",
+      "font": {
+        "color": "black"
+      }
+    },
+    "MECH": {
+      "classifierName": "Engineering Analysis",
+      "color": "DarkGreen",
+      "font": {
+        "color": "white"
+      }
+    },
+    "PROG": {
+      "classifierName": "Python Programming",
+      "color": "MediumPurple",
+      "font": {
+        "color": "white"
+      }
+    },
+    "PICO": {
+      "classifierName": "Pico Physical Computing",
+      "color": "LimeGreen",
+      "font": {
+        "color": "black"
+      }
+    },
+    "SENSE": {
+      "classifierName": "Sensors, Actuators and Safety",
+      "color": "Teal",
+      "font": {
+        "color": "white"
+      }
+    },
+    "DATA": {
+      "classifierName": "Measurement and Data",
+      "color": "LightSkyBlue",
+      "font": {
+        "color": "black"
+      }
+    },
+    "DESGN": {
+      "classifierName": "Design and Capstone",
+      "color": "Peru",
+      "font": {
+        "color": "black"
+      }
+    },
+    "COMM": {
+      "classifierName": "Communication",
+      "color": "Khaki",
+      "font": {
+        "color": "black"
+      }
+    },
+    "ETHIC": {
+      "classifierName": "Ethics and Responsibility",
+      "color": "DarkRed",
+      "font": {
+        "color": "white"
+      }
+    },
+    "ROBOT": {
+      "classifierName": "Robot Arm Systems",
+      "color": "Indigo",
+      "font": {
+        "color": "white"
+      }
+    }
+  },
+  "nodes": [
+    {
+      "id": 1,
+      "label": "Engineering",
+      "group": "FOUND",
+      "shape": "box",
+      "cis": 467
+    },
+    {
+      "id": 2,
+      "label": "Mechanical Engineering",
+      "group": "FOUND",
+      "cis": 19
+    },
+    {
+      "id": 3,
+      "label": "Engineering Problem",
+      "group": "FOUND",
+      "cis": 424
+    },
+    {
+      "id": 4,
+      "label": "Physical Quantity",
+      "group": "FOUND",
+      "shape": "box",
+      "cis": 696
+    },
+    {
+      "id": 5,
+      "label": "Unit of Measure",
+      "group": "FOUND",
+      "cis": 312
+    },
+    {
+      "id": 6,
+      "label": "SI Base Units",
+      "group": "FOUND",
+      "cis": 172
+    },
+    {
+      "id": 7,
+      "label": "Derived Units",
+      "group": "FOUND",
+      "cis": 126
+    },
+    {
+      "id": 8,
+      "label": "US Customary Units",
+      "group": "FOUND",
+      "cis": 43
+    },
+    {
+      "id": 9,
+      "label": "Unit Conversion",
+      "group": "FOUND",
+      "cis": 42
+    },
+    {
+      "id": 10,
+      "label": "Dimensional Analysis",
+      "group": "FOUND",
+      "cis": 21
+    },
+    {
+      "id": 11,
+      "label": "Scientific Notation",
+      "group": "FOUND",
+      "cis": 42
+    },
+    {
+      "id": 12,
+      "label": "Significant Figures",
+      "group": "FOUND",
+      "cis": 1
+    },
+    {
+      "id": 13,
+      "label": "Order of Magnitude",
+      "group": "FOUND",
+      "cis": 40
+    },
+    {
+      "id": 14,
+      "label": "Fermi Estimate",
+      "group": "FOUND",
+      "cis": 39
+    },
+    {
+      "id": 15,
+      "label": "Engineering Assumption",
+      "group": "FOUND",
+      "cis": 137
+    },
+    {
+      "id": 16,
+      "label": "Givens and Unknowns",
+      "group": "FOUND",
+      "cis": 205
+    },
+    {
+      "id": 17,
+      "label": "Problem Decomposition",
+      "group": "FOUND",
+      "cis": 84
+    },
+    {
+      "id": 18,
+      "label": "Engineering Sketch",
+      "group": "FOUND",
+      "cis": 107
+    },
+    {
+      "id": 19,
+      "label": "Structured Problem Solving",
+      "group": "FOUND",
+      "cis": 83
+    },
+    {
+      "id": 20,
+      "label": "Requirement",
+      "group": "FOUND",
+      "cis": 81
+    },
+    {
+      "id": 21,
+      "label": "Constraint",
+      "group": "FOUND",
+      "cis": 14
+    },
+    {
+      "id": 22,
+      "label": "Engineering Judgment",
+      "group": "FOUND",
+      "cis": 14
+    },
+    {
+      "id": 23,
+      "label": "Professional Responsibility",
+      "group": "FOUND",
+      "cis": 23
+    },
+    {
+      "id": 24,
+      "label": "Public Safety",
+      "group": "FOUND",
+      "cis": 15
+    },
+    {
+      "id": 25,
+      "label": "Artificial Intelligence",
+      "group": "AILIT",
+      "shape": "box",
+      "cis": 688
+    },
+    {
+      "id": 26,
+      "label": "Machine Learning",
+      "group": "AILIT",
+      "cis": 687
+    },
+    {
+      "id": 27,
+      "label": "Training Data",
+      "group": "AILIT",
+      "cis": 350
+    },
+    {
+      "id": 28,
+      "label": "Neural Network",
+      "group": "AILIT",
+      "cis": 336
+    },
+    {
+      "id": 29,
+      "label": "Large Language Model",
+      "group": "AILIT",
+      "cis": 335
+    },
+    {
+      "id": 30,
+      "label": "AI Chat Assistant",
+      "group": "AILIT",
+      "cis": 112
+    },
+    {
+      "id": 31,
+      "label": "Token",
+      "group": "AILIT",
+      "cis": 198
+    },
+    {
+      "id": 32,
+      "label": "Context Window",
+      "group": "AILIT",
+      "cis": 10
+    },
+    {
+      "id": 33,
+      "label": "Next-Token Prediction",
+      "group": "AILIT",
+      "cis": 187
+    },
+    {
+      "id": 34,
+      "label": "Probabilistic Output",
+      "group": "AILIT",
+      "cis": 184
+    },
+    {
+      "id": 35,
+      "label": "Training Cutoff Date",
+      "group": "AILIT",
+      "cis": 12
+    },
+    {
+      "id": 36,
+      "label": "Hallucination",
+      "group": "AILIT",
+      "cis": 182
+    },
+    {
+      "id": 37,
+      "label": "Confident Wrong Answer",
+      "group": "AILIT",
+      "cis": 171
+    },
+    {
+      "id": 38,
+      "label": "Invented Reference",
+      "group": "AILIT",
+      "cis": 8
+    },
+    {
+      "id": 39,
+      "label": "Reasoning Model",
+      "group": "AILIT",
+      "cis": 1
+    },
+    {
+      "id": 40,
+      "label": "Multimodal Input",
+      "group": "AILIT",
+      "cis": 5
+    },
+    {
+      "id": 41,
+      "label": "Image Understanding Limits",
+      "group": "AILIT",
+      "cis": 3
+    },
+    {
+      "id": 42,
+      "label": "Web Search Tool",
+      "group": "AILIT",
+      "cis": 1
+    },
+    {
+      "id": 43,
+      "label": "Code Execution Tool",
+      "group": "AILIT",
+      "cis": 5
+    },
+    {
+      "id": 44,
+      "label": "Arithmetic Errors in AI",
+      "group": "AILIT",
+      "cis": 2
+    },
+    {
+      "id": 45,
+      "label": "Model Version",
+      "group": "AILIT",
+      "cis": 10
+    },
+    {
+      "id": 46,
+      "label": "Conversation Memory",
+      "group": "AILIT",
+      "cis": 1
+    },
+    {
+      "id": 47,
+      "label": "Context Overflow",
+      "group": "AILIT",
+      "cis": 4
+    },
+    {
+      "id": 48,
+      "label": "Prompt",
+      "group": "PRMT",
+      "cis": 72
+    },
+    {
+      "id": 49,
+      "label": "Prompt Goal Statement",
+      "group": "PRMT",
+      "cis": 21
+    },
+    {
+      "id": 50,
+      "label": "Givens in a Prompt",
+      "group": "PRMT",
+      "cis": 13
+    },
+    {
+      "id": 51,
+      "label": "Units in a Prompt",
+      "group": "PRMT",
+      "cis": 1
+    },
+    {
+      "id": 52,
+      "label": "Assumptions in a Prompt",
+      "group": "PRMT",
+      "cis": 7
+    },
+    {
+      "id": 53,
+      "label": "Constraints in a Prompt",
+      "group": "PRMT",
+      "cis": 6
+    },
+    {
+      "id": 54,
+      "label": "Output Format Request",
+      "group": "PRMT",
+      "cis": 8
+    },
+    {
+      "id": 55,
+      "label": "Audience and Level Setting",
+      "group": "PRMT",
+      "cis": 3
+    },
+    {
+      "id": 56,
+      "label": "Role Prompting",
+      "group": "PRMT",
+      "cis": 3
+    },
+    {
+      "id": 57,
+      "label": "Worked Example in a Prompt",
+      "group": "PRMT",
+      "cis": 1
+    },
+    {
+      "id": 58,
+      "label": "Step-by-Step Request",
+      "group": "PRMT",
+      "cis": 1
+    },
+    {
+      "id": 59,
+      "label": "Ask Before Answering",
+      "group": "PRMT",
+      "cis": 1
+    },
+    {
+      "id": 60,
+      "label": "Context Engineering",
+      "group": "PRMT",
+      "cis": 4
+    },
+    {
+      "id": 61,
+      "label": "Device Context in a Prompt",
+      "group": "PRMT",
+      "cis": 2
+    },
+    {
+      "id": 62,
+      "label": "Attaching Source Documents",
+      "group": "PRMT",
+      "cis": 1
+    },
+    {
+      "id": 63,
+      "label": "Iterative Refinement",
+      "group": "PRMT",
+      "cis": 26
+    },
+    {
+      "id": 64,
+      "label": "Follow-Up Question",
+      "group": "PRMT",
+      "cis": 2
+    },
+    {
+      "id": 65,
+      "label": "Fresh Conversation Reset",
+      "group": "PRMT",
+      "cis": 3
+    },
+    {
+      "id": 66,
+      "label": "Leading Question Bias",
+      "group": "PRMT",
+      "cis": 1
+    },
+    {
+      "id": 67,
+      "label": "Prompt Template",
+      "group": "PRMT",
+      "cis": 5
+    },
+    {
+      "id": 68,
+      "label": "Prompt Comparison",
+      "group": "PRMT",
+      "cis": 3
+    },
+    {
+      "id": 69,
+      "label": "Assistant Comparison",
+      "group": "PRMT",
+      "cis": 2
+    },
+    {
+      "id": 70,
+      "label": "AI Output as a Claim",
+      "group": "VERIF",
+      "cis": 170
+    },
+    {
+      "id": 71,
+      "label": "Predict-Ask-Check Loop",
+      "group": "VERIF",
+      "cis": 13
+    },
+    {
+      "id": 72,
+      "label": "Prediction Before Asking",
+      "group": "VERIF",
+      "cis": 8
+    },
+    {
+      "id": 73,
+      "label": "Unit Check",
+      "group": "VERIF",
+      "cis": 20
+    },
+    {
+      "id": 74,
+      "label": "Magnitude Check",
+      "group": "VERIF",
+      "cis": 24
+    },
+    {
+      "id": 75,
+      "label": "Sign and Direction Check",
+      "group": "VERIF",
+      "cis": 1
+    },
+    {
+      "id": 76,
+      "label": "Limiting Case Check",
+      "group": "VERIF",
+      "cis": 18
+    },
+    {
+      "id": 77,
+      "label": "Special Value Check",
+      "group": "VERIF",
+      "cis": 3
+    },
+    {
+      "id": 78,
+      "label": "Conservation Law Check",
+      "group": "VERIF",
+      "cis": 1
+    },
+    {
+      "id": 79,
+      "label": "Independent Method Check",
+      "group": "VERIF",
+      "cis": 5
+    },
+    {
+      "id": 80,
+      "label": "Hand Calculation Spot Check",
+      "group": "VERIF",
+      "cis": 1
+    },
+    {
+      "id": 81,
+      "label": "Hidden Assumption",
+      "group": "VERIF",
+      "cis": 8
+    },
+    {
+      "id": 82,
+      "label": "Missing Constraint",
+      "group": "VERIF",
+      "cis": 1
+    },
+    {
+      "id": 83,
+      "label": "First Wrong Step",
+      "group": "VERIF",
+      "cis": 1
+    },
+    {
+      "id": 84,
+      "label": "Primary Source",
+      "group": "VERIF",
+      "cis": 97
+    },
+    {
+      "id": 85,
+      "label": "Source Reliability",
+      "group": "VERIF",
+      "cis": 8
+    },
+    {
+      "id": 86,
+      "label": "Reference Verification",
+      "group": "VERIF",
+      "cis": 7
+    },
+    {
+      "id": 87,
+      "label": "Datasheet",
+      "group": "VERIF",
+      "cis": 84
+    },
+    {
+      "id": 88,
+      "label": "Engineering Handbook",
+      "group": "VERIF",
+      "cis": 3
+    },
+    {
+      "id": 89,
+      "label": "Self-Consistency Check",
+      "group": "VERIF",
+      "cis": 2
+    },
+    {
+      "id": 90,
+      "label": "Cross-Assistant Check",
+      "group": "VERIF",
+      "cis": 1
+    },
+    {
+      "id": 91,
+      "label": "Stakes-Based Verification",
+      "group": "VERIF",
+      "cis": 3
+    },
+    {
+      "id": 92,
+      "label": "Verification Checklist",
+      "group": "VERIF",
+      "cis": 6
+    },
+    {
+      "id": 93,
+      "label": "Verification Log",
+      "group": "VERIF",
+      "cis": 3
+    },
+    {
+      "id": 94,
+      "label": "Learning with AI",
+      "group": "LEARN",
+      "cis": 21
+    },
+    {
+      "id": 95,
+      "label": "Productive Struggle",
+      "group": "LEARN",
+      "cis": 4
+    },
+    {
+      "id": 96,
+      "label": "Cognitive Offloading",
+      "group": "LEARN",
+      "cis": 4
+    },
+    {
+      "id": 97,
+      "label": "Attempt-First Rule",
+      "group": "LEARN",
+      "cis": 3
+    },
+    {
+      "id": 98,
+      "label": "Socratic Tutoring Prompt",
+      "group": "LEARN",
+      "cis": 2
+    },
+    {
+      "id": 99,
+      "label": "Hint Ladder",
+      "group": "LEARN",
+      "cis": 1
+    },
+    {
+      "id": 100,
+      "label": "Explain-Back Technique",
+      "group": "LEARN",
+      "cis": 2
+    },
+    {
+      "id": 101,
+      "label": "Analogy Request",
+      "group": "LEARN",
+      "cis": 2
+    },
+    {
+      "id": 102,
+      "label": "Analogy Breakdown",
+      "group": "LEARN",
+      "cis": 1
+    },
+    {
+      "id": 103,
+      "label": "AI-Generated Practice Problems",
+      "group": "LEARN",
+      "cis": 4
+    },
+    {
+      "id": 104,
+      "label": "Retrieval Practice",
+      "group": "LEARN",
+      "cis": 3
+    },
+    {
+      "id": 105,
+      "label": "Misconception Diagnosis",
+      "group": "LEARN",
+      "cis": 1
+    },
+    {
+      "id": 106,
+      "label": "Unaided Competence Check",
+      "group": "LEARN",
+      "cis": 2
+    },
+    {
+      "id": 107,
+      "label": "Study Plan with AI",
+      "group": "LEARN",
+      "cis": 1
+    },
+    {
+      "id": 108,
+      "label": "When Not to Use AI",
+      "group": "LEARN",
+      "cis": 1
+    },
+    {
+      "id": 109,
+      "label": "Scalar and Vector",
+      "group": "MECH",
+      "cis": 107
+    },
+    {
+      "id": 110,
+      "label": "Vector Components",
+      "group": "MECH",
+      "cis": 8
+    },
+    {
+      "id": 111,
+      "label": "Mass and Weight",
+      "group": "MECH",
+      "cis": 57
+    },
+    {
+      "id": 112,
+      "label": "Force",
+      "group": "MECH",
+      "cis": 55
+    },
+    {
+      "id": 113,
+      "label": "Free-Body Diagram",
+      "group": "MECH",
+      "cis": 7
+    },
+    {
+      "id": 114,
+      "label": "Newtons Second Law",
+      "group": "MECH",
+      "cis": 39
+    },
+    {
+      "id": 115,
+      "label": "Static Equilibrium",
+      "group": "MECH",
+      "cis": 4
+    },
+    {
+      "id": 116,
+      "label": "Moment of a Force",
+      "group": "MECH",
+      "cis": 3
+    },
+    {
+      "id": 117,
+      "label": "Center of Mass",
+      "group": "MECH",
+      "cis": 1
+    },
+    {
+      "id": 118,
+      "label": "Friction",
+      "group": "MECH",
+      "cis": 1
+    },
+    {
+      "id": 119,
+      "label": "Stress and Strain",
+      "group": "MECH",
+      "cis": 8
+    },
+    {
+      "id": 120,
+      "label": "Factor of Safety",
+      "group": "MECH",
+      "cis": 3
+    },
+    {
+      "id": 121,
+      "label": "Displacement and Velocity",
+      "group": "MECH",
+      "cis": 43
+    },
+    {
+      "id": 122,
+      "label": "Acceleration",
+      "group": "MECH",
+      "cis": 4
+    },
+    {
+      "id": 123,
+      "label": "Pendulum Period",
+      "group": "MECH",
+      "cis": 1
+    },
+    {
+      "id": 124,
+      "label": "Work and Energy",
+      "group": "MECH",
+      "cis": 38
+    },
+    {
+      "id": 125,
+      "label": "Power",
+      "group": "MECH",
+      "cis": 3
+    },
+    {
+      "id": 126,
+      "label": "Efficiency",
+      "group": "MECH",
+      "cis": 1
+    },
+    {
+      "id": 127,
+      "label": "Temperature and Heat",
+      "group": "MECH",
+      "cis": 3
+    },
+    {
+      "id": 128,
+      "label": "Newtons Law of Cooling",
+      "group": "MECH",
+      "cis": 1
+    },
+    {
+      "id": 129,
+      "label": "Mathematical Model",
+      "group": "MECH",
+      "cis": 14
+    },
+    {
+      "id": 130,
+      "label": "Model Assumptions",
+      "group": "MECH",
+      "cis": 8
+    },
+    {
+      "id": 131,
+      "label": "Model Validity Range",
+      "group": "MECH",
+      "cis": 7
+    },
+    {
+      "id": 132,
+      "label": "AI-Assisted Problem Setup",
+      "group": "MECH",
+      "cis": 1
+    },
+    {
+      "id": 133,
+      "label": "AI Diagram Errors",
+      "group": "MECH",
+      "cis": 1
+    },
+    {
+      "id": 134,
+      "label": "Computer Program",
+      "group": "PROG",
+      "shape": "box",
+      "cis": 444
+    },
+    {
+      "id": 135,
+      "label": "Python Language",
+      "group": "PROG",
+      "cis": 270
+    },
+    {
+      "id": 136,
+      "label": "Thonny Editor",
+      "group": "PROG",
+      "cis": 21
+    },
+    {
+      "id": 137,
+      "label": "Variable",
+      "group": "PROG",
+      "cis": 140
+    },
+    {
+      "id": 138,
+      "label": "Data Type",
+      "group": "PROG",
+      "cis": 40
+    },
+    {
+      "id": 139,
+      "label": "Arithmetic Expression",
+      "group": "PROG",
+      "cis": 93
+    },
+    {
+      "id": 140,
+      "label": "Print Statement",
+      "group": "PROG",
+      "cis": 5
+    },
+    {
+      "id": 141,
+      "label": "Conditional Statement",
+      "group": "PROG",
+      "cis": 15
+    },
+    {
+      "id": 142,
+      "label": "For Loop",
+      "group": "PROG",
+      "cis": 24
+    },
+    {
+      "id": 143,
+      "label": "While Loop",
+      "group": "PROG",
+      "cis": 2
+    },
+    {
+      "id": 144,
+      "label": "List",
+      "group": "PROG",
+      "cis": 19
+    },
+    {
+      "id": 145,
+      "label": "Function",
+      "group": "PROG",
+      "cis": 90
+    },
+    {
+      "id": 146,
+      "label": "Module Import",
+      "group": "PROG",
+      "cis": 83
+    },
+    {
+      "id": 147,
+      "label": "Comment and Docstring",
+      "group": "PROG",
+      "cis": 1
+    },
+    {
+      "id": 148,
+      "label": "Syntax Error",
+      "group": "PROG",
+      "cis": 11
+    },
+    {
+      "id": 149,
+      "label": "Runtime Error",
+      "group": "PROG",
+      "cis": 6
+    },
+    {
+      "id": 150,
+      "label": "Logic Error",
+      "group": "PROG",
+      "cis": 5
+    },
+    {
+      "id": 151,
+      "label": "Error Message Reading",
+      "group": "PROG",
+      "cis": 4
+    },
+    {
+      "id": 152,
+      "label": "AI Code Generation",
+      "group": "PROG",
+      "cis": 8
+    },
+    {
+      "id": 153,
+      "label": "Code Reading",
+      "group": "PROG",
+      "cis": 3
+    },
+    {
+      "id": 154,
+      "label": "Line-by-Line Explanation",
+      "group": "PROG",
+      "cis": 1
+    },
+    {
+      "id": 155,
+      "label": "Test Case",
+      "group": "PROG",
+      "cis": 2
+    },
+    {
+      "id": 156,
+      "label": "Print Debugging",
+      "group": "PROG",
+      "cis": 4
+    },
+    {
+      "id": 157,
+      "label": "AI-Assisted Debugging",
+      "group": "PROG",
+      "cis": 3
+    },
+    {
+      "id": 158,
+      "label": "Minimal Failing Example",
+      "group": "PROG",
+      "cis": 1
+    },
+    {
+      "id": 159,
+      "label": "Invented Library Function",
+      "group": "PROG",
+      "cis": 2
+    },
+    {
+      "id": 160,
+      "label": "Code Review Checklist",
+      "group": "PROG",
+      "cis": 1
+    },
+    {
+      "id": 161,
+      "label": "Version Saving",
+      "group": "PROG",
+      "cis": 1
+    },
+    {
+      "id": 162,
+      "label": "Microcontroller",
+      "group": "PICO",
+      "cis": 173
+    },
+    {
+      "id": 163,
+      "label": "Raspberry Pi Pico",
+      "group": "PICO",
+      "cis": 84
+    },
+    {
+      "id": 164,
+      "label": "Raspberry Pi Pico 2 W",
+      "group": "PICO",
+      "cis": 6
+    },
+    {
+      "id": 165,
+      "label": "Board Differences",
+      "group": "PICO",
+      "cis": 5
+    },
+    {
+      "id": 166,
+      "label": "MicroPython",
+      "group": "PICO",
+      "cis": 88
+    },
+    {
+      "id": 167,
+      "label": "MicroPython Firmware",
+      "group": "PICO",
+      "cis": 1
+    },
+    {
+      "id": 168,
+      "label": "REPL",
+      "group": "PICO",
+      "cis": 20
+    },
+    {
+      "id": 169,
+      "label": "Main Program File",
+      "group": "PICO",
+      "cis": 19
+    },
+    {
+      "id": 170,
+      "label": "Pinout Diagram",
+      "group": "PICO",
+      "cis": 77
+    },
+    {
+      "id": 171,
+      "label": "GPIO Pin",
+      "group": "PICO",
+      "cis": 76
+    },
+    {
+      "id": 172,
+      "label": "Machine Module",
+      "group": "PICO",
+      "cis": 66
+    },
+    {
+      "id": 173,
+      "label": "Digital Output",
+      "group": "PICO",
+      "cis": 55
+    },
+    {
+      "id": 174,
+      "label": "Onboard LED",
+      "group": "PICO",
+      "cis": 1
+    },
+    {
+      "id": 175,
+      "label": "Time Delay",
+      "group": "PICO",
+      "cis": 6
+    },
+    {
+      "id": 176,
+      "label": "Digital Input",
+      "group": "PICO",
+      "cis": 3
+    },
+    {
+      "id": 177,
+      "label": "Pull-Up Resistor Setting",
+      "group": "PICO",
+      "cis": 2
+    },
+    {
+      "id": 178,
+      "label": "Switch Debouncing",
+      "group": "PICO",
+      "cis": 1
+    },
+    {
+      "id": 179,
+      "label": "Analog-to-Digital Converter",
+      "group": "PICO",
+      "cis": 4
+    },
+    {
+      "id": 180,
+      "label": "ADC Reading Conversion",
+      "group": "PICO",
+      "cis": 2
+    },
+    {
+      "id": 181,
+      "label": "Pulse Width Modulation",
+      "group": "PICO",
+      "cis": 15
+    },
+    {
+      "id": 182,
+      "label": "I2C Bus",
+      "group": "PICO",
+      "cis": 2
+    },
+    {
+      "id": 183,
+      "label": "Millisecond Timing",
+      "group": "PICO",
+      "cis": 4
+    },
+    {
+      "id": 184,
+      "label": "File Writing on the Pico",
+      "group": "PICO",
+      "cis": 17
+    },
+    {
+      "id": 185,
+      "label": "Wi-Fi on Pico 2 W",
+      "group": "PICO",
+      "cis": 1
+    },
+    {
+      "id": 186,
+      "label": "Outdated Pico Advice",
+      "group": "PICO",
+      "cis": 1
+    },
+    {
+      "id": 187,
+      "label": "Voltage",
+      "group": "SENSE",
+      "cis": 33
+    },
+    {
+      "id": 188,
+      "label": "Electric Current",
+      "group": "SENSE",
+      "cis": 14
+    },
+    {
+      "id": 189,
+      "label": "Resistance",
+      "group": "SENSE",
+      "cis": 13
+    },
+    {
+      "id": 190,
+      "label": "Ohms Law",
+      "group": "SENSE",
+      "cis": 7
+    },
+    {
+      "id": 191,
+      "label": "Breadboard",
+      "group": "SENSE",
+      "cis": 8
+    },
+    {
+      "id": 192,
+      "label": "LED Current Limiting Resistor",
+      "group": "SENSE",
+      "cis": 1
+    },
+    {
+      "id": 193,
+      "label": "Digital Multimeter",
+      "group": "SENSE",
+      "cis": 2
+    },
+    {
+      "id": 194,
+      "label": "Voltage Divider",
+      "group": "SENSE",
+      "cis": 3
+    },
+    {
+      "id": 195,
+      "label": "Pico Voltage Limits",
+      "group": "SENSE",
+      "cis": 6
+    },
+    {
+      "id": 196,
+      "label": "Short Circuit",
+      "group": "SENSE",
+      "cis": 5
+    },
+    {
+      "id": 197,
+      "label": "Electrical Safety Check",
+      "group": "SENSE",
+      "cis": 4
+    },
+    {
+      "id": 198,
+      "label": "AI Wiring Advice Check",
+      "group": "SENSE",
+      "cis": 1
+    },
+    {
+      "id": 199,
+      "label": "Sensor",
+      "group": "SENSE",
+      "cis": 12
+    },
+    {
+      "id": 200,
+      "label": "Transducer Equation",
+      "group": "SENSE",
+      "cis": 3
+    },
+    {
+      "id": 201,
+      "label": "Potentiometer",
+      "group": "SENSE",
+      "cis": 1
+    },
+    {
+      "id": 202,
+      "label": "Onboard Temperature Sensor",
+      "group": "SENSE",
+      "cis": 1
+    },
+    {
+      "id": 203,
+      "label": "Ultrasonic Distance Sensor",
+      "group": "SENSE",
+      "cis": 1
+    },
+    {
+      "id": 204,
+      "label": "Accelerometer",
+      "group": "SENSE",
+      "cis": 1
+    },
+    {
+      "id": 205,
+      "label": "Load Cell",
+      "group": "SENSE",
+      "cis": 1
+    },
+    {
+      "id": 206,
+      "label": "Actuator",
+      "group": "SENSE",
+      "cis": 34
+    },
+    {
+      "id": 207,
+      "label": "Servo Motor",
+      "group": "SENSE",
+      "cis": 12
+    },
+    {
+      "id": 208,
+      "label": "DC Motor",
+      "group": "SENSE",
+      "cis": 2
+    },
+    {
+      "id": 209,
+      "label": "Motor Driver",
+      "group": "SENSE",
+      "cis": 1
+    },
+    {
+      "id": 210,
+      "label": "Feedback Control Idea",
+      "group": "SENSE",
+      "cis": 1
+    },
+    {
+      "id": 211,
+      "label": "Hardware Fault Isolation",
+      "group": "SENSE",
+      "cis": 1
+    },
+    {
+      "id": 212,
+      "label": "Measurement",
+      "group": "DATA",
+      "cis": 96
+    },
+    {
+      "id": 213,
+      "label": "Measurement Resolution",
+      "group": "DATA",
+      "cis": 14
+    },
+    {
+      "id": 214,
+      "label": "Accuracy",
+      "group": "DATA",
+      "cis": 13
+    },
+    {
+      "id": 215,
+      "label": "Precision",
+      "group": "DATA",
+      "cis": 20
+    },
+    {
+      "id": 216,
+      "label": "Random Error",
+      "group": "DATA",
+      "cis": 18
+    },
+    {
+      "id": 217,
+      "label": "Systematic Error",
+      "group": "DATA",
+      "cis": 8
+    },
+    {
+      "id": 218,
+      "label": "Mean",
+      "group": "DATA",
+      "cis": 17
+    },
+    {
+      "id": 219,
+      "label": "Standard Deviation",
+      "group": "DATA",
+      "cis": 15
+    },
+    {
+      "id": 220,
+      "label": "Measurement Uncertainty",
+      "group": "DATA",
+      "cis": 13
+    },
+    {
+      "id": 221,
+      "label": "Uncertainty Propagation",
+      "group": "DATA",
+      "cis": 1
+    },
+    {
+      "id": 222,
+      "label": "Reference Standard",
+      "group": "DATA",
+      "cis": 3
+    },
+    {
+      "id": 223,
+      "label": "Calibration",
+      "group": "DATA",
+      "cis": 2
+    },
+    {
+      "id": 224,
+      "label": "Sampling Rate",
+      "group": "DATA",
+      "cis": 2
+    },
+    {
+      "id": 225,
+      "label": "Signal Noise",
+      "group": "DATA",
+      "cis": 2
+    },
+    {
+      "id": 226,
+      "label": "Moving Average Filter",
+      "group": "DATA",
+      "cis": 1
+    },
+    {
+      "id": 227,
+      "label": "Experimental Variable Control",
+      "group": "DATA",
+      "cis": 15
+    },
+    {
+      "id": 228,
+      "label": "Experiment Plan",
+      "group": "DATA",
+      "cis": 14
+    },
+    {
+      "id": 229,
+      "label": "Falsifiable Prediction",
+      "group": "DATA",
+      "cis": 7
+    },
+    {
+      "id": 230,
+      "label": "Data Logging",
+      "group": "DATA",
+      "cis": 1
+    },
+    {
+      "id": 231,
+      "label": "CSV File",
+      "group": "DATA",
+      "cis": 15
+    },
+    {
+      "id": 232,
+      "label": "Data Plot",
+      "group": "DATA",
+      "cis": 14
+    },
+    {
+      "id": 233,
+      "label": "Axis Labels and Units",
+      "group": "DATA",
+      "cis": 2
+    },
+    {
+      "id": 234,
+      "label": "Error Bars",
+      "group": "DATA",
+      "cis": 4
+    },
+    {
+      "id": 235,
+      "label": "Linear Fit",
+      "group": "DATA",
+      "cis": 3
+    },
+    {
+      "id": 236,
+      "label": "Fit Residuals",
+      "group": "DATA",
+      "cis": 1
+    },
+    {
+      "id": 237,
+      "label": "Outlier",
+      "group": "DATA",
+      "cis": 1
+    },
+    {
+      "id": 238,
+      "label": "AI-Assisted Data Analysis",
+      "group": "DATA",
+      "cis": 1
+    },
+    {
+      "id": 239,
+      "label": "Misleading Plot",
+      "group": "DATA",
+      "cis": 1
+    },
+    {
+      "id": 240,
+      "label": "Model vs Measurement Gap",
+      "group": "DATA",
+      "cis": 6
+    },
+    {
+      "id": 241,
+      "label": "Error Source Analysis",
+      "group": "DATA",
+      "cis": 5
+    },
+    {
+      "id": 242,
+      "label": "Predict-Measure-Explain Loop",
+      "group": "DATA",
+      "cis": 4
+    },
+    {
+      "id": 243,
+      "label": "Simulation",
+      "group": "DATA",
+      "cis": 1
+    },
+    {
+      "id": 244,
+      "label": "Engineering Design Process",
+      "group": "DESGN",
+      "cis": 52
+    },
+    {
+      "id": 245,
+      "label": "Need Statement",
+      "group": "DESGN",
+      "cis": 32
+    },
+    {
+      "id": 246,
+      "label": "Measurable Requirement",
+      "group": "DESGN",
+      "cis": 14
+    },
+    {
+      "id": 247,
+      "label": "AI-Assisted Brainstorming",
+      "group": "DESGN",
+      "cis": 17
+    },
+    {
+      "id": 248,
+      "label": "Idea Fixation",
+      "group": "DESGN",
+      "cis": 1
+    },
+    {
+      "id": 249,
+      "label": "Concept Sketching",
+      "group": "DESGN",
+      "cis": 15
+    },
+    {
+      "id": 250,
+      "label": "Trade Study",
+      "group": "DESGN",
+      "cis": 5
+    },
+    {
+      "id": 251,
+      "label": "Decision Matrix",
+      "group": "DESGN",
+      "cis": 2
+    },
+    {
+      "id": 252,
+      "label": "Weight Sensitivity Check",
+      "group": "DESGN",
+      "cis": 1
+    },
+    {
+      "id": 253,
+      "label": "Material Property",
+      "group": "DESGN",
+      "cis": 3
+    },
+    {
+      "id": 254,
+      "label": "Materials Selection",
+      "group": "DESGN",
+      "cis": 2
+    },
+    {
+      "id": 255,
+      "label": "Manufacturing Process",
+      "group": "DESGN",
+      "cis": 14
+    },
+    {
+      "id": 256,
+      "label": "Design for Manufacturability",
+      "group": "DESGN",
+      "cis": 1
+    },
+    {
+      "id": 257,
+      "label": "Computer-Aided Design",
+      "group": "DESGN",
+      "cis": 4
+    },
+    {
+      "id": 258,
+      "label": "Parametric Model",
+      "group": "DESGN",
+      "cis": 1
+    },
+    {
+      "id": 259,
+      "label": "AI Geometry Limits",
+      "group": "DESGN",
+      "cis": 1
+    },
+    {
+      "id": 260,
+      "label": "3D Printing",
+      "group": "DESGN",
+      "cis": 1
+    },
+    {
+      "id": 261,
+      "label": "Dimensional Tolerance",
+      "group": "DESGN",
+      "cis": 1
+    },
+    {
+      "id": 262,
+      "label": "Bill of Materials",
+      "group": "DESGN",
+      "cis": 1
+    },
+    {
+      "id": 263,
+      "label": "Prototype",
+      "group": "DESGN",
+      "cis": 10
+    },
+    {
+      "id": 264,
+      "label": "Design Verification Test",
+      "group": "DESGN",
+      "cis": 6
+    },
+    {
+      "id": 265,
+      "label": "Design Iteration",
+      "group": "DESGN",
+      "cis": 4
+    },
+    {
+      "id": 266,
+      "label": "Failure Mode Analysis",
+      "group": "DESGN",
+      "cis": 2
+    },
+    {
+      "id": 267,
+      "label": "Design Review",
+      "group": "DESGN",
+      "cis": 1
+    },
+    {
+      "id": 268,
+      "label": "Engineering Notebook",
+      "group": "COMM",
+      "cis": 14
+    },
+    {
+      "id": 269,
+      "label": "AI Use Log",
+      "group": "COMM",
+      "cis": 2
+    },
+    {
+      "id": 270,
+      "label": "Technical Writing",
+      "group": "COMM",
+      "cis": 11
+    },
+    {
+      "id": 271,
+      "label": "AI Writing Assistance",
+      "group": "COMM",
+      "cis": 2
+    },
+    {
+      "id": 272,
+      "label": "Author Voice and Ownership",
+      "group": "COMM",
+      "cis": 1
+    },
+    {
+      "id": 273,
+      "label": "Lab Report",
+      "group": "COMM",
+      "cis": 3
+    },
+    {
+      "id": 274,
+      "label": "Verification Report",
+      "group": "COMM",
+      "cis": 2
+    },
+    {
+      "id": 275,
+      "label": "Figure and Caption",
+      "group": "COMM",
+      "cis": 3
+    },
+    {
+      "id": 276,
+      "label": "Technical Presentation",
+      "group": "COMM",
+      "cis": 2
+    },
+    {
+      "id": 277,
+      "label": "Team Collaboration",
+      "group": "COMM",
+      "cis": 5
+    },
+    {
+      "id": 278,
+      "label": "Team AI Agreement",
+      "group": "COMM",
+      "cis": 1
+    },
+    {
+      "id": 279,
+      "label": "Engineering Code of Ethics",
+      "group": "ETHIC",
+      "cis": 2
+    },
+    {
+      "id": 280,
+      "label": "Accountability for AI Output",
+      "group": "ETHIC",
+      "cis": 3
+    },
+    {
+      "id": 281,
+      "label": "Academic Integrity",
+      "group": "ETHIC",
+      "cis": 4
+    },
+    {
+      "id": 282,
+      "label": "AI Use Disclosure",
+      "group": "ETHIC",
+      "cis": 2
+    },
+    {
+      "id": 283,
+      "label": "AI Citation",
+      "group": "ETHIC",
+      "cis": 1
+    },
+    {
+      "id": 284,
+      "label": "Course AI Policy",
+      "group": "ETHIC",
+      "cis": 1
+    },
+    {
+      "id": 285,
+      "label": "Data Privacy",
+      "group": "ETHIC",
+      "cis": 3
+    },
+    {
+      "id": 286,
+      "label": "Confidential Information",
+      "group": "ETHIC",
+      "cis": 2
+    },
+    {
+      "id": 287,
+      "label": "Intellectual Property",
+      "group": "ETHIC",
+      "cis": 1
+    },
+    {
+      "id": 288,
+      "label": "AI Bias",
+      "group": "ETHIC",
+      "cis": 1
+    },
+    {
+      "id": 289,
+      "label": "Environmental Cost of AI",
+      "group": "ETHIC",
+      "cis": 1
+    },
+    {
+      "id": 290,
+      "label": "Safety-Critical Decision",
+      "group": "ETHIC",
+      "cis": 2
+    },
+    {
+      "id": 291,
+      "label": "Human in the Loop",
+      "group": "ETHIC",
+      "cis": 2
+    },
+    {
+      "id": 292,
+      "label": "Ethical Dilemma Analysis",
+      "group": "ETHIC",
+      "cis": 1
+    },
+    {
+      "id": 293,
+      "label": "Capstone Project",
+      "group": "DESGN",
+      "cis": 3
+    },
+    {
+      "id": 294,
+      "label": "Capstone Proposal",
+      "group": "DESGN",
+      "cis": 2
+    },
+    {
+      "id": 295,
+      "label": "Capstone Demonstration",
+      "group": "DESGN",
+      "cis": 1
+    },
+    {
+      "id": 296,
+      "label": "Robot Arm",
+      "group": "ROBOT",
+      "cis": 18
+    },
+    {
+      "id": 297,
+      "label": "Links and Joints",
+      "group": "ROBOT",
+      "cis": 14
+    },
+    {
+      "id": 298,
+      "label": "Degrees of Freedom",
+      "group": "ROBOT",
+      "cis": 3
+    },
+    {
+      "id": 299,
+      "label": "Joint Angle and Limits",
+      "group": "ROBOT",
+      "cis": 9
+    },
+    {
+      "id": 300,
+      "label": "Servo Power Supply",
+      "group": "ROBOT",
+      "cis": 2
+    },
+    {
+      "id": 301,
+      "label": "Joint Calibration",
+      "group": "ROBOT",
+      "cis": 1
+    },
+    {
+      "id": 302,
+      "label": "Arm Workspace",
+      "group": "ROBOT",
+      "cis": 2
+    },
+    {
+      "id": 303,
+      "label": "Forward Kinematics",
+      "group": "ROBOT",
+      "cis": 3
+    },
+    {
+      "id": 304,
+      "label": "Inverse Kinematics",
+      "group": "ROBOT",
+      "cis": 1
+    },
+    {
+      "id": 305,
+      "label": "Joint Torque",
+      "group": "ROBOT",
+      "cis": 1
+    },
+    {
+      "id": 306,
+      "label": "Robot Repeatability",
+      "group": "ROBOT",
+      "cis": 1
+    },
+    {
+      "id": 307,
+      "label": "Smooth Motion Profile",
+      "group": "ROBOT",
+      "cis": 1
+    },
+    {
+      "id": 308,
+      "label": "Emergency Stop",
+      "group": "ROBOT",
+      "cis": 2
+    },
+    {
+      "id": 309,
+      "label": "Two-Joint Arm Prototype",
+      "group": "ROBOT",
+      "cis": 1
+    },
+    {
+      "id": 310,
+      "label": "AI Agent",
+      "group": "ROBOT",
+      "cis": 2
+    },
+    {
+      "id": 311,
+      "label": "AI Command Validation",
+      "group": "ROBOT",
+      "cis": 1
+    }
+  ],
+  "edges": [
+    {
+      "from": 2,
+      "to": 1
+    },
+    {
+      "from": 3,
+      "to": 1
+    },
+    {
+      "from": 5,
+      "to": 4
+    },
+    {
+      "from": 6,
+      "to": 5
+    },
+    {
+      "from": 7,
+      "to": 6
+    },
+    {
+      "from": 8,
+      "to": 5
+    },
+    {
+      "from": 9,
+      "to": 6
+    },
+    {
+      "from": 9,
+      "to": 8
+    },
+    {
+      "from": 10,
+      "to": 7
+    },
+    {
+      "from": 11,
+      "to": 4
+    },
+    {
+      "from": 12,
+      "to": 11
+    },
+    {
+      "from": 13,
+      "to": 11
+    },
+    {
+      "from": 14,
+      "to": 13
+    },
+    {
+      "from": 14,
+      "to": 9
+    },
+    {
+      "from": 15,
+      "to": 3
+    },
+    {
+      "from": 16,
+      "to": 3
+    },
+    {
+      "from": 16,
+      "to": 4
+    },
+    {
+      "from": 17,
+      "to": 16
+    },
+    {
+      "from": 18,
+      "to": 16
+    },
+    {
+      "from": 19,
+      "to": 17
+    },
+    {
+      "from": 19,
+      "to": 15
+    },
+    {
+      "from": 19,
+      "to": 18
+    },
+    {
+      "from": 20,
+      "to": 3
+    },
+    {
+      "from": 21,
+      "to": 20
+    },
+    {
+      "from": 22,
+      "to": 14
+    },
+    {
+      "from": 22,
+      "to": 15
+    },
+    {
+      "from": 23,
+      "to": 1
+    },
+    {
+      "from": 24,
+      "to": 23
+    },
+    {
+      "from": 26,
+      "to": 25
+    },
+    {
+      "from": 27,
+      "to": 26
+    },
+    {
+      "from": 28,
+      "to": 26
+    },
+    {
+      "from": 29,
+      "to": 28
+    },
+    {
+      "from": 29,
+      "to": 27
+    },
+    {
+      "from": 30,
+      "to": 29
+    },
+    {
+      "from": 31,
+      "to": 29
+    },
+    {
+      "from": 32,
+      "to": 31
+    },
+    {
+      "from": 33,
+      "to": 31
+    },
+    {
+      "from": 34,
+      "to": 33
+    },
+    {
+      "from": 35,
+      "to": 27
+    },
+    {
+      "from": 35,
+      "to": 29
+    },
+    {
+      "from": 36,
+      "to": 34
+    },
+    {
+      "from": 37,
+      "to": 36
+    },
+    {
+      "from": 38,
+      "to": 36
+    },
+    {
+      "from": 39,
+      "to": 29
+    },
+    {
+      "from": 40,
+      "to": 30
+    },
+    {
+      "from": 41,
+      "to": 40
+    },
+    {
+      "from": 42,
+      "to": 30
+    },
+    {
+      "from": 42,
+      "to": 35
+    },
+    {
+      "from": 43,
+      "to": 30
+    },
+    {
+      "from": 44,
+      "to": 33
+    },
+    {
+      "from": 44,
+      "to": 43
+    },
+    {
+      "from": 45,
+      "to": 29
+    },
+    {
+      "from": 45,
+      "to": 35
+    },
+    {
+      "from": 46,
+      "to": 32
+    },
+    {
+      "from": 47,
+      "to": 32
+    },
+    {
+      "from": 48,
+      "to": 30
+    },
+    {
+      "from": 49,
+      "to": 48
+    },
+    {
+      "from": 50,
+      "to": 49
+    },
+    {
+      "from": 50,
+      "to": 16
+    },
+    {
+      "from": 51,
+      "to": 50
+    },
+    {
+      "from": 51,
+      "to": 6
+    },
+    {
+      "from": 52,
+      "to": 50
+    },
+    {
+      "from": 52,
+      "to": 15
+    },
+    {
+      "from": 53,
+      "to": 49
+    },
+    {
+      "from": 53,
+      "to": 21
+    },
+    {
+      "from": 54,
+      "to": 48
+    },
+    {
+      "from": 55,
+      "to": 48
+    },
+    {
+      "from": 56,
+      "to": 48
+    },
+    {
+      "from": 57,
+      "to": 54
+    },
+    {
+      "from": 58,
+      "to": 54
+    },
+    {
+      "from": 59,
+      "to": 49
+    },
+    {
+      "from": 60,
+      "to": 32
+    },
+    {
+      "from": 60,
+      "to": 50
+    },
+    {
+      "from": 61,
+      "to": 60
+    },
+    {
+      "from": 61,
+      "to": 45
+    },
+    {
+      "from": 62,
+      "to": 60
+    },
+    {
+      "from": 62,
+      "to": 40
+    },
+    {
+      "from": 63,
+      "to": 48
+    },
+    {
+      "from": 64,
+      "to": 63
+    },
+    {
+      "from": 65,
+      "to": 47
+    },
+    {
+      "from": 65,
+      "to": 63
+    },
+    {
+      "from": 66,
+      "to": 64
+    },
+    {
+      "from": 66,
+      "to": 34
+    },
+    {
+      "from": 67,
+      "to": 53
+    },
+    {
+      "from": 67,
+      "to": 52
+    },
+    {
+      "from": 67,
+      "to": 54
+    },
+    {
+      "from": 68,
+      "to": 63
+    },
+    {
+      "from": 69,
+      "to": 68
+    },
+    {
+      "from": 69,
+      "to": 45
+    },
+    {
+      "from": 70,
+      "to": 37
+    },
+    {
+      "from": 71,
+      "to": 70
+    },
+    {
+      "from": 71,
+      "to": 22
+    },
+    {
+      "from": 72,
+      "to": 71
+    },
+    {
+      "from": 73,
+      "to": 70
+    },
+    {
+      "from": 73,
+      "to": 10
+    },
+    {
+      "from": 74,
+      "to": 70
+    },
+    {
+      "from": 74,
+      "to": 14
+    },
+    {
+      "from": 75,
+      "to": 70
+    },
+    {
+      "from": 75,
+      "to": 18
+    },
+    {
+      "from": 76,
+      "to": 73
+    },
+    {
+      "from": 76,
+      "to": 74
+    },
+    {
+      "from": 77,
+      "to": 76
+    },
+    {
+      "from": 78,
+      "to": 76
+    },
+    {
+      "from": 79,
+      "to": 74
+    },
+    {
+      "from": 80,
+      "to": 79
+    },
+    {
+      "from": 80,
+      "to": 44
+    },
+    {
+      "from": 81,
+      "to": 70
+    },
+    {
+      "from": 81,
+      "to": 15
+    },
+    {
+      "from": 82,
+      "to": 81
+    },
+    {
+      "from": 82,
+      "to": 21
+    },
+    {
+      "from": 83,
+      "to": 73
+    },
+    {
+      "from": 83,
+      "to": 19
+    },
+    {
+      "from": 84,
+      "to": 70
+    },
+    {
+      "from": 85,
+      "to": 84
+    },
+    {
+      "from": 86,
+      "to": 85
+    },
+    {
+      "from": 86,
+      "to": 38
+    },
+    {
+      "from": 87,
+      "to": 84
+    },
+    {
+      "from": 88,
+      "to": 84
+    },
+    {
+      "from": 89,
+      "to": 65
+    },
+    {
+      "from": 89,
+      "to": 70
+    },
+    {
+      "from": 90,
+      "to": 69
+    },
+    {
+      "from": 90,
+      "to": 89
+    },
+    {
+      "from": 91,
+      "to": 24
+    },
+    {
+      "from": 91,
+      "to": 79
+    },
+    {
+      "from": 92,
+      "to": 76
+    },
+    {
+      "from": 92,
+      "to": 86
+    },
+    {
+      "from": 92,
+      "to": 81
+    },
+    {
+      "from": 93,
+      "to": 92
+    },
+    {
+      "from": 94,
+      "to": 30
+    },
+    {
+      "from": 95,
+      "to": 94
+    },
+    {
+      "from": 96,
+      "to": 94
+    },
+    {
+      "from": 97,
+      "to": 95
+    },
+    {
+      "from": 98,
+      "to": 56
+    },
+    {
+      "from": 98,
+      "to": 97
+    },
+    {
+      "from": 99,
+      "to": 98
+    },
+    {
+      "from": 100,
+      "to": 94
+    },
+    {
+      "from": 101,
+      "to": 55
+    },
+    {
+      "from": 101,
+      "to": 94
+    },
+    {
+      "from": 102,
+      "to": 101
+    },
+    {
+      "from": 102,
+      "to": 70
+    },
+    {
+      "from": 103,
+      "to": 94
+    },
+    {
+      "from": 103,
+      "to": 67
+    },
+    {
+      "from": 104,
+      "to": 103
+    },
+    {
+      "from": 105,
+      "to": 100
+    },
+    {
+      "from": 106,
+      "to": 96
+    },
+    {
+      "from": 106,
+      "to": 104
+    },
+    {
+      "from": 107,
+      "to": 106
+    },
+    {
+      "from": 108,
+      "to": 96
+    },
+    {
+      "from": 109,
+      "to": 4
+    },
+    {
+      "from": 110,
+      "to": 109
+    },
+    {
+      "from": 111,
+      "to": 7
+    },
+    {
+      "from": 112,
+      "to": 111
+    },
+    {
+      "from": 112,
+      "to": 109
+    },
+    {
+      "from": 113,
+      "to": 112
+    },
+    {
+      "from": 113,
+      "to": 18
+    },
+    {
+      "from": 114,
+      "to": 112
+    },
+    {
+      "from": 115,
+      "to": 113
+    },
+    {
+      "from": 115,
+      "to": 110
+    },
+    {
+      "from": 116,
+      "to": 115
+    },
+    {
+      "from": 117,
+      "to": 111
+    },
+    {
+      "from": 117,
+      "to": 116
+    },
+    {
+      "from": 118,
+      "to": 113
+    },
+    {
+      "from": 119,
+      "to": 112
+    },
+    {
+      "from": 119,
+      "to": 7
+    },
+    {
+      "from": 120,
+      "to": 119
+    },
+    {
+      "from": 120,
+      "to": 24
+    },
+    {
+      "from": 121,
+      "to": 109
+    },
+    {
+      "from": 122,
+      "to": 121
+    },
+    {
+      "from": 123,
+      "to": 122
+    },
+    {
+      "from": 123,
+      "to": 15
+    },
+    {
+      "from": 124,
+      "to": 114
+    },
+    {
+      "from": 124,
+      "to": 121
+    },
+    {
+      "from": 125,
+      "to": 124
+    },
+    {
+      "from": 126,
+      "to": 125
+    },
+    {
+      "from": 127,
+      "to": 4
+    },
+    {
+      "from": 127,
+      "to": 7
+    },
+    {
+      "from": 128,
+      "to": 127
+    },
+    {
+      "from": 129,
+      "to": 19
+    },
+    {
+      "from": 129,
+      "to": 4
+    },
+    {
+      "from": 130,
+      "to": 129
+    },
+    {
+      "from": 130,
+      "to": 15
+    },
+    {
+      "from": 131,
+      "to": 130
+    },
+    {
+      "from": 131,
+      "to": 76
+    },
+    {
+      "from": 132,
+      "to": 19
+    },
+    {
+      "from": 132,
+      "to": 52
+    },
+    {
+      "from": 133,
+      "to": 113
+    },
+    {
+      "from": 133,
+      "to": 41
+    },
+    {
+      "from": 135,
+      "to": 134
+    },
+    {
+      "from": 136,
+      "to": 135
+    },
+    {
+      "from": 137,
+      "to": 135
+    },
+    {
+      "from": 138,
+      "to": 137
+    },
+    {
+      "from": 139,
+      "to": 137
+    },
+    {
+      "from": 140,
+      "to": 137
+    },
+    {
+      "from": 141,
+      "to": 138
+    },
+    {
+      "from": 142,
+      "to": 138
+    },
+    {
+      "from": 143,
+      "to": 141
+    },
+    {
+      "from": 144,
+      "to": 142
+    },
+    {
+      "from": 145,
+      "to": 139
+    },
+    {
+      "from": 146,
+      "to": 145
+    },
+    {
+      "from": 147,
+      "to": 145
+    },
+    {
+      "from": 148,
+      "to": 135
+    },
+    {
+      "from": 149,
+      "to": 141
+    },
+    {
+      "from": 149,
+      "to": 148
+    },
+    {
+      "from": 150,
+      "to": 149
+    },
+    {
+      "from": 151,
+      "to": 148
+    },
+    {
+      "from": 152,
+      "to": 135
+    },
+    {
+      "from": 152,
+      "to": 48
+    },
+    {
+      "from": 153,
+      "to": 141
+    },
+    {
+      "from": 153,
+      "to": 142
+    },
+    {
+      "from": 153,
+      "to": 145
+    },
+    {
+      "from": 154,
+      "to": 153
+    },
+    {
+      "from": 154,
+      "to": 152
+    },
+    {
+      "from": 155,
+      "to": 145
+    },
+    {
+      "from": 155,
+      "to": 77
+    },
+    {
+      "from": 156,
+      "to": 140
+    },
+    {
+      "from": 156,
+      "to": 150
+    },
+    {
+      "from": 157,
+      "to": 151
+    },
+    {
+      "from": 157,
+      "to": 152
+    },
+    {
+      "from": 157,
+      "to": 156
+    },
+    {
+      "from": 158,
+      "to": 157
+    },
+    {
+      "from": 159,
+      "to": 152
+    },
+    {
+      "from": 159,
+      "to": 36
+    },
+    {
+      "from": 159,
+      "to": 146
+    },
+    {
+      "from": 160,
+      "to": 153
+    },
+    {
+      "from": 160,
+      "to": 155
+    },
+    {
+      "from": 160,
+      "to": 92
+    },
+    {
+      "from": 161,
+      "to": 135
+    },
+    {
+      "from": 162,
+      "to": 134
+    },
+    {
+      "from": 163,
+      "to": 162
+    },
+    {
+      "from": 164,
+      "to": 163
+    },
+    {
+      "from": 165,
+      "to": 164
+    },
+    {
+      "from": 165,
+      "to": 45
+    },
+    {
+      "from": 166,
+      "to": 135
+    },
+    {
+      "from": 166,
+      "to": 162
+    },
+    {
+      "from": 167,
+      "to": 166
+    },
+    {
+      "from": 167,
+      "to": 165
+    },
+    {
+      "from": 168,
+      "to": 166
+    },
+    {
+      "from": 168,
+      "to": 136
+    },
+    {
+      "from": 169,
+      "to": 168
+    },
+    {
+      "from": 170,
+      "to": 163
+    },
+    {
+      "from": 170,
+      "to": 87
+    },
+    {
+      "from": 171,
+      "to": 170
+    },
+    {
+      "from": 172,
+      "to": 166
+    },
+    {
+      "from": 172,
+      "to": 146
+    },
+    {
+      "from": 173,
+      "to": 171
+    },
+    {
+      "from": 173,
+      "to": 172
+    },
+    {
+      "from": 174,
+      "to": 173
+    },
+    {
+      "from": 174,
+      "to": 165
+    },
+    {
+      "from": 175,
+      "to": 172
+    },
+    {
+      "from": 176,
+      "to": 173
+    },
+    {
+      "from": 176,
+      "to": 141
+    },
+    {
+      "from": 177,
+      "to": 176
+    },
+    {
+      "from": 178,
+      "to": 177
+    },
+    {
+      "from": 178,
+      "to": 175
+    },
+    {
+      "from": 179,
+      "to": 171
+    },
+    {
+      "from": 179,
+      "to": 172
+    },
+    {
+      "from": 180,
+      "to": 179
+    },
+    {
+      "from": 180,
+      "to": 9
+    },
+    {
+      "from": 180,
+      "to": 139
+    },
+    {
+      "from": 181,
+      "to": 173
+    },
+    {
+      "from": 182,
+      "to": 171
+    },
+    {
+      "from": 183,
+      "to": 175
+    },
+    {
+      "from": 184,
+      "to": 169
+    },
+    {
+      "from": 184,
+      "to": 144
+    },
+    {
+      "from": 185,
+      "to": 165
+    },
+    {
+      "from": 185,
+      "to": 169
+    },
+    {
+      "from": 186,
+      "to": 61
+    },
+    {
+      "from": 186,
+      "to": 165
+    },
+    {
+      "from": 186,
+      "to": 159
+    },
+    {
+      "from": 187,
+      "to": 7
+    },
+    {
+      "from": 188,
+      "to": 187
+    },
+    {
+      "from": 189,
+      "to": 188
+    },
+    {
+      "from": 190,
+      "to": 189
+    },
+    {
+      "from": 191,
+      "to": 171
+    },
+    {
+      "from": 192,
+      "to": 190
+    },
+    {
+      "from": 192,
+      "to": 173
+    },
+    {
+      "from": 192,
+      "to": 191
+    },
+    {
+      "from": 193,
+      "to": 190
+    },
+    {
+      "from": 194,
+      "to": 190
+    },
+    {
+      "from": 195,
+      "to": 187
+    },
+    {
+      "from": 195,
+      "to": 171
+    },
+    {
+      "from": 195,
+      "to": 87
+    },
+    {
+      "from": 196,
+      "to": 189
+    },
+    {
+      "from": 196,
+      "to": 191
+    },
+    {
+      "from": 197,
+      "to": 195
+    },
+    {
+      "from": 197,
+      "to": 196
+    },
+    {
+      "from": 197,
+      "to": 24
+    },
+    {
+      "from": 198,
+      "to": 197
+    },
+    {
+      "from": 198,
+      "to": 92
+    },
+    {
+      "from": 199,
+      "to": 4
+    },
+    {
+      "from": 199,
+      "to": 187
+    },
+    {
+      "from": 200,
+      "to": 199
+    },
+    {
+      "from": 200,
+      "to": 129
+    },
+    {
+      "from": 201,
+      "to": 194
+    },
+    {
+      "from": 201,
+      "to": 179
+    },
+    {
+      "from": 202,
+      "to": 199
+    },
+    {
+      "from": 202,
+      "to": 180
+    },
+    {
+      "from": 202,
+      "to": 127
+    },
+    {
+      "from": 203,
+      "to": 199
+    },
+    {
+      "from": 203,
+      "to": 183
+    },
+    {
+      "from": 203,
+      "to": 194
+    },
+    {
+      "from": 204,
+      "to": 199
+    },
+    {
+      "from": 204,
+      "to": 182
+    },
+    {
+      "from": 204,
+      "to": 122
+    },
+    {
+      "from": 205,
+      "to": 199
+    },
+    {
+      "from": 205,
+      "to": 119
+    },
+    {
+      "from": 206,
+      "to": 173
+    },
+    {
+      "from": 206,
+      "to": 124
+    },
+    {
+      "from": 207,
+      "to": 206
+    },
+    {
+      "from": 207,
+      "to": 181
+    },
+    {
+      "from": 208,
+      "to": 206
+    },
+    {
+      "from": 208,
+      "to": 181
+    },
+    {
+      "from": 209,
+      "to": 208
+    },
+    {
+      "from": 209,
+      "to": 195
+    },
+    {
+      "from": 210,
+      "to": 199
+    },
+    {
+      "from": 210,
+      "to": 206
+    },
+    {
+      "from": 210,
+      "to": 143
+    },
+    {
+      "from": 211,
+      "to": 193
+    },
+    {
+      "from": 211,
+      "to": 157
+    },
+    {
+      "from": 211,
+      "to": 191
+    },
+    {
+      "from": 212,
+      "to": 5
+    },
+    {
+      "from": 213,
+      "to": 212
+    },
+    {
+      "from": 214,
+      "to": 212
+    },
+    {
+      "from": 215,
+      "to": 212
+    },
+    {
+      "from": 216,
+      "to": 215
+    },
+    {
+      "from": 217,
+      "to": 214
+    },
+    {
+      "from": 218,
+      "to": 212
+    },
+    {
+      "from": 219,
+      "to": 218
+    },
+    {
+      "from": 219,
+      "to": 216
+    },
+    {
+      "from": 220,
+      "to": 219
+    },
+    {
+      "from": 220,
+      "to": 213
+    },
+    {
+      "from": 221,
+      "to": 220
+    },
+    {
+      "from": 221,
+      "to": 129
+    },
+    {
+      "from": 222,
+      "to": 214
+    },
+    {
+      "from": 223,
+      "to": 222
+    },
+    {
+      "from": 223,
+      "to": 217
+    },
+    {
+      "from": 223,
+      "to": 200
+    },
+    {
+      "from": 224,
+      "to": 212
+    },
+    {
+      "from": 224,
+      "to": 183
+    },
+    {
+      "from": 225,
+      "to": 199
+    },
+    {
+      "from": 225,
+      "to": 216
+    },
+    {
+      "from": 226,
+      "to": 225
+    },
+    {
+      "from": 226,
+      "to": 144
+    },
+    {
+      "from": 226,
+      "to": 218
+    },
+    {
+      "from": 227,
+      "to": 212
+    },
+    {
+      "from": 227,
+      "to": 15
+    },
+    {
+      "from": 228,
+      "to": 227
+    },
+    {
+      "from": 228,
+      "to": 20
+    },
+    {
+      "from": 229,
+      "to": 228
+    },
+    {
+      "from": 229,
+      "to": 72
+    },
+    {
+      "from": 230,
+      "to": 184
+    },
+    {
+      "from": 230,
+      "to": 224
+    },
+    {
+      "from": 230,
+      "to": 199
+    },
+    {
+      "from": 231,
+      "to": 184
+    },
+    {
+      "from": 232,
+      "to": 231
+    },
+    {
+      "from": 232,
+      "to": 146
+    },
+    {
+      "from": 233,
+      "to": 232
+    },
+    {
+      "from": 233,
+      "to": 6
+    },
+    {
+      "from": 234,
+      "to": 232
+    },
+    {
+      "from": 234,
+      "to": 220
+    },
+    {
+      "from": 235,
+      "to": 232
+    },
+    {
+      "from": 236,
+      "to": 235
+    },
+    {
+      "from": 237,
+      "to": 219
+    },
+    {
+      "from": 237,
+      "to": 232
+    },
+    {
+      "from": 238,
+      "to": 235
+    },
+    {
+      "from": 238,
+      "to": 152
+    },
+    {
+      "from": 239,
+      "to": 233
+    },
+    {
+      "from": 240,
+      "to": 229
+    },
+    {
+      "from": 240,
+      "to": 220
+    },
+    {
+      "from": 240,
+      "to": 131
+    },
+    {
+      "from": 241,
+      "to": 240
+    },
+    {
+      "from": 241,
+      "to": 217
+    },
+    {
+      "from": 242,
+      "to": 241
+    },
+    {
+      "from": 242,
+      "to": 71
+    },
+    {
+      "from": 243,
+      "to": 129
+    },
+    {
+      "from": 243,
+      "to": 142
+    },
+    {
+      "from": 244,
+      "to": 20
+    },
+    {
+      "from": 244,
+      "to": 19
+    },
+    {
+      "from": 245,
+      "to": 244
+    },
+    {
+      "from": 246,
+      "to": 245
+    },
+    {
+      "from": 246,
+      "to": 212
+    },
+    {
+      "from": 247,
+      "to": 245
+    },
+    {
+      "from": 247,
+      "to": 63
+    },
+    {
+      "from": 248,
+      "to": 247
+    },
+    {
+      "from": 249,
+      "to": 247
+    },
+    {
+      "from": 249,
+      "to": 18
+    },
+    {
+      "from": 250,
+      "to": 246
+    },
+    {
+      "from": 250,
+      "to": 21
+    },
+    {
+      "from": 251,
+      "to": 250
+    },
+    {
+      "from": 252,
+      "to": 251
+    },
+    {
+      "from": 253,
+      "to": 119
+    },
+    {
+      "from": 253,
+      "to": 7
+    },
+    {
+      "from": 254,
+      "to": 253
+    },
+    {
+      "from": 254,
+      "to": 250
+    },
+    {
+      "from": 254,
+      "to": 88
+    },
+    {
+      "from": 255,
+      "to": 244
+    },
+    {
+      "from": 256,
+      "to": 255
+    },
+    {
+      "from": 256,
+      "to": 21
+    },
+    {
+      "from": 257,
+      "to": 249
+    },
+    {
+      "from": 258,
+      "to": 257
+    },
+    {
+      "from": 258,
+      "to": 137
+    },
+    {
+      "from": 259,
+      "to": 257
+    },
+    {
+      "from": 259,
+      "to": 41
+    },
+    {
+      "from": 260,
+      "to": 257
+    },
+    {
+      "from": 260,
+      "to": 255
+    },
+    {
+      "from": 261,
+      "to": 220
+    },
+    {
+      "from": 261,
+      "to": 255
+    },
+    {
+      "from": 262,
+      "to": 254
+    },
+    {
+      "from": 263,
+      "to": 249
+    },
+    {
+      "from": 263,
+      "to": 255
+    },
+    {
+      "from": 264,
+      "to": 263
+    },
+    {
+      "from": 264,
+      "to": 246
+    },
+    {
+      "from": 264,
+      "to": 228
+    },
+    {
+      "from": 265,
+      "to": 264
+    },
+    {
+      "from": 266,
+      "to": 120
+    },
+    {
+      "from": 266,
+      "to": 263
+    },
+    {
+      "from": 267,
+      "to": 264
+    },
+    {
+      "from": 267,
+      "to": 266
+    },
+    {
+      "from": 268,
+      "to": 19
+    },
+    {
+      "from": 269,
+      "to": 268
+    },
+    {
+      "from": 269,
+      "to": 48
+    },
+    {
+      "from": 270,
+      "to": 268
+    },
+    {
+      "from": 271,
+      "to": 270
+    },
+    {
+      "from": 271,
+      "to": 30
+    },
+    {
+      "from": 272,
+      "to": 271
+    },
+    {
+      "from": 273,
+      "to": 270
+    },
+    {
+      "from": 273,
+      "to": 234
+    },
+    {
+      "from": 274,
+      "to": 273
+    },
+    {
+      "from": 274,
+      "to": 93
+    },
+    {
+      "from": 275,
+      "to": 232
+    },
+    {
+      "from": 275,
+      "to": 270
+    },
+    {
+      "from": 276,
+      "to": 270
+    },
+    {
+      "from": 276,
+      "to": 275
+    },
+    {
+      "from": 277,
+      "to": 244
+    },
+    {
+      "from": 278,
+      "to": 277
+    },
+    {
+      "from": 278,
+      "to": 269
+    },
+    {
+      "from": 279,
+      "to": 23
+    },
+    {
+      "from": 280,
+      "to": 23
+    },
+    {
+      "from": 280,
+      "to": 70
+    },
+    {
+      "from": 281,
+      "to": 94
+    },
+    {
+      "from": 282,
+      "to": 281
+    },
+    {
+      "from": 283,
+      "to": 282
+    },
+    {
+      "from": 283,
+      "to": 84
+    },
+    {
+      "from": 284,
+      "to": 281
+    },
+    {
+      "from": 285,
+      "to": 30
+    },
+    {
+      "from": 286,
+      "to": 285
+    },
+    {
+      "from": 286,
+      "to": 23
+    },
+    {
+      "from": 287,
+      "to": 27
+    },
+    {
+      "from": 288,
+      "to": 27
+    },
+    {
+      "from": 289,
+      "to": 29
+    },
+    {
+      "from": 289,
+      "to": 125
+    },
+    {
+      "from": 290,
+      "to": 24
+    },
+    {
+      "from": 290,
+      "to": 91
+    },
+    {
+      "from": 291,
+      "to": 280
+    },
+    {
+      "from": 292,
+      "to": 279
+    },
+    {
+      "from": 292,
+      "to": 286
+    },
+    {
+      "from": 292,
+      "to": 290
+    },
+    {
+      "from": 293,
+      "to": 265
+    },
+    {
+      "from": 293,
+      "to": 242
+    },
+    {
+      "from": 293,
+      "to": 277
+    },
+    {
+      "from": 294,
+      "to": 293
+    },
+    {
+      "from": 294,
+      "to": 246
+    },
+    {
+      "from": 295,
+      "to": 294
+    },
+    {
+      "from": 295,
+      "to": 274
+    },
+    {
+      "from": 295,
+      "to": 276
+    },
+    {
+      "from": 296,
+      "to": 2
+    },
+    {
+      "from": 296,
+      "to": 206
+    },
+    {
+      "from": 297,
+      "to": 296
+    },
+    {
+      "from": 298,
+      "to": 297
+    },
+    {
+      "from": 299,
+      "to": 297
+    },
+    {
+      "from": 299,
+      "to": 207
+    },
+    {
+      "from": 300,
+      "to": 207
+    },
+    {
+      "from": 300,
+      "to": 197
+    },
+    {
+      "from": 301,
+      "to": 299
+    },
+    {
+      "from": 301,
+      "to": 223
+    },
+    {
+      "from": 302,
+      "to": 298
+    },
+    {
+      "from": 302,
+      "to": 299
+    },
+    {
+      "from": 303,
+      "to": 299
+    },
+    {
+      "from": 303,
+      "to": 110
+    },
+    {
+      "from": 304,
+      "to": 303
+    },
+    {
+      "from": 304,
+      "to": 302
+    },
+    {
+      "from": 305,
+      "to": 116
+    },
+    {
+      "from": 305,
+      "to": 297
+    },
+    {
+      "from": 306,
+      "to": 296
+    },
+    {
+      "from": 306,
+      "to": 214
+    },
+    {
+      "from": 306,
+      "to": 215
+    },
+    {
+      "from": 307,
+      "to": 299
+    },
+    {
+      "from": 307,
+      "to": 122
+    },
+    {
+      "from": 308,
+      "to": 296
+    },
+    {
+      "from": 308,
+      "to": 24
+    },
+    {
+      "from": 309,
+      "to": 303
+    },
+    {
+      "from": 309,
+      "to": 300
+    },
+    {
+      "from": 309,
+      "to": 263
+    },
+    {
+      "from": 310,
+      "to": 30
+    },
+    {
+      "from": 310,
+      "to": 43
+    },
+    {
+      "from": 311,
+      "to": 310
+    },
+    {
+      "from": 311,
+      "to": 299
+    },
+    {
+      "from": 311,
+      "to": 308
+    },
+    {
+      "from": 311,
+      "to": 291
+    }
+  ]
+}
