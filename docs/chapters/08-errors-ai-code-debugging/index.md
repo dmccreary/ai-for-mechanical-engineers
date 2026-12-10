@@ -102,7 +102,7 @@ An `IndentationError` is a kind of syntax error, so it follows the same rules.
 
 ### Runtime Error
 
-A **runtime error** is a failure that happens while a program is running. The grammar was fine, so Python started, ran line after line, and then reached an instruction it could not carry out. Python stops at that line and *raises an exception*, which is a named error with a message. Everything before the failing line has already run, so any `print` output before it still appears. Nothing after it runs.
+A **runtime error** is a failure that happens while a program is running. The grammar was fine, so Python started, ran line after line, and then reached an instruction it could not carry out. Python stops at that line and *raises an exception*, which is a named error with a message. It prints a **traceback**, a report of the line where it stopped and the calls that led there, ending with the exception's name and message. Everything before the failing line has already run, so any `print` output before it still appears. Nothing after it runs.
 
 **Worked example.** This is the same torque program, now with a typing slip on line 5: `distnace_m` for `distance_m`. A `print("Start")` is added at the top to show which lines ran.
 
