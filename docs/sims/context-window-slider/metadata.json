@@ -1,0 +1,23 @@
+{
+  "title": "Context Window Slider",
+  "description": "The learner will calculate the exchange number at which a conversation overflows a given context window, and state which early instruction is lost.",
+  "creator": "AI for Mechanical Engineers",
+  "author": "Dan McCreary",
+  "date": "2026-12-09",
+  "subject": [
+    "AI for Mechanical Engineers"
+  ],
+  "type": "Interactive Simulation",
+  "format": "text/html",
+  "language": "en",
+  "rights": "CC BY-NC-SA 4.0",
+  "identifier": "context-window-slider",
+  "library": "p5.js",
+  "bloomLevel": "Apply",
+  "bloomVerb": "calculate",
+  "completion_status": "scaffold",
+  "chapter_number": 2,
+  "chapter_title": "How AI Assistants Work and Where They Fail",
+  "chapter_dir": "02-how-ai-assistants-work",
+  "chapter_rel_dir": "chapters/02-how-ai-assistants-work"
+}

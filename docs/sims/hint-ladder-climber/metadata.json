@@ -1,0 +1,23 @@
+{
+  "title": "Hint Ladder Climber",
+  "description": "The learner will use a five-rung hint ladder, one rung at a time, to reach a correct torque within 0.0005 N·m on two problems, after first committing an unaided attempt.",
+  "creator": "AI for Mechanical Engineers",
+  "author": "Dan McCreary",
+  "date": "2026-12-09",
+  "subject": [
+    "AI for Mechanical Engineers"
+  ],
+  "type": "Interactive Simulation",
+  "format": "text/html",
+  "language": "en",
+  "rights": "CC BY-NC-SA 4.0",
+  "identifier": "hint-ladder-climber",
+  "library": "p5.js",
+  "bloomLevel": "Apply",
+  "bloomVerb": "use",
+  "completion_status": "scaffold",
+  "chapter_number": 6,
+  "chapter_title": "Learning with AI and Academic Integrity",
+  "chapter_dir": "06-learning-with-ai-integrity",
+  "chapter_rel_dir": "chapters/06-learning-with-ai-integrity"
+}

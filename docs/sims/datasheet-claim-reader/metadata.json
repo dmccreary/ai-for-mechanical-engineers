@@ -1,0 +1,23 @@
+{
+  "title": "Datasheet Claim Reader",
+  "description": "The learner will use an illustrative servo data sheet to answer six questions by selecting the row that applies to the stated condition and then choosing the correct verdict, with at least 5 of 6 correct on the first attempt.",
+  "creator": "AI for Mechanical Engineers",
+  "author": "Dan McCreary",
+  "date": "2026-12-09",
+  "subject": [
+    "AI for Mechanical Engineers"
+  ],
+  "type": "Interactive Simulation",
+  "format": "text/html",
+  "language": "en",
+  "rights": "CC BY-NC-SA 4.0",
+  "identifier": "datasheet-claim-reader",
+  "library": "p5.js",
+  "bloomLevel": "Apply",
+  "bloomVerb": "use",
+  "completion_status": "scaffold",
+  "chapter_number": 5,
+  "chapter_title": "Verifying AI Output",
+  "chapter_dir": "05-verifying-ai-output",
+  "chapter_rel_dir": "chapters/05-verifying-ai-output"
+}

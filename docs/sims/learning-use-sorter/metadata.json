@@ -1,0 +1,23 @@
+{
+  "title": "Learning Use Sorter",
+  "description": "The learner will judge whether each of 12 described uses of an AI assistant is tutor use, answer-machine use, or a case for working without AI, with at least 10 of 12 correct on the first placement.",
+  "creator": "AI for Mechanical Engineers",
+  "author": "Dan McCreary",
+  "date": "2026-12-09",
+  "subject": [
+    "AI for Mechanical Engineers"
+  ],
+  "type": "Interactive Simulation",
+  "format": "text/html",
+  "language": "en",
+  "rights": "CC BY-NC-SA 4.0",
+  "identifier": "learning-use-sorter",
+  "library": "p5.js",
+  "bloomLevel": "Evaluate",
+  "bloomVerb": "judge",
+  "completion_status": "scaffold",
+  "chapter_number": 6,
+  "chapter_title": "Learning with AI and Academic Integrity",
+  "chapter_dir": "06-learning-with-ai-integrity",
+  "chapter_rel_dir": "chapters/06-learning-with-ai-integrity"
+}

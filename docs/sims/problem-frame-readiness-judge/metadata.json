@@ -1,0 +1,23 @@
+{
+  "title": "Problem Frame Readiness Judge",
+  "description": "The learner will judge whether each of 8 problem cards is ready to decide, and name the faulty field of each card that is not, with at least 7 of the 8 judgments correct.",
+  "creator": "AI for Mechanical Engineers",
+  "author": "Dan McCreary",
+  "date": "2026-12-09",
+  "subject": [
+    "AI for Mechanical Engineers"
+  ],
+  "type": "Interactive Simulation",
+  "format": "text/html",
+  "language": "en",
+  "rights": "CC BY-NC-SA 4.0",
+  "identifier": "problem-frame-readiness-judge",
+  "library": "p5.js",
+  "bloomLevel": "Evaluate",
+  "bloomVerb": "judge",
+  "completion_status": "scaffold",
+  "chapter_number": 3,
+  "chapter_title": "Framing Engineering Problems and Writing Prompts",
+  "chapter_dir": "03-framing-problems-prompts",
+  "chapter_rel_dir": "chapters/03-framing-problems-prompts"
+}

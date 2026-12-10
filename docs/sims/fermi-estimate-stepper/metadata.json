@@ -1,0 +1,39 @@
+{
+  "title": "Fermi Estimate Stepper",
+  "description": "Estimate the mass of the air in a classroom from four factors.",
+  "creator": "AI for Mechanical Engineers",
+  "author": "Dan McCreary",
+  "date": "2026-12-09",
+  "subject": [
+    "AI for Mechanical Engineers"
+  ],
+  "type": "Interactive Simulation",
+  "format": "text/html",
+  "language": "en",
+  "rights": "CC BY-NC-SA 4.0",
+  "identifier": "fermi-estimate-stepper",
+  "library": "p5.js",
+  "bloomLevel": "Apply",
+  "bloomVerb": "solve",
+  "completion_status": "built",
+  "chapter_number": 1,
+  "chapter_title": "Engineering, Units, and Estimation",
+  "chapter_dir": "01-engineering-units-estimation",
+  "chapter_rel_dir": "chapters/01-engineering-units-estimation",
+  "canvasHeight": 580,
+  "educational": {
+    "learningObjective": "The learner will solve a Fermi estimate of the mass of air in a classroom by estimating four factors and multiplying them, with each factor within a factor of two of its reference value and the final answer within one power of ten of the reference result.",
+    "bloomLevel": "Apply",
+    "bloomVerb": "solve",
+    "gradeLevel": "Undergraduate (first year)",
+    "duration": "10 minutes"
+  },
+  "pedagogical": {
+    "instructionalStrategy": "Predict, commit, then read feedback",
+    "assessmentQuestions": [
+      "Which of your four factors was furthest off? How much did it change the answer?",
+      "Why can errors in different factors partly cancel?",
+      "List the factors for a Fermi estimate of the mass of water in a swimming pool."
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "title": "Decision Matrix Weight Explorer",
+  "description": "The learner will judge whether the pod-mount matrix's winner is robust by predicting the base winner, predicting the effect of one-point and two-point weight changes, and choosing the statement that best defends the decision, with all 4 answers correct on the first commit.",
+  "creator": "AI for Mechanical Engineers",
+  "author": "Dan McCreary",
+  "date": "2026-12-09",
+  "subject": [
+    "AI for Mechanical Engineers"
+  ],
+  "type": "Interactive Simulation",
+  "format": "text/html",
+  "language": "en",
+  "rights": "CC BY-NC-SA 4.0",
+  "identifier": "decision-matrix-weight-explorer",
+  "library": "p5.js",
+  "bloomLevel": "Evaluate",
+  "bloomVerb": "judge",
+  "completion_status": "scaffold",
+  "chapter_number": 15,
+  "chapter_title": "Engineering Design with AI",
+  "chapter_dir": "15-engineering-design-ai",
+  "chapter_rel_dir": "chapters/15-engineering-design-ai"
+}

@@ -1,0 +1,23 @@
+{
+  "title": "Motion Interval Calculator",
+  "description": "The learner will calculate displacement, distance traveled, average velocity, average speed, acceleration, final velocity, and distance covered for eight one-dimensional hand motions, with each answer within 2% of the model value and with the correct sign.",
+  "creator": "AI for Mechanical Engineers",
+  "author": "Dan McCreary",
+  "date": "2026-12-09",
+  "subject": [
+    "AI for Mechanical Engineers"
+  ],
+  "type": "Interactive Simulation",
+  "format": "text/html",
+  "language": "en",
+  "rights": "CC BY-NC-SA 4.0",
+  "identifier": "motion-interval-calculator",
+  "library": "p5.js",
+  "bloomLevel": "Apply",
+  "bloomVerb": "calculate",
+  "completion_status": "scaffold",
+  "chapter_number": 9,
+  "chapter_title": "Mechanics Models Checked with AI",
+  "chapter_dir": "09-mechanics-models-ai",
+  "chapter_rel_dir": "chapters/09-mechanics-models-ai"
+}

@@ -1,0 +1,23 @@
+{
+  "title": "Error Kind Sorter",
+  "description": "The learner will classify each of 9 short Python programs as a syntax error, a runtime error, or a logic error, given the program and what it printed, with at least 7 of 9 correct on the first attempt.",
+  "creator": "AI for Mechanical Engineers",
+  "author": "Dan McCreary",
+  "date": "2026-12-09",
+  "subject": [
+    "AI for Mechanical Engineers"
+  ],
+  "type": "Interactive Simulation",
+  "format": "text/html",
+  "language": "en",
+  "rights": "CC BY-NC-SA 4.0",
+  "identifier": "error-kind-sorter",
+  "library": "p5.js",
+  "bloomLevel": "Understand",
+  "bloomVerb": "classify",
+  "completion_status": "scaffold",
+  "chapter_number": 8,
+  "chapter_title": "Errors, AI-Generated Code, and Debugging",
+  "chapter_dir": "08-errors-ai-code-debugging",
+  "chapter_rel_dir": "chapters/08-errors-ai-code-debugging"
+}

@@ -1,0 +1,23 @@
+{
+  "title": "Sled Acceleration Predictor",
+  "description": "The learner will calculate the normal force, the friction force, and the acceleration of a 0.50 kg sled pulled by a string, for six combinations of pull force, pull angle, and friction coefficient, with each value within 0.05 of the model value.",
+  "creator": "AI for Mechanical Engineers",
+  "author": "Dan McCreary",
+  "date": "2026-12-09",
+  "subject": [
+    "AI for Mechanical Engineers"
+  ],
+  "type": "Interactive Simulation",
+  "format": "text/html",
+  "language": "en",
+  "rights": "CC BY-NC-SA 4.0",
+  "identifier": "sled-acceleration-predictor",
+  "library": "p5.js",
+  "bloomLevel": "Apply",
+  "bloomVerb": "calculate",
+  "completion_status": "scaffold",
+  "chapter_number": 9,
+  "chapter_title": "Mechanics Models Checked with AI",
+  "chapter_dir": "09-mechanics-models-ai",
+  "chapter_rel_dir": "chapters/09-mechanics-models-ai"
+}

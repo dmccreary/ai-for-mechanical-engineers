@@ -1,0 +1,15 @@
+{
+  "sim_id": "token-splitter-estimator",
+  "diagram_name": "Token Splitter and Estimator",
+  "chapter_number": 2,
+  "chapter_title": "How AI Assistants Work and Where They Fail",
+  "chapter_dir": "02-how-ai-assistants-work",
+  "chapter_rel_dir": "chapters/02-how-ai-assistants-work",
+  "library": "p5.js",
+  "bloom_level": "Apply",
+  "bloom_verb": "estimate",
+  "learning_objective": "The learner will estimate the token count of a text from its word count and content type, landing within 25% of the sim's displayed count for at least 4 of 5 passages.",
+  "completion_status": "specified",
+  "extracted_date": "2026-12-09",
+  "specification": "Type: microsim\n**sim-id:** token-splitter-estimator<br/>\n**Library:** p5.js<br/>\n**Status:** Specified<br/>\n**Bloom Level:** Apply<br/>\n**Bloom Verb:** estimate<br/>\n**Learning Objective:** The learner will estimate the token count of a text from its word count and content type, landing within 25% of the sim's displayed count for at least 4 of 5 passages.\n\n**Prerequisites:** token, tokenizer, the three-quarters-of-a-word rule of thumb (all defined in the section \"Token\" above).\n\n**Evidence of Mastery:** For each of 5 passages the learner commits an estimate before the sim reveals its count. An estimate is correct when it is within 25% of the displayed count. Mastery is 4 of 5 correct. Reading the revealed count without first committing an estimate is not evidence.\n\n**Misconceptions:** (1) One token is one word. (2) Numbers and equations cost the same as plain words. (3) Token counts only matter for cost.\n\n**Instructional Rationale:** Estimation is an Apply task. The learner uses a rule on new text and then sees how well it worked, which builds a feel for where the rule breaks, such as on code and numbers.\n\n**Content:**\n\nFive fixed passages, each shown with its word count: (1) a plain-English paragraph of 60 words, (2) a 60-word paragraph full of part numbers and units, (3) a six-line MicroPython snippet, (4) a short equation block with a worked calculation, (5) a 60-word paragraph in Spanish. Each passage has a precomputed illustrative token split and count stored in the sim. The sim labels these as \"illustrative splits; real tokenizers differ.\"\n\n**Learner Activity:**\n\n1. The learner reads a passage and its word count and types an estimated token count.\n2. The sim reveals the split as colored chips, the count, and the ratio of tokens to words.\n3. After five passages a summary shows the ratio for each content type and the learner's score.\n\n**Feedback:** \"Within 25%: good estimate\" or \"Off by x%: this kind of text uses more tokens per word than prose.\" The summary lists which content types used the most tokens per word.\n\n**Starting State:** The first passage and an empty estimate box.\n\n**Chapter Anchors:** The 0.75 words-per-token rule, the 20% allowance for code and equations, and the sentence \"The shoulder servo needs 0.0294 N·m\" with its illustrative split."
+}

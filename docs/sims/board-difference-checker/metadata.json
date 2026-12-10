@@ -1,0 +1,23 @@
+{
+  "title": "Board Difference Checker",
+  "description": "The learner will judge which of four categories each of 12 statements about the Raspberry Pi Pico and Pico 2 W belongs to, with at least 10 of 12 correct on the first attempt.",
+  "creator": "AI for Mechanical Engineers",
+  "author": "Dan McCreary",
+  "date": "2026-12-09",
+  "subject": [
+    "AI for Mechanical Engineers"
+  ],
+  "type": "Interactive Simulation",
+  "format": "text/html",
+  "language": "en",
+  "rights": "CC BY-NC-SA 4.0",
+  "identifier": "board-difference-checker",
+  "library": "p5.js",
+  "bloomLevel": "Evaluate",
+  "bloomVerb": "judge",
+  "completion_status": "scaffold",
+  "chapter_number": 10,
+  "chapter_title": "Raspberry Pi Pico and MicroPython",
+  "chapter_dir": "10-pico-micropython",
+  "chapter_rel_dir": "chapters/10-pico-micropython"
+}

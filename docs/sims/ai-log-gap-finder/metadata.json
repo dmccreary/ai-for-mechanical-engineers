@@ -1,0 +1,23 @@
+{
+  "title": "AI Log Gap Finder",
+  "description": "The learner will distinguish, for each of 8 AI use log entries, whether the entry is complete or which one of its six required parts is missing or too vague to count, with at least 7 of 8 correct.",
+  "creator": "AI for Mechanical Engineers",
+  "author": "Dan McCreary",
+  "date": "2026-12-09",
+  "subject": [
+    "AI for Mechanical Engineers"
+  ],
+  "type": "Interactive Simulation",
+  "format": "text/html",
+  "language": "en",
+  "rights": "CC BY-NC-SA 4.0",
+  "identifier": "ai-log-gap-finder",
+  "library": "p5.js",
+  "bloomLevel": "Analyze",
+  "bloomVerb": "distinguish",
+  "completion_status": "scaffold",
+  "chapter_number": 6,
+  "chapter_title": "Learning with AI and Academic Integrity",
+  "chapter_dir": "06-learning-with-ai-integrity",
+  "chapter_rel_dir": "chapters/06-learning-with-ai-integrity"
+}

@@ -1,0 +1,23 @@
+{
+  "title": "Training Data Coverage Explorer",
+  "description": "The learner will differentiate between a prediction made inside the range of the training data and one made outside it, by choosing a training range and identifying the current above which the model's prediction departs from the servo's true torque by more than 10%.",
+  "creator": "AI for Mechanical Engineers",
+  "author": "Dan McCreary",
+  "date": "2026-12-09",
+  "subject": [
+    "AI for Mechanical Engineers"
+  ],
+  "type": "Interactive Simulation",
+  "format": "text/html",
+  "language": "en",
+  "rights": "CC BY-NC-SA 4.0",
+  "identifier": "training-data-coverage-explorer",
+  "library": "p5.js",
+  "bloomLevel": "Analyze",
+  "bloomVerb": "differentiate",
+  "completion_status": "scaffold",
+  "chapter_number": 2,
+  "chapter_title": "How AI Assistants Work and Where They Fail",
+  "chapter_dir": "02-how-ai-assistants-work",
+  "chapter_rel_dir": "chapters/02-how-ai-assistants-work"
+}

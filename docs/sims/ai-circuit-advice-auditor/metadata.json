@@ -1,0 +1,23 @@
+{
+  "title": "AI Circuit Advice Auditor",
+  "description": "The learner will judge ten statements from an assistant's wiring and circuit advice as accept or reject, and name the fault in each rejected statement, using Ohm's law, power, and the Pico voltage limits, in 8 of 10 statements.",
+  "creator": "AI for Mechanical Engineers",
+  "author": "Dan McCreary",
+  "date": "2026-12-09",
+  "subject": [
+    "AI for Mechanical Engineers"
+  ],
+  "type": "Interactive Simulation",
+  "format": "text/html",
+  "language": "en",
+  "rights": "CC BY-NC-SA 4.0",
+  "identifier": "ai-circuit-advice-auditor",
+  "library": "p5.js",
+  "bloomLevel": "Evaluate",
+  "bloomVerb": "judge",
+  "completion_status": "scaffold",
+  "chapter_number": 11,
+  "chapter_title": "Electricity and Circuit Safety",
+  "chapter_dir": "11-electricity-circuit-safety",
+  "chapter_rel_dir": "chapters/11-electricity-circuit-safety"
+}

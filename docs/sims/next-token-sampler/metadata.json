@@ -1,0 +1,23 @@
+{
+  "title": "Next-Token Sampler",
+  "description": "The learner will predict how changing the temperature changes the spread of sampled next tokens, by ordering the temperature settings from least to most varied output before seeing the results.",
+  "creator": "AI for Mechanical Engineers",
+  "author": "Dan McCreary",
+  "date": "2026-12-09",
+  "subject": [
+    "AI for Mechanical Engineers"
+  ],
+  "type": "Interactive Simulation",
+  "format": "text/html",
+  "language": "en",
+  "rights": "CC BY-NC-SA 4.0",
+  "identifier": "next-token-sampler",
+  "library": "p5.js",
+  "bloomLevel": "Understand",
+  "bloomVerb": "predict",
+  "completion_status": "scaffold",
+  "chapter_number": 2,
+  "chapter_title": "How AI Assistants Work and Where They Fail",
+  "chapter_dir": "02-how-ai-assistants-work",
+  "chapter_rel_dir": "chapters/02-how-ai-assistants-work"
+}

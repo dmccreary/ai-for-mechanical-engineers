@@ -1,0 +1,23 @@
+{
+  "title": "Safeguard Adequacy Judge",
+  "description": "The learner will assess whether the safeguards present in each of eight set-ups for an AI-commanded arm are adequate, and name the missing safeguard in each inadequate set-up, with at least 7 of 8 correct on the first attempt.",
+  "creator": "AI for Mechanical Engineers",
+  "author": "Dan McCreary",
+  "date": "2026-12-09",
+  "subject": [
+    "AI for Mechanical Engineers"
+  ],
+  "type": "Interactive Simulation",
+  "format": "text/html",
+  "language": "en",
+  "rights": "CC BY-NC-SA 4.0",
+  "identifier": "safeguard-adequacy-judge",
+  "library": "html",
+  "bloomLevel": "Evaluate",
+  "bloomVerb": "assess",
+  "completion_status": "scaffold",
+  "chapter_number": 16,
+  "chapter_title": "Robot Arms and Safe AI Control",
+  "chapter_dir": "16-robot-arms-safe-ai",
+  "chapter_rel_dir": "chapters/16-robot-arms-safe-ai"
+}

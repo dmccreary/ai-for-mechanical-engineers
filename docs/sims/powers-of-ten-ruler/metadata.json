@@ -1,0 +1,39 @@
+{
+  "title": "Powers of Ten Ruler",
+  "description": "Estimate the power of ten of ten everyday and engineering quantities on a logarithmic ruler.",
+  "creator": "AI for Mechanical Engineers",
+  "author": "Dan McCreary",
+  "date": "2026-12-09",
+  "subject": [
+    "AI for Mechanical Engineers"
+  ],
+  "type": "Interactive Simulation",
+  "format": "text/html",
+  "language": "en",
+  "rights": "CC BY-NC-SA 4.0",
+  "identifier": "powers-of-ten-ruler",
+  "library": "p5.js",
+  "bloomLevel": "Apply",
+  "bloomVerb": "apply",
+  "completion_status": "built",
+  "chapter_number": 1,
+  "chapter_title": "Engineering, Units, and Estimation",
+  "chapter_dir": "01-engineering-units-estimation",
+  "chapter_rel_dir": "chapters/01-engineering-units-estimation",
+  "canvasHeight": 540,
+  "educational": {
+    "learningObjective": "The learner will apply order-of-magnitude reasoning to estimate the power of ten of 10 everyday and engineering quantities, with at least 8 of the 10 estimates within one power of ten of the true order.",
+    "bloomLevel": "Apply",
+    "bloomVerb": "apply",
+    "gradeLevel": "Undergraduate (first year)",
+    "duration": "10 minutes"
+  },
+  "pedagogical": {
+    "instructionalStrategy": "Predict, commit, then read feedback",
+    "assessmentQuestions": [
+      "Why is 8.6 × 10⁴ s of order 10⁵ and not 10⁴?",
+      "Which familiar objects can you use as anchors for 10⁻³ m, 10⁰ m, and 10³ m?",
+      "An AI answer says a Pico board is 2.1 m wide. How many powers of ten is it off?"
+    ]
+  }
+}

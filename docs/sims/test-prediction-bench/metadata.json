@@ -1,0 +1,23 @@
+{
+  "title": "Test Prediction Bench",
+  "description": "The learner will judge whether each of 15 test cases, applied to 3 short functions, will pass or fail, by reading each function and comparing its code with the hand-worked expected value, with at least 12 of 15 judgments correct on the first attempt.",
+  "creator": "AI for Mechanical Engineers",
+  "author": "Dan McCreary",
+  "date": "2026-12-09",
+  "subject": [
+    "AI for Mechanical Engineers"
+  ],
+  "type": "Interactive Simulation",
+  "format": "text/html",
+  "language": "en",
+  "rights": "CC BY-NC-SA 4.0",
+  "identifier": "test-prediction-bench",
+  "library": "p5.js",
+  "bloomLevel": "Evaluate",
+  "bloomVerb": "judge",
+  "completion_status": "scaffold",
+  "chapter_number": 8,
+  "chapter_title": "Errors, AI-Generated Code, and Debugging",
+  "chapter_dir": "08-errors-ai-code-debugging",
+  "chapter_rel_dir": "chapters/08-errors-ai-code-debugging"
+}

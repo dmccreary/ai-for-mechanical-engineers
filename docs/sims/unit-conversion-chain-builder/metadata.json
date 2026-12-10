@@ -1,0 +1,39 @@
+{
+  "title": "Unit Conversion Chain Builder",
+  "description": "Build a chain of conversion factors whose units cancel, then compute the result.",
+  "creator": "AI for Mechanical Engineers",
+  "author": "Dan McCreary",
+  "date": "2026-12-09",
+  "subject": [
+    "AI for Mechanical Engineers"
+  ],
+  "type": "Interactive Simulation",
+  "format": "text/html",
+  "language": "en",
+  "rights": "CC BY-NC-SA 4.0",
+  "identifier": "unit-conversion-chain-builder",
+  "library": "p5.js",
+  "bloomLevel": "Apply",
+  "bloomVerb": "calculate",
+  "completion_status": "built",
+  "chapter_number": 1,
+  "chapter_title": "Engineering, Units, and Estimation",
+  "chapter_dir": "01-engineering-units-estimation",
+  "chapter_rel_dir": "chapters/01-engineering-units-estimation",
+  "canvasHeight": 630,
+  "educational": {
+    "learningObjective": "The learner will calculate three unit conversions by assembling a chain of conversion factors whose units cancel to the target unit, with each final value within 0.5% of the model value.",
+    "bloomLevel": "Apply",
+    "bloomVerb": "calculate",
+    "gradeLevel": "Undergraduate (first year)",
+    "duration": "10 minutes"
+  },
+  "pedagogical": {
+    "instructionalStrategy": "Predict, commit, then read feedback",
+    "assessmentQuestions": [
+      "Why does multiplying by a conversion factor leave the size of the quantity unchanged?",
+      "What leftover unit tells you a factor is upside down?",
+      "Convert 15 ft/s to m/s on paper, writing every factor."
+    ]
+  }
+}

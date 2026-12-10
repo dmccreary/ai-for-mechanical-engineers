@@ -1,0 +1,23 @@
+{
+  "title": "Decomposition Dependency Builder",
+  "description": "The learner will organize 6 subproblems of the sensor-pod arm task into four rounds by their dependencies, placing at least 5 of the 6 in the correct round.",
+  "creator": "AI for Mechanical Engineers",
+  "author": "Dan McCreary",
+  "date": "2026-12-09",
+  "subject": [
+    "AI for Mechanical Engineers"
+  ],
+  "type": "Interactive Simulation",
+  "format": "text/html",
+  "language": "en",
+  "rights": "CC BY-NC-SA 4.0",
+  "identifier": "decomposition-dependency-builder",
+  "library": "p5.js",
+  "bloomLevel": "Analyze",
+  "bloomVerb": "organize",
+  "completion_status": "scaffold",
+  "chapter_number": 3,
+  "chapter_title": "Framing Engineering Problems and Writing Prompts",
+  "chapter_dir": "03-framing-problems-prompts",
+  "chapter_rel_dir": "chapters/03-framing-problems-prompts"
+}

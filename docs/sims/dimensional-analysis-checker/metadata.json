@@ -1,0 +1,39 @@
+{
+  "title": "Dimensional Analysis Checker",
+  "description": "Judge whether eight equations balance, then prove it with the exponents of M, L, and T.",
+  "creator": "AI for Mechanical Engineers",
+  "author": "Dan McCreary",
+  "date": "2026-12-09",
+  "subject": [
+    "AI for Mechanical Engineers"
+  ],
+  "type": "Interactive Simulation",
+  "format": "text/html",
+  "language": "en",
+  "rights": "CC BY-NC-SA 4.0",
+  "identifier": "dimensional-analysis-checker",
+  "library": "p5.js",
+  "bloomLevel": "Analyze",
+  "bloomVerb": "distinguish",
+  "completion_status": "built",
+  "chapter_number": 1,
+  "chapter_title": "Engineering, Units, and Estimation",
+  "chapter_dir": "01-engineering-units-estimation",
+  "chapter_rel_dir": "chapters/01-engineering-units-estimation",
+  "canvasHeight": 600,
+  "educational": {
+    "learningObjective": "The learner will distinguish dimensionally balanced equations from unbalanced ones among 8 physics equations by finding the dimensions of each side, judging correctly at least 7 of the 8.",
+    "bloomLevel": "Analyze",
+    "bloomVerb": "distinguish",
+    "gradeLevel": "Undergraduate (first year)",
+    "duration": "10 minutes"
+  },
+  "pedagogical": {
+    "instructionalStrategy": "Predict, commit, then read feedback",
+    "assessmentQuestions": [
+      "Why does the factor ½ in the kinetic energy equation not affect the check?",
+      "Give an equation that balances dimensionally and is still wrong.",
+      "How would you use this check on a formula an AI assistant gave you?"
+    ]
+  }
+}

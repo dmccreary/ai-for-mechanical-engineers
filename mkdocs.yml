@@ -69,6 +69,68 @@ nav:
   - MicroSims:
       - List of MicroSims: sims/index.md
       - Learning Graph Viewer: sims/graph-viewer/index.md
+      - "Actuator Chain Fault Finder": sims/actuator-chain-fault-finder/index.md
+      - "AI Arm Move Checker": sims/ai-arm-move-checker/index.md
+      - "AI CAD Claim Auditor": sims/ai-cad-claim-auditor/index.md
+      - "AI Circuit Advice Auditor": sims/ai-circuit-advice-auditor/index.md
+      - "AI Edit or Invent Auditor": sims/ai-edit-or-invent-auditor/index.md
+      - "AI Log Gap Finder": sims/ai-log-gap-finder/index.md
+      - "AI Snippet Inspector": sims/ai-snippet-inspector/index.md
+      - "Arm Sketch Distance Reader": sims/arm-sketch-distance-reader/index.md
+      - "Assumption Sensitivity Explorer": sims/assumption-sensitivity-explorer/index.md
+      - "Blink Timeline Predictor": sims/blink-timeline-predictor/index.md
+      - "Board Difference Checker": sims/board-difference-checker/index.md
+      - "Breadboard Connection Tracer": sims/breadboard-connection-tracer/index.md
+      - "Calibration Line Explorer": sims/calibration-line-explorer/index.md
+      - "Check Selector Drill": sims/check-selector-drill/index.md
+      - "Claim Checker": sims/claim-checker/index.md
+      - "Context Window Slider": sims/context-window-slider/index.md
+      - "Datasheet Claim Reader": sims/datasheet-claim-reader/index.md
+      - "Debug Request Builder": sims/debug-request-builder/index.md
+      - "Decision Matrix Weight Explorer": sims/decision-matrix-weight-explorer/index.md
+      - "Decomposition Dependency Builder": sims/decomposition-dependency-builder/index.md
+      - "Design Stage Role Sorter": sims/design-stage-role-sorter/index.md
+      - "Dimensional Analysis Checker": sims/dimensional-analysis-checker/index.md
+      - "Duty Cycle and ADC Calculator": sims/duty-cycle-adc-calculator/index.md
+      - "Energy Ledger Explorer": sims/energy-ledger-explorer/index.md
+      - "Engineering Problem Sorter": sims/engineering-problem-sorter/index.md
+      - "Error Kind Sorter": sims/error-kind-sorter/index.md
+      - "Error Source Sorter": sims/error-source-sorter/index.md
+      - "Expression Type Predictor": sims/expression-type-predictor/index.md
+      - "Fermi Estimate Stepper": sims/fermi-estimate-stepper/index.md
+      - "Free-Body Diagram Auditor": sims/free-body-diagram-auditor/index.md
+      - "Function Call Tracer": sims/function-call-tracer/index.md
+      - "Gap Source Explorer": sims/gap-source-explorer/index.md
+      - "Hint Ladder Climber": sims/hint-ladder-climber/index.md
+      - "Learning Use Sorter": sims/learning-use-sorter/index.md
+      - "Limiting Case Probe": sims/limiting-case-probe/index.md
+      - "Measurement Result Builder": sims/measurement-result-builder/index.md
+      - "Model Validity Range Explorer": sims/model-validity-range-explorer/index.md
+      - "Motion Interval Calculator": sims/motion-interval-calculator/index.md
+      - "Need Statement Sorter": sims/need-statement-sorter/index.md
+      - "Next Move Chooser": sims/next-move-chooser/index.md
+      - "Next-Token Sampler": sims/next-token-sampler/index.md
+      - "Node Voltage Predictor": sims/node-voltage-predictor/index.md
+      - "Plot Honesty Auditor": sims/plot-honesty-auditor/index.md
+      - "Powers of Ten Ruler": sims/powers-of-ten-ruler/index.md
+      - "Privacy Check Sorter": sims/privacy-check-sorter/index.md
+      - "Problem Frame Readiness Judge": sims/problem-frame-readiness-judge/index.md
+      - "Prompt Element Diagnoser": sims/prompt-element-diagnoser/index.md
+      - "Prompt Revision Stepper": sims/prompt-revision-stepper/index.md
+      - "Python Line Tracer": sims/python-line-tracer/index.md
+      - "Residual Pattern Reader": sims/residual-pattern-reader/index.md
+      - "Safeguard Adequacy Judge": sims/safeguard-adequacy-judge/index.md
+      - "Sled Acceleration Predictor": sims/sled-acceleration-predictor/index.md
+      - "Source Trail Ranker": sims/source-trail-ranker/index.md
+      - "Test Prediction Bench": sims/test-prediction-bench/index.md
+      - "Token Splitter and Estimator": sims/token-splitter-estimator/index.md
+      - "Training Data Coverage Explorer": sims/training-data-coverage-explorer/index.md
+      - "Two-Joint Pose Predictor": sims/two-joint-pose-predictor/index.md
+      - "Unit Conversion Chain Builder": sims/unit-conversion-chain-builder/index.md
+      - "Vector Component Resolver": sims/vector-component-resolver/index.md
+      - "Verification Report Auditor": sims/verification-report-auditor/index.md
+      - "Voltage Divider Pin Safety": sims/voltage-divider-pin-safety/index.md
+      - "Wiring Plan Checker": sims/wiring-plan-checker/index.md
 
   - References: references.md
   - License: license.md

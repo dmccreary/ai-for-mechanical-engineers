@@ -1,0 +1,23 @@
+{
+  "title": "Calibration Line Explorer",
+  "description": "The learner will calculate corrected values for 3 raw kitchen-scale readings from a calibration line, each within 0.3 g, after naming the kind of error in the calibration data, and then decide whether a fourth reading lies inside the calibrated range.",
+  "creator": "AI for Mechanical Engineers",
+  "author": "Dan McCreary",
+  "date": "2026-12-09",
+  "subject": [
+    "AI for Mechanical Engineers"
+  ],
+  "type": "Interactive Simulation",
+  "format": "text/html",
+  "language": "en",
+  "rights": "CC BY-NC-SA 4.0",
+  "identifier": "calibration-line-explorer",
+  "library": "p5.js",
+  "bloomLevel": "Apply",
+  "bloomVerb": "calculate",
+  "completion_status": "scaffold",
+  "chapter_number": 13,
+  "chapter_title": "Measurement, Uncertainty, and Calibration",
+  "chapter_dir": "13-measurement-uncertainty",
+  "chapter_rel_dir": "chapters/13-measurement-uncertainty"
+}

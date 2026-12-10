@@ -1,0 +1,23 @@
+{
+  "title": "Wiring Plan Checker",
+  "description": "The learner will judge whether each of 11 described Pico wiring plans is acceptable under the course's Pico wiring rules, with at least 10 of 11 correct on the first attempt.",
+  "creator": "AI for Mechanical Engineers",
+  "author": "Dan McCreary",
+  "date": "2026-12-09",
+  "subject": [
+    "AI for Mechanical Engineers"
+  ],
+  "type": "Interactive Simulation",
+  "format": "text/html",
+  "language": "en",
+  "rights": "CC BY-NC-SA 4.0",
+  "identifier": "wiring-plan-checker",
+  "library": "p5.js",
+  "bloomLevel": "Evaluate",
+  "bloomVerb": "judge",
+  "completion_status": "scaffold",
+  "chapter_number": 10,
+  "chapter_title": "Raspberry Pi Pico and MicroPython",
+  "chapter_dir": "10-pico-micropython",
+  "chapter_rel_dir": "chapters/10-pico-micropython"
+}

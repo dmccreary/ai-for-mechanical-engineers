@@ -1,0 +1,23 @@
+{
+  "title": "Design Stage Role Sorter",
+  "description": "The learner will differentiate twelve design activities from the pod-mount project by assigning each to one of four roles (AI drafts, You decide, Measure it, Check a data sheet), with at least 10 of 12 assigned correctly on the first attempt.",
+  "creator": "AI for Mechanical Engineers",
+  "author": "Dan McCreary",
+  "date": "2026-12-09",
+  "subject": [
+    "AI for Mechanical Engineers"
+  ],
+  "type": "Interactive Simulation",
+  "format": "text/html",
+  "language": "en",
+  "rights": "CC BY-NC-SA 4.0",
+  "identifier": "design-stage-role-sorter",
+  "library": "p5.js",
+  "bloomLevel": "Analyze",
+  "bloomVerb": "differentiate",
+  "completion_status": "scaffold",
+  "chapter_number": 15,
+  "chapter_title": "Engineering Design with AI",
+  "chapter_dir": "15-engineering-design-ai",
+  "chapter_rel_dir": "chapters/15-engineering-design-ai"
+}

@@ -1,0 +1,23 @@
+{
+  "title": "Function Call Tracer",
+  "description": "The learner will calculate the value returned by each of 8 function calls and judge whether each result makes sense, with at least 7 of 8 values within 1% and at least 7 of 8 judgments correct on the first attempt.",
+  "creator": "AI for Mechanical Engineers",
+  "author": "Dan McCreary",
+  "date": "2026-12-09",
+  "subject": [
+    "AI for Mechanical Engineers"
+  ],
+  "type": "Interactive Simulation",
+  "format": "text/html",
+  "language": "en",
+  "rights": "CC BY-NC-SA 4.0",
+  "identifier": "function-call-tracer",
+  "library": "p5.js",
+  "bloomLevel": "Apply",
+  "bloomVerb": "calculate",
+  "completion_status": "scaffold",
+  "chapter_number": 7,
+  "chapter_title": "Python Fundamentals with Thonny",
+  "chapter_dir": "07-python-fundamentals",
+  "chapter_rel_dir": "chapters/07-python-fundamentals"
+}

@@ -1,0 +1,23 @@
+{
+  "title": "Two-Joint Pose Predictor",
+  "description": "The learner will calculate the hand position \\( (x,\\ z) \\) of the two-joint arm from its shoulder and elbow angles, to within 0.002 m on each coordinate, in six problems, with at least 5 of 6 correct on the first attempt.",
+  "creator": "AI for Mechanical Engineers",
+  "author": "Dan McCreary",
+  "date": "2026-12-09",
+  "subject": [
+    "AI for Mechanical Engineers"
+  ],
+  "type": "Interactive Simulation",
+  "format": "text/html",
+  "language": "en",
+  "rights": "CC BY-NC-SA 4.0",
+  "identifier": "two-joint-pose-predictor",
+  "library": "p5.js",
+  "bloomLevel": "Apply",
+  "bloomVerb": "calculate",
+  "completion_status": "scaffold",
+  "chapter_number": 16,
+  "chapter_title": "Robot Arms and Safe AI Control",
+  "chapter_dir": "16-robot-arms-safe-ai",
+  "chapter_rel_dir": "chapters/16-robot-arms-safe-ai"
+}

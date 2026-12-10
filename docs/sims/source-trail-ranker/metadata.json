@@ -1,0 +1,23 @@
+{
+  "title": "Source Trail Ranker",
+  "description": "The learner will assess twelve sources across three scenarios by placing each in one of three bins (settles it, confirm first, lead only), with at least 10 of 12 placed correctly on the first attempt.",
+  "creator": "AI for Mechanical Engineers",
+  "author": "Dan McCreary",
+  "date": "2026-12-09",
+  "subject": [
+    "AI for Mechanical Engineers"
+  ],
+  "type": "Interactive Simulation",
+  "format": "text/html",
+  "language": "en",
+  "rights": "CC BY-NC-SA 4.0",
+  "identifier": "source-trail-ranker",
+  "library": "p5.js",
+  "bloomLevel": "Evaluate",
+  "bloomVerb": "assess",
+  "completion_status": "scaffold",
+  "chapter_number": 5,
+  "chapter_title": "Verifying AI Output",
+  "chapter_dir": "05-verifying-ai-output",
+  "chapter_rel_dir": "chapters/05-verifying-ai-output"
+}

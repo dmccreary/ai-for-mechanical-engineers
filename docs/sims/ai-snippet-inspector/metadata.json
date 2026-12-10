@@ -1,0 +1,23 @@
+{
+  "title": "AI Snippet Inspector",
+  "description": "The learner will judge whether each of 9 short assistant-written Python programs is correct, gives a wrong answer, or stops with an error, and will identify the faulty line in each faulty program, with at least 7 of 9 fully correct on the first attempt.",
+  "creator": "AI for Mechanical Engineers",
+  "author": "Dan McCreary",
+  "date": "2026-12-09",
+  "subject": [
+    "AI for Mechanical Engineers"
+  ],
+  "type": "Interactive Simulation",
+  "format": "text/html",
+  "language": "en",
+  "rights": "CC BY-NC-SA 4.0",
+  "identifier": "ai-snippet-inspector",
+  "library": "p5.js",
+  "bloomLevel": "Evaluate",
+  "bloomVerb": "judge",
+  "completion_status": "scaffold",
+  "chapter_number": 7,
+  "chapter_title": "Python Fundamentals with Thonny",
+  "chapter_dir": "07-python-fundamentals",
+  "chapter_rel_dir": "chapters/07-python-fundamentals"
+}

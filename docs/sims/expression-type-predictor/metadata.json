@@ -1,0 +1,23 @@
+{
+  "title": "Expression Type Predictor",
+  "description": "The learner will infer the value and the data type that Python produces for each of 12 expressions, choosing the correct result for at least 10 of the 12 on the first attempt.",
+  "creator": "AI for Mechanical Engineers",
+  "author": "Dan McCreary",
+  "date": "2026-12-09",
+  "subject": [
+    "AI for Mechanical Engineers"
+  ],
+  "type": "Interactive Simulation",
+  "format": "text/html",
+  "language": "en",
+  "rights": "CC BY-NC-SA 4.0",
+  "identifier": "expression-type-predictor",
+  "library": "p5.js",
+  "bloomLevel": "Understand",
+  "bloomVerb": "infer",
+  "completion_status": "scaffold",
+  "chapter_number": 7,
+  "chapter_title": "Python Fundamentals with Thonny",
+  "chapter_dir": "07-python-fundamentals",
+  "chapter_rel_dir": "chapters/07-python-fundamentals"
+}

@@ -1,0 +1,23 @@
+{
+  "title": "Free-Body Diagram Auditor",
+  "description": "The learner will judge nine assistant-written descriptions of free-body diagrams as correct or in error, and name the kind of error in each faulty one, getting at least 7 of the 9 right.",
+  "creator": "AI for Mechanical Engineers",
+  "author": "Dan McCreary",
+  "date": "2026-12-09",
+  "subject": [
+    "AI for Mechanical Engineers"
+  ],
+  "type": "Interactive Simulation",
+  "format": "text/html",
+  "language": "en",
+  "rights": "CC BY-NC-SA 4.0",
+  "identifier": "free-body-diagram-auditor",
+  "library": "p5.js",
+  "bloomLevel": "Evaluate",
+  "bloomVerb": "judge",
+  "completion_status": "scaffold",
+  "chapter_number": 9,
+  "chapter_title": "Mechanics Models Checked with AI",
+  "chapter_dir": "09-mechanics-models-ai",
+  "chapter_rel_dir": "chapters/09-mechanics-models-ai"
+}

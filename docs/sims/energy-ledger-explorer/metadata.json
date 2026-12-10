@@ -1,0 +1,23 @@
+{
+  "title": "Energy Ledger Explorer",
+  "description": "The learner will calculate the work done by each force on a sliding sled, its final speed, and the mechanical power and efficiency of a lifting servo for six cases, with each answer within 2% of the model value, and will state whether a claimed efficiency is physically possible.",
+  "creator": "AI for Mechanical Engineers",
+  "author": "Dan McCreary",
+  "date": "2026-12-09",
+  "subject": [
+    "AI for Mechanical Engineers"
+  ],
+  "type": "Interactive Simulation",
+  "format": "text/html",
+  "language": "en",
+  "rights": "CC BY-NC-SA 4.0",
+  "identifier": "energy-ledger-explorer",
+  "library": "p5.js",
+  "bloomLevel": "Apply",
+  "bloomVerb": "calculate",
+  "completion_status": "scaffold",
+  "chapter_number": 9,
+  "chapter_title": "Mechanics Models Checked with AI",
+  "chapter_dir": "09-mechanics-models-ai",
+  "chapter_rel_dir": "chapters/09-mechanics-models-ai"
+}

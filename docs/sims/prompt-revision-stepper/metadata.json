@@ -1,0 +1,23 @@
+{
+  "title": "Prompt Revision Stepper",
+  "description": "The learner will classify the defect in each of 4 replies in a prompt revision log by comparing the reply with a hand estimate of 0.0736 N·m, with at least 3 of the 4 classifications correct.",
+  "creator": "AI for Mechanical Engineers",
+  "author": "Dan McCreary",
+  "date": "2026-12-09",
+  "subject": [
+    "AI for Mechanical Engineers"
+  ],
+  "type": "Interactive Simulation",
+  "format": "text/html",
+  "language": "en",
+  "rights": "CC BY-NC-SA 4.0",
+  "identifier": "prompt-revision-stepper",
+  "library": "p5.js",
+  "bloomLevel": "Understand",
+  "bloomVerb": "classify",
+  "completion_status": "scaffold",
+  "chapter_number": 4,
+  "chapter_title": "Context, Privacy, and Prompt Iteration",
+  "chapter_dir": "04-context-privacy-iteration",
+  "chapter_rel_dir": "chapters/04-context-privacy-iteration"
+}

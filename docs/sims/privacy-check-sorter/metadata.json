@@ -1,0 +1,23 @@
+{
+  "title": "Privacy Check Sorter",
+  "description": "The learner will judge which of three outcomes applies to each of 12 items a student might paste into an assistant, with at least 10 of the 12 judgments correct.",
+  "creator": "AI for Mechanical Engineers",
+  "author": "Dan McCreary",
+  "date": "2026-12-09",
+  "subject": [
+    "AI for Mechanical Engineers"
+  ],
+  "type": "Interactive Simulation",
+  "format": "text/html",
+  "language": "en",
+  "rights": "CC BY-NC-SA 4.0",
+  "identifier": "privacy-check-sorter",
+  "library": "p5.js",
+  "bloomLevel": "Evaluate",
+  "bloomVerb": "judge",
+  "completion_status": "scaffold",
+  "chapter_number": 4,
+  "chapter_title": "Context, Privacy, and Prompt Iteration",
+  "chapter_dir": "04-context-privacy-iteration",
+  "chapter_rel_dir": "chapters/04-context-privacy-iteration"
+}

@@ -1,0 +1,23 @@
+{
+  "title": "AI Arm Move Checker",
+  "description": "The learner will judge whether each of eight AI-proposed moves for the two-joint arm should be accepted, and name the first check that fails for each refused move, with at least 7 of 8 correct on the first attempt.",
+  "creator": "AI for Mechanical Engineers",
+  "author": "Dan McCreary",
+  "date": "2026-12-09",
+  "subject": [
+    "AI for Mechanical Engineers"
+  ],
+  "type": "Interactive Simulation",
+  "format": "text/html",
+  "language": "en",
+  "rights": "CC BY-NC-SA 4.0",
+  "identifier": "ai-arm-move-checker",
+  "library": "p5.js",
+  "bloomLevel": "Evaluate",
+  "bloomVerb": "judge",
+  "completion_status": "scaffold",
+  "chapter_number": 16,
+  "chapter_title": "Robot Arms and Safe AI Control",
+  "chapter_dir": "16-robot-arms-safe-ai",
+  "chapter_rel_dir": "chapters/16-robot-arms-safe-ai"
+}

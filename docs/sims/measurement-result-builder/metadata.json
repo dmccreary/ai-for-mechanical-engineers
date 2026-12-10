@@ -1,0 +1,23 @@
+{
+  "title": "Measurement Result Builder",
+  "description": "The learner will calculate the mean, sample standard deviation, standard error of the mean, and combined uncertainty for each of 3 sets of readings, and write each result as value ± uncertainty with its unit, with at least 13 of 16 answers correct on the first attempt.",
+  "creator": "AI for Mechanical Engineers",
+  "author": "Dan McCreary",
+  "date": "2026-12-09",
+  "subject": [
+    "AI for Mechanical Engineers"
+  ],
+  "type": "Interactive Simulation",
+  "format": "text/html",
+  "language": "en",
+  "rights": "CC BY-NC-SA 4.0",
+  "identifier": "measurement-result-builder",
+  "library": "p5.js",
+  "bloomLevel": "Apply",
+  "bloomVerb": "calculate",
+  "completion_status": "scaffold",
+  "chapter_number": 13,
+  "chapter_title": "Measurement, Uncertainty, and Calibration",
+  "chapter_dir": "13-measurement-uncertainty",
+  "chapter_rel_dir": "chapters/13-measurement-uncertainty"
+}

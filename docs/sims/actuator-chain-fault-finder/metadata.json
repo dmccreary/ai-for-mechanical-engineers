@@ -1,0 +1,23 @@
+{
+  "title": "Actuator Chain Fault Finder",
+  "description": "The learner will attribute each of nine servo and motor symptoms to the failing link in the command-to-motion chain and to a hardware, software, or assumption fault, using the supplied meter readings, in 7 of 9 scenarios.",
+  "creator": "AI for Mechanical Engineers",
+  "author": "Dan McCreary",
+  "date": "2026-12-09",
+  "subject": [
+    "AI for Mechanical Engineers"
+  ],
+  "type": "Interactive Simulation",
+  "format": "text/html",
+  "language": "en",
+  "rights": "CC BY-NC-SA 4.0",
+  "identifier": "actuator-chain-fault-finder",
+  "library": "p5.js",
+  "bloomLevel": "Analyze",
+  "bloomVerb": "attribute",
+  "completion_status": "scaffold",
+  "chapter_number": 12,
+  "chapter_title": "Sensors, Actuators, and Fault Isolation",
+  "chapter_dir": "12-sensors-actuators",
+  "chapter_rel_dir": "chapters/12-sensors-actuators"
+}

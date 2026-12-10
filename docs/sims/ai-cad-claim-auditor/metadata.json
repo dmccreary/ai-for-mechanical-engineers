@@ -1,0 +1,23 @@
+{
+  "title": "AI CAD Claim Auditor",
+  "description": "The learner will critique eight claims from an assistant's dimension table by sorting each into Matches the request, Wrong: fix it, or Cannot be judged from text, with at least 7 of 8 correct on the first attempt.",
+  "creator": "AI for Mechanical Engineers",
+  "author": "Dan McCreary",
+  "date": "2026-12-09",
+  "subject": [
+    "AI for Mechanical Engineers"
+  ],
+  "type": "Interactive Simulation",
+  "format": "text/html",
+  "language": "en",
+  "rights": "CC BY-NC-SA 4.0",
+  "identifier": "ai-cad-claim-auditor",
+  "library": "p5.js",
+  "bloomLevel": "Evaluate",
+  "bloomVerb": "critique",
+  "completion_status": "scaffold",
+  "chapter_number": 15,
+  "chapter_title": "Engineering Design with AI",
+  "chapter_dir": "15-engineering-design-ai",
+  "chapter_rel_dir": "chapters/15-engineering-design-ai"
+}

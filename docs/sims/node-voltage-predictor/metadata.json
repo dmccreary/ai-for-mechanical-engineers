@@ -1,0 +1,23 @@
+{
+  "title": "Node Voltage Predictor",
+  "description": "The learner will calculate the voltage at a marked point, across a resistor, or the current in a series resistor circuit from a 3.3 V supply, to within the stated tolerances, in 6 of 8 challenges.",
+  "creator": "AI for Mechanical Engineers",
+  "author": "Dan McCreary",
+  "date": "2026-12-09",
+  "subject": [
+    "AI for Mechanical Engineers"
+  ],
+  "type": "Interactive Simulation",
+  "format": "text/html",
+  "language": "en",
+  "rights": "CC BY-NC-SA 4.0",
+  "identifier": "node-voltage-predictor",
+  "library": "p5.js",
+  "bloomLevel": "Apply",
+  "bloomVerb": "calculate",
+  "completion_status": "scaffold",
+  "chapter_number": 11,
+  "chapter_title": "Electricity and Circuit Safety",
+  "chapter_dir": "11-electricity-circuit-safety",
+  "chapter_rel_dir": "chapters/11-electricity-circuit-safety"
+}

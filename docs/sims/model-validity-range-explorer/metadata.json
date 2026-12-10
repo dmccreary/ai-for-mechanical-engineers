@@ -1,0 +1,23 @@
+{
+  "title": "Model Validity Range Explorer",
+  "description": "The learner will judge, for twelve cases drawn from two models, whether each model is valid at a 2% tolerance, getting at least 10 of the 12 right, and will identify which cases change their verdict when the tolerance is relaxed to 5%.",
+  "creator": "AI for Mechanical Engineers",
+  "author": "Dan McCreary",
+  "date": "2026-12-09",
+  "subject": [
+    "AI for Mechanical Engineers"
+  ],
+  "type": "Interactive Simulation",
+  "format": "text/html",
+  "language": "en",
+  "rights": "CC BY-NC-SA 4.0",
+  "identifier": "model-validity-range-explorer",
+  "library": "p5.js",
+  "bloomLevel": "Evaluate",
+  "bloomVerb": "judge",
+  "completion_status": "scaffold",
+  "chapter_number": 9,
+  "chapter_title": "Mechanics Models Checked with AI",
+  "chapter_dir": "09-mechanics-models-ai",
+  "chapter_rel_dir": "chapters/09-mechanics-models-ai"
+}

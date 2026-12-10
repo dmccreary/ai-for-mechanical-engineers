@@ -1,0 +1,23 @@
+{
+  "title": "Voltage Divider Pin Safety",
+  "description": "The learner will calculate the output voltage of a loaded or unloaded voltage divider and choose a resistor pair that keeps a signal within the safe window for a Pico pin, to within the stated tolerances, in 6 of 7 challenges.",
+  "creator": "AI for Mechanical Engineers",
+  "author": "Dan McCreary",
+  "date": "2026-12-09",
+  "subject": [
+    "AI for Mechanical Engineers"
+  ],
+  "type": "Interactive Simulation",
+  "format": "text/html",
+  "language": "en",
+  "rights": "CC BY-NC-SA 4.0",
+  "identifier": "voltage-divider-pin-safety",
+  "library": "p5.js",
+  "bloomLevel": "Apply",
+  "bloomVerb": "calculate",
+  "completion_status": "scaffold",
+  "chapter_number": 11,
+  "chapter_title": "Electricity and Circuit Safety",
+  "chapter_dir": "11-electricity-circuit-safety",
+  "chapter_rel_dir": "chapters/11-electricity-circuit-safety"
+}

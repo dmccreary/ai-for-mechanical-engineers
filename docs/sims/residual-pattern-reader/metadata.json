@@ -1,0 +1,23 @@
+{
+  "title": "Residual Pattern Reader",
+  "description": "The learner will differentiate six residual patterns by assigning each plot to its most likely cause, with at least 5 of 6 correct on the first attempt.",
+  "creator": "AI for Mechanical Engineers",
+  "author": "Dan McCreary",
+  "date": "2026-12-09",
+  "subject": [
+    "AI for Mechanical Engineers"
+  ],
+  "type": "Interactive Simulation",
+  "format": "text/html",
+  "language": "en",
+  "rights": "CC BY-NC-SA 4.0",
+  "identifier": "residual-pattern-reader",
+  "library": "Chart.js",
+  "bloomLevel": "Analyze",
+  "bloomVerb": "differentiate",
+  "completion_status": "scaffold",
+  "chapter_number": 14,
+  "chapter_title": "Logging, Plotting, and Comparing Predictions",
+  "chapter_dir": "14-logging-plotting-models",
+  "chapter_rel_dir": "chapters/14-logging-plotting-models"
+}

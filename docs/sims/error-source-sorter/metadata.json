@@ -1,0 +1,23 @@
+{
+  "title": "Error Source Sorter",
+  "description": "The learner will distinguish random error from systematic error in each of 10 described measurement situations, with at least 8 of 10 correct on the first attempt.",
+  "creator": "AI for Mechanical Engineers",
+  "author": "Dan McCreary",
+  "date": "2026-12-09",
+  "subject": [
+    "AI for Mechanical Engineers"
+  ],
+  "type": "Interactive Simulation",
+  "format": "text/html",
+  "language": "en",
+  "rights": "CC BY-NC-SA 4.0",
+  "identifier": "error-source-sorter",
+  "library": "p5.js",
+  "bloomLevel": "Analyze",
+  "bloomVerb": "distinguish",
+  "completion_status": "scaffold",
+  "chapter_number": 13,
+  "chapter_title": "Measurement, Uncertainty, and Calibration",
+  "chapter_dir": "13-measurement-uncertainty",
+  "chapter_rel_dir": "chapters/13-measurement-uncertainty"
+}

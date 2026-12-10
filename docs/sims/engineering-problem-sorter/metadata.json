@@ -1,0 +1,39 @@
+{
+  "title": "Engineering Problem Sorter",
+  "description": "Sort ten statements about a servo-arm problem into givens, unknowns, assumptions, and constraints.",
+  "creator": "AI for Mechanical Engineers",
+  "author": "Dan McCreary",
+  "date": "2026-12-09",
+  "subject": [
+    "AI for Mechanical Engineers"
+  ],
+  "type": "Interactive Simulation",
+  "format": "text/html",
+  "language": "en",
+  "rights": "CC BY-NC-SA 4.0",
+  "identifier": "engineering-problem-sorter",
+  "library": "p5.js",
+  "bloomLevel": "Analyze",
+  "bloomVerb": "distinguish",
+  "completion_status": "built",
+  "chapter_number": 1,
+  "chapter_title": "Engineering, Units, and Estimation",
+  "chapter_dir": "01-engineering-units-estimation",
+  "chapter_rel_dir": "chapters/01-engineering-units-estimation",
+  "canvasHeight": 630,
+  "educational": {
+    "learningObjective": "The learner will distinguish givens, unknowns, assumptions, and constraints among 10 statements about a servo-arm design problem, placing at least 8 of the 10 in the correct category.",
+    "bloomLevel": "Analyze",
+    "bloomVerb": "distinguish",
+    "gradeLevel": "Undergraduate (first year)",
+    "duration": "10 minutes"
+  },
+  "pedagogical": {
+    "instructionalStrategy": "Predict, commit, then read feedback",
+    "assessmentQuestions": [
+      "What would turn the assumption \"the links have no mass\" into a given?",
+      "Why is \"the hand must reach 150 mm\" a constraint when \"the marker has a mass of 20 g\" is a given?",
+      "Write one more assumption hidden in this problem. When would it fail?"
+    ]
+  }
+}

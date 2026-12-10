@@ -1,0 +1,23 @@
+{
+  "title": "Breadboard Connection Tracer",
+  "description": "The learner will distinguish seven breadboard builds as lighting with a current limit, staying dark from an open circuit, forming a short circuit, or lighting without a current limit, by tracing which holes share a strip, in 6 of 7 builds.",
+  "creator": "AI for Mechanical Engineers",
+  "author": "Dan McCreary",
+  "date": "2026-12-09",
+  "subject": [
+    "AI for Mechanical Engineers"
+  ],
+  "type": "Interactive Simulation",
+  "format": "text/html",
+  "language": "en",
+  "rights": "CC BY-NC-SA 4.0",
+  "identifier": "breadboard-connection-tracer",
+  "library": "p5.js",
+  "bloomLevel": "Analyze",
+  "bloomVerb": "distinguish",
+  "completion_status": "scaffold",
+  "chapter_number": 11,
+  "chapter_title": "Electricity and Circuit Safety",
+  "chapter_dir": "11-electricity-circuit-safety",
+  "chapter_rel_dir": "chapters/11-electricity-circuit-safety"
+}

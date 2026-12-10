@@ -1,0 +1,23 @@
+{
+  "title": "Blink Timeline Predictor",
+  "description": "The learner will execute four short MicroPython blink programs by hand, stating whether the onboard LED is on or off at each of 15 stated times, with at least 13 of 15 correct on the first attempt.",
+  "creator": "AI for Mechanical Engineers",
+  "author": "Dan McCreary",
+  "date": "2026-12-09",
+  "subject": [
+    "AI for Mechanical Engineers"
+  ],
+  "type": "Interactive Simulation",
+  "format": "text/html",
+  "language": "en",
+  "rights": "CC BY-NC-SA 4.0",
+  "identifier": "blink-timeline-predictor",
+  "library": "p5.js",
+  "bloomLevel": "Apply",
+  "bloomVerb": "execute",
+  "completion_status": "scaffold",
+  "chapter_number": 10,
+  "chapter_title": "Raspberry Pi Pico and MicroPython",
+  "chapter_dir": "10-pico-micropython",
+  "chapter_rel_dir": "chapters/10-pico-micropython"
+}

@@ -152,9 +152,13 @@ The answer is only as good as the assumptions behind it. Real links have mass, a
     ![Gage thinking](../../img/mascot/thinking.png){ class="mascot-admonition-img" }
     Each assumption you write down is a place where the real arm can differ from your calculation. That makes your list of assumptions a map of where to measure first.
 
-The next specification is an exercise in telling the four parts apart, which is the first skill of problem-solving. The design-process chapter of the companion [*3D Printing Course*](https://dmccreary.github.io/3d-printing-course/chapters/03-engineering-design-process/#why-engineers-need-a-process) covers how problems like this fit into a full design cycle.
+The next MicroSim is an exercise in telling the four parts apart, which is the first skill of problem-solving. The design-process chapter of the companion [*3D Printing Course*](https://dmccreary.github.io/3d-printing-course/chapters/03-engineering-design-process/#why-engineers-need-a-process) covers how problems like this fit into a full design cycle.
 
 #### Diagram: Engineering Problem Sorter
+
+<iframe src="../../sims/engineering-problem-sorter/main.html" width="100%" height="632px" scrolling="no"></iframe>
+
+[Run Engineering Problem Sorter Fullscreen](../../sims/engineering-problem-sorter/main.html){ .md-button .md-button--primary }
 
 <details markdown="1">
 <summary>Engineering Problem Sorter</summary>
@@ -417,6 +421,10 @@ The following exercise lets you practice building the chain.
 
 #### Diagram: Unit Conversion Chain Builder
 
+<iframe src="../../sims/unit-conversion-chain-builder/main.html" width="100%" height="632px" scrolling="no"></iframe>
+
+[Run Unit Conversion Chain Builder Fullscreen](../../sims/unit-conversion-chain-builder/main.html){ .md-button .md-button--primary }
+
 <details markdown="1">
 <summary>Unit Conversion Chain Builder</summary>
 Type: microsim
@@ -507,6 +515,10 @@ The dimensions match, so the formula can be right. Now try an AI-supplied formul
 The check has a limit. Matching dimensions show an equation is *possible*, not that it is right. A formula with a wrong ½ or a missing 2π passes the check. So a failed check is proof of an error, while a passed check is only partial evidence.
 
 #### Diagram: Dimensional Analysis Checker
+
+<iframe src="../../sims/dimensional-analysis-checker/main.html" width="100%" height="602px" scrolling="no"></iframe>
+
+[Run Dimensional Analysis Checker Fullscreen](../../sims/dimensional-analysis-checker/main.html){ .md-button .md-button--primary }
 
 <details markdown="1">
 <summary>Dimensional Analysis Checker</summary>
@@ -631,6 +643,10 @@ The claim is 50 times the USB limit, nearly two orders of magnitude too large. A
 
 #### Diagram: Powers of Ten Ruler
 
+<iframe src="../../sims/powers-of-ten-ruler/main.html" width="100%" height="542px" scrolling="no"></iframe>
+
+[Run Powers of Ten Ruler Fullscreen](../../sims/powers-of-ten-ruler/main.html){ .md-button .md-button--primary }
+
 <details markdown="1">
 <summary>Powers of Ten Ruler</summary>
 Type: microsim
@@ -711,6 +727,10 @@ The same approach checks an AI answer. If the assistant says a heart beats \( 10
 The practice exercise below applies the method to a physical quantity: the mass of the air in a room. It uses *density*, which is mass per unit volume and is measured in kilograms per cubic meter (kg/m³). Water has a density of about 1,000 kg/m³.
 
 #### Diagram: Fermi Estimate Stepper
+
+<iframe src="../../sims/fermi-estimate-stepper/main.html" width="100%" height="582px" scrolling="no"></iframe>
+
+[Run Fermi Estimate Stepper Fullscreen](../../sims/fermi-estimate-stepper/main.html){ .md-button .md-button--primary }
 
 <details markdown="1">
 <summary>Fermi Estimate Stepper</summary>

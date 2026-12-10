@@ -1,0 +1,23 @@
+{
+  "title": "Arm Sketch Distance Reader",
+  "description": "The learner will calculate the horizontal distance and the pod torque from an engineering sketch of the arm at three angles, with at least 5 of the 6 answers within tolerance.",
+  "creator": "AI for Mechanical Engineers",
+  "author": "Dan McCreary",
+  "date": "2026-12-09",
+  "subject": [
+    "AI for Mechanical Engineers"
+  ],
+  "type": "Interactive Simulation",
+  "format": "text/html",
+  "language": "en",
+  "rights": "CC BY-NC-SA 4.0",
+  "identifier": "arm-sketch-distance-reader",
+  "library": "p5.js",
+  "bloomLevel": "Apply",
+  "bloomVerb": "calculate",
+  "completion_status": "scaffold",
+  "chapter_number": 3,
+  "chapter_title": "Framing Engineering Problems and Writing Prompts",
+  "chapter_dir": "03-framing-problems-prompts",
+  "chapter_rel_dir": "chapters/03-framing-problems-prompts"
+}
