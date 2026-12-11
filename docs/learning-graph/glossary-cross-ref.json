@@ -1,0 +1,2112 @@
+{
+  "terms": [
+    {
+      "term": "3D Printing",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Design and Capstone"
+    },
+    {
+      "term": "Academic Integrity",
+      "related_terms": [
+        "Course AI Policy"
+      ],
+      "contrasts_with": [],
+      "category": "Ethics and Responsibility"
+    },
+    {
+      "term": "Acceleration",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Engineering Analysis"
+    },
+    {
+      "term": "Accelerometer",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Sensors, Actuators and Safety"
+    },
+    {
+      "term": "Accountability for AI Output",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Ethics and Responsibility"
+    },
+    {
+      "term": "Accuracy",
+      "related_terms": [],
+      "contrasts_with": [
+        "Precision"
+      ],
+      "category": "Measurement and Data"
+    },
+    {
+      "term": "Actuator",
+      "related_terms": [],
+      "contrasts_with": [
+        "Sensor"
+      ],
+      "category": "Sensors, Actuators and Safety"
+    },
+    {
+      "term": "ADC Reading Conversion",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Pico Physical Computing"
+    },
+    {
+      "term": "AI Agent",
+      "related_terms": [
+        "AI Command Validation",
+        "Human in the Loop"
+      ],
+      "contrasts_with": [],
+      "category": "Robot Arm Systems"
+    },
+    {
+      "term": "AI Bias",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Ethics and Responsibility"
+    },
+    {
+      "term": "AI Chat Assistant",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "AI Literacy"
+    },
+    {
+      "term": "AI Citation",
+      "related_terms": [],
+      "contrasts_with": [
+        "AI Use Disclosure"
+      ],
+      "category": "Ethics and Responsibility"
+    },
+    {
+      "term": "AI Code Generation",
+      "related_terms": [
+        "Invented Library Function",
+        "Code Review Checklist"
+      ],
+      "contrasts_with": [],
+      "category": "Python Programming"
+    },
+    {
+      "term": "AI Command Validation",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Robot Arm Systems"
+    },
+    {
+      "term": "AI Diagram Errors",
+      "related_terms": [
+        "Free-Body Diagram"
+      ],
+      "contrasts_with": [],
+      "category": "Engineering Analysis"
+    },
+    {
+      "term": "AI Geometry Limits",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Design and Capstone"
+    },
+    {
+      "term": "AI Output as a Claim",
+      "related_terms": [
+        "Predict-Ask-Check Loop"
+      ],
+      "contrasts_with": [],
+      "category": "Verification"
+    },
+    {
+      "term": "AI Use Disclosure",
+      "related_terms": [],
+      "contrasts_with": [
+        "AI Citation"
+      ],
+      "category": "Ethics and Responsibility"
+    },
+    {
+      "term": "AI Use Log",
+      "related_terms": [
+        "Verification Log",
+        "AI Use Disclosure"
+      ],
+      "contrasts_with": [],
+      "category": "Communication"
+    },
+    {
+      "term": "AI Wiring Advice Check",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Sensors, Actuators and Safety"
+    },
+    {
+      "term": "AI Writing Assistance",
+      "related_terms": [
+        "Author Voice and Ownership"
+      ],
+      "contrasts_with": [],
+      "category": "Communication"
+    },
+    {
+      "term": "AI-Assisted Brainstorming",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Design and Capstone"
+    },
+    {
+      "term": "AI-Assisted Data Analysis",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Measurement and Data"
+    },
+    {
+      "term": "AI-Assisted Debugging",
+      "related_terms": [
+        "Minimal Failing Example"
+      ],
+      "contrasts_with": [],
+      "category": "Python Programming"
+    },
+    {
+      "term": "AI-Assisted Problem Setup",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Engineering Analysis"
+    },
+    {
+      "term": "AI-Generated Practice Problems",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Learning with AI"
+    },
+    {
+      "term": "Analog-to-Digital Converter",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Pico Physical Computing"
+    },
+    {
+      "term": "Analogy Breakdown",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Learning with AI"
+    },
+    {
+      "term": "Analogy Request",
+      "related_terms": [
+        "Analogy Breakdown"
+      ],
+      "contrasts_with": [],
+      "category": "Learning with AI"
+    },
+    {
+      "term": "Arithmetic Errors in AI",
+      "related_terms": [
+        "Hand Calculation Spot Check",
+        "Code Execution Tool"
+      ],
+      "contrasts_with": [],
+      "category": "AI Literacy"
+    },
+    {
+      "term": "Arithmetic Expression",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Python Programming"
+    },
+    {
+      "term": "Arm Workspace",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Robot Arm Systems"
+    },
+    {
+      "term": "Artificial Intelligence",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "AI Literacy"
+    },
+    {
+      "term": "Ask Before Answering",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Prompting and Context"
+    },
+    {
+      "term": "Assistant Comparison",
+      "related_terms": [
+        "Cross-Assistant Check",
+        "Prompt Comparison"
+      ],
+      "contrasts_with": [],
+      "category": "Prompting and Context"
+    },
+    {
+      "term": "Assumptions in a Prompt",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Prompting and Context"
+    },
+    {
+      "term": "Attaching Source Documents",
+      "related_terms": [
+        "Primary Source"
+      ],
+      "contrasts_with": [],
+      "category": "Prompting and Context"
+    },
+    {
+      "term": "Attempt-First Rule",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Learning with AI"
+    },
+    {
+      "term": "Audience and Level Setting",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Prompting and Context"
+    },
+    {
+      "term": "Author Voice and Ownership",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Communication"
+    },
+    {
+      "term": "Axis Labels and Units",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Measurement and Data"
+    },
+    {
+      "term": "Bill of Materials",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Design and Capstone"
+    },
+    {
+      "term": "Board Differences",
+      "related_terms": [
+        "Outdated Pico Advice",
+        "Device Context in a Prompt"
+      ],
+      "contrasts_with": [],
+      "category": "Pico Physical Computing"
+    },
+    {
+      "term": "Breadboard",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Sensors, Actuators and Safety"
+    },
+    {
+      "term": "Calibration",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Measurement and Data"
+    },
+    {
+      "term": "Capstone Demonstration",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Design and Capstone"
+    },
+    {
+      "term": "Capstone Project",
+      "related_terms": [
+        "Capstone Proposal",
+        "Capstone Demonstration"
+      ],
+      "contrasts_with": [],
+      "category": "Design and Capstone"
+    },
+    {
+      "term": "Capstone Proposal",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Design and Capstone"
+    },
+    {
+      "term": "Center of Mass",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Engineering Analysis"
+    },
+    {
+      "term": "Code Execution Tool",
+      "related_terms": [
+        "Arithmetic Errors in AI"
+      ],
+      "contrasts_with": [],
+      "category": "AI Literacy"
+    },
+    {
+      "term": "Code Reading",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Python Programming"
+    },
+    {
+      "term": "Code Review Checklist",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Python Programming"
+    },
+    {
+      "term": "Cognitive Offloading",
+      "related_terms": [],
+      "contrasts_with": [
+        "Productive Struggle"
+      ],
+      "category": "Learning with AI"
+    },
+    {
+      "term": "Comment and Docstring",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Python Programming"
+    },
+    {
+      "term": "Computer Program",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Python Programming"
+    },
+    {
+      "term": "Computer-Aided Design",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Design and Capstone"
+    },
+    {
+      "term": "Concept Sketching",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Design and Capstone"
+    },
+    {
+      "term": "Conditional Statement",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Python Programming"
+    },
+    {
+      "term": "Confident Wrong Answer",
+      "related_terms": [
+        "AI Output as a Claim"
+      ],
+      "contrasts_with": [],
+      "category": "AI Literacy"
+    },
+    {
+      "term": "Confidential Information",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Ethics and Responsibility"
+    },
+    {
+      "term": "Conservation Law Check",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Verification"
+    },
+    {
+      "term": "Constraint",
+      "related_terms": [],
+      "contrasts_with": [
+        "Requirement"
+      ],
+      "category": "Engineering Foundations"
+    },
+    {
+      "term": "Constraints in a Prompt",
+      "related_terms": [
+        "Missing Constraint"
+      ],
+      "contrasts_with": [],
+      "category": "Prompting and Context"
+    },
+    {
+      "term": "Context Engineering",
+      "related_terms": [
+        "Context Window",
+        "Attaching Source Documents"
+      ],
+      "contrasts_with": [],
+      "category": "Prompting and Context"
+    },
+    {
+      "term": "Context Overflow",
+      "related_terms": [
+        "Context Window",
+        "Fresh Conversation Reset"
+      ],
+      "contrasts_with": [],
+      "category": "AI Literacy"
+    },
+    {
+      "term": "Context Window",
+      "related_terms": [
+        "Context Overflow",
+        "Token"
+      ],
+      "contrasts_with": [],
+      "category": "AI Literacy"
+    },
+    {
+      "term": "Conversation Memory",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "AI Literacy"
+    },
+    {
+      "term": "Course AI Policy",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Ethics and Responsibility"
+    },
+    {
+      "term": "Cross-Assistant Check",
+      "related_terms": [
+        "Assistant Comparison"
+      ],
+      "contrasts_with": [],
+      "category": "Verification"
+    },
+    {
+      "term": "CSV File",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Measurement and Data"
+    },
+    {
+      "term": "Data Logging",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Measurement and Data"
+    },
+    {
+      "term": "Data Plot",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Measurement and Data"
+    },
+    {
+      "term": "Data Privacy",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Ethics and Responsibility"
+    },
+    {
+      "term": "Data Type",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Python Programming"
+    },
+    {
+      "term": "Datasheet",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Verification"
+    },
+    {
+      "term": "DC Motor",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Sensors, Actuators and Safety"
+    },
+    {
+      "term": "Decision Matrix",
+      "related_terms": [
+        "Weight Sensitivity Check",
+        "Trade Study"
+      ],
+      "contrasts_with": [],
+      "category": "Design and Capstone"
+    },
+    {
+      "term": "Degrees of Freedom",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Robot Arm Systems"
+    },
+    {
+      "term": "Derived Units",
+      "related_terms": [],
+      "contrasts_with": [
+        "SI Base Units"
+      ],
+      "category": "Engineering Foundations"
+    },
+    {
+      "term": "Design for Manufacturability",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Design and Capstone"
+    },
+    {
+      "term": "Design Iteration",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Design and Capstone"
+    },
+    {
+      "term": "Design Review",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Design and Capstone"
+    },
+    {
+      "term": "Design Verification Test",
+      "related_terms": [
+        "Measurable Requirement",
+        "Verification Report"
+      ],
+      "contrasts_with": [],
+      "category": "Design and Capstone"
+    },
+    {
+      "term": "Device Context in a Prompt",
+      "related_terms": [
+        "Board Differences"
+      ],
+      "contrasts_with": [],
+      "category": "Prompting and Context"
+    },
+    {
+      "term": "Digital Input",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Pico Physical Computing"
+    },
+    {
+      "term": "Digital Multimeter",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Sensors, Actuators and Safety"
+    },
+    {
+      "term": "Digital Output",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Pico Physical Computing"
+    },
+    {
+      "term": "Dimensional Analysis",
+      "related_terms": [
+        "Unit Check"
+      ],
+      "contrasts_with": [],
+      "category": "Engineering Foundations"
+    },
+    {
+      "term": "Dimensional Tolerance",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Design and Capstone"
+    },
+    {
+      "term": "Displacement and Velocity",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Engineering Analysis"
+    },
+    {
+      "term": "Efficiency",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Engineering Analysis"
+    },
+    {
+      "term": "Electric Current",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Sensors, Actuators and Safety"
+    },
+    {
+      "term": "Electrical Safety Check",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Sensors, Actuators and Safety"
+    },
+    {
+      "term": "Emergency Stop",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Robot Arm Systems"
+    },
+    {
+      "term": "Engineering",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Engineering Foundations"
+    },
+    {
+      "term": "Engineering Assumption",
+      "related_terms": [
+        "Hidden Assumption",
+        "Model Assumptions"
+      ],
+      "contrasts_with": [],
+      "category": "Engineering Foundations"
+    },
+    {
+      "term": "Engineering Code of Ethics",
+      "related_terms": [
+        "Public Safety",
+        "Professional Responsibility"
+      ],
+      "contrasts_with": [],
+      "category": "Ethics and Responsibility"
+    },
+    {
+      "term": "Engineering Design Process",
+      "related_terms": [
+        "Need Statement",
+        "Design Iteration"
+      ],
+      "contrasts_with": [],
+      "category": "Design and Capstone"
+    },
+    {
+      "term": "Engineering Handbook",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Verification"
+    },
+    {
+      "term": "Engineering Judgment",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Engineering Foundations"
+    },
+    {
+      "term": "Engineering Notebook",
+      "related_terms": [
+        "AI Use Log"
+      ],
+      "contrasts_with": [],
+      "category": "Communication"
+    },
+    {
+      "term": "Engineering Problem",
+      "related_terms": [
+        "Givens and Unknowns",
+        "Structured Problem Solving"
+      ],
+      "contrasts_with": [],
+      "category": "Engineering Foundations"
+    },
+    {
+      "term": "Engineering Sketch",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Engineering Foundations"
+    },
+    {
+      "term": "Environmental Cost of AI",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Ethics and Responsibility"
+    },
+    {
+      "term": "Error Bars",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Measurement and Data"
+    },
+    {
+      "term": "Error Message Reading",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Python Programming"
+    },
+    {
+      "term": "Error Source Analysis",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Measurement and Data"
+    },
+    {
+      "term": "Ethical Dilemma Analysis",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Ethics and Responsibility"
+    },
+    {
+      "term": "Experiment Plan",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Measurement and Data"
+    },
+    {
+      "term": "Experimental Variable Control",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Measurement and Data"
+    },
+    {
+      "term": "Explain-Back Technique",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Learning with AI"
+    },
+    {
+      "term": "Factor of Safety",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Engineering Analysis"
+    },
+    {
+      "term": "Failure Mode Analysis",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Design and Capstone"
+    },
+    {
+      "term": "Falsifiable Prediction",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Measurement and Data"
+    },
+    {
+      "term": "Feedback Control Idea",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Sensors, Actuators and Safety"
+    },
+    {
+      "term": "Fermi Estimate",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Engineering Foundations"
+    },
+    {
+      "term": "Figure and Caption",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Communication"
+    },
+    {
+      "term": "File Writing on the Pico",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Pico Physical Computing"
+    },
+    {
+      "term": "First Wrong Step",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Verification"
+    },
+    {
+      "term": "Fit Residuals",
+      "related_terms": [
+        "Linear Fit"
+      ],
+      "contrasts_with": [],
+      "category": "Measurement and Data"
+    },
+    {
+      "term": "Follow-Up Question",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Prompting and Context"
+    },
+    {
+      "term": "For Loop",
+      "related_terms": [],
+      "contrasts_with": [
+        "While Loop"
+      ],
+      "category": "Python Programming"
+    },
+    {
+      "term": "Force",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Engineering Analysis"
+    },
+    {
+      "term": "Forward Kinematics",
+      "related_terms": [],
+      "contrasts_with": [
+        "Inverse Kinematics"
+      ],
+      "category": "Robot Arm Systems"
+    },
+    {
+      "term": "Free-Body Diagram",
+      "related_terms": [
+        "AI Diagram Errors"
+      ],
+      "contrasts_with": [],
+      "category": "Engineering Analysis"
+    },
+    {
+      "term": "Fresh Conversation Reset",
+      "related_terms": [
+        "Context Overflow",
+        "Conversation Memory"
+      ],
+      "contrasts_with": [],
+      "category": "Prompting and Context"
+    },
+    {
+      "term": "Friction",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Engineering Analysis"
+    },
+    {
+      "term": "Function",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Python Programming"
+    },
+    {
+      "term": "Givens and Unknowns",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Engineering Foundations"
+    },
+    {
+      "term": "Givens in a Prompt",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Prompting and Context"
+    },
+    {
+      "term": "GPIO Pin",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Pico Physical Computing"
+    },
+    {
+      "term": "Hallucination",
+      "related_terms": [
+        "Invented Reference",
+        "Confident Wrong Answer"
+      ],
+      "contrasts_with": [],
+      "category": "AI Literacy"
+    },
+    {
+      "term": "Hand Calculation Spot Check",
+      "related_terms": [
+        "Arithmetic Errors in AI"
+      ],
+      "contrasts_with": [],
+      "category": "Verification"
+    },
+    {
+      "term": "Hardware Fault Isolation",
+      "related_terms": [
+        "Minimal Failing Example"
+      ],
+      "contrasts_with": [],
+      "category": "Sensors, Actuators and Safety"
+    },
+    {
+      "term": "Hidden Assumption",
+      "related_terms": [
+        "Engineering Assumption"
+      ],
+      "contrasts_with": [],
+      "category": "Verification"
+    },
+    {
+      "term": "Hint Ladder",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Learning with AI"
+    },
+    {
+      "term": "Human in the Loop",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Ethics and Responsibility"
+    },
+    {
+      "term": "I2C Bus",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Pico Physical Computing"
+    },
+    {
+      "term": "Idea Fixation",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Design and Capstone"
+    },
+    {
+      "term": "Image Understanding Limits",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "AI Literacy"
+    },
+    {
+      "term": "Independent Method Check",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Verification"
+    },
+    {
+      "term": "Intellectual Property",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Ethics and Responsibility"
+    },
+    {
+      "term": "Invented Library Function",
+      "related_terms": [
+        "Invented Reference"
+      ],
+      "contrasts_with": [],
+      "category": "Python Programming"
+    },
+    {
+      "term": "Invented Reference",
+      "related_terms": [
+        "Reference Verification",
+        "Invented Library Function"
+      ],
+      "contrasts_with": [],
+      "category": "AI Literacy"
+    },
+    {
+      "term": "Inverse Kinematics",
+      "related_terms": [],
+      "contrasts_with": [
+        "Forward Kinematics"
+      ],
+      "category": "Robot Arm Systems"
+    },
+    {
+      "term": "Iterative Refinement",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Prompting and Context"
+    },
+    {
+      "term": "Joint Angle and Limits",
+      "related_terms": [
+        "AI Command Validation"
+      ],
+      "contrasts_with": [],
+      "category": "Robot Arm Systems"
+    },
+    {
+      "term": "Joint Calibration",
+      "related_terms": [
+        "Calibration"
+      ],
+      "contrasts_with": [],
+      "category": "Robot Arm Systems"
+    },
+    {
+      "term": "Joint Torque",
+      "related_terms": [
+        "Moment of a Force",
+        "Factor of Safety"
+      ],
+      "contrasts_with": [],
+      "category": "Robot Arm Systems"
+    },
+    {
+      "term": "Lab Report",
+      "related_terms": [],
+      "contrasts_with": [
+        "Verification Report"
+      ],
+      "category": "Communication"
+    },
+    {
+      "term": "Large Language Model",
+      "related_terms": [
+        "Next-Token Prediction",
+        "AI Chat Assistant"
+      ],
+      "contrasts_with": [],
+      "category": "AI Literacy"
+    },
+    {
+      "term": "Leading Question Bias",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Prompting and Context"
+    },
+    {
+      "term": "Learning with AI",
+      "related_terms": [
+        "Cognitive Offloading",
+        "Productive Struggle"
+      ],
+      "contrasts_with": [],
+      "category": "Learning with AI"
+    },
+    {
+      "term": "LED Current Limiting Resistor",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Sensors, Actuators and Safety"
+    },
+    {
+      "term": "Limiting Case Check",
+      "related_terms": [],
+      "contrasts_with": [
+        "Special Value Check"
+      ],
+      "category": "Verification"
+    },
+    {
+      "term": "Line-by-Line Explanation",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Python Programming"
+    },
+    {
+      "term": "Linear Fit",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Measurement and Data"
+    },
+    {
+      "term": "Links and Joints",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Robot Arm Systems"
+    },
+    {
+      "term": "List",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Python Programming"
+    },
+    {
+      "term": "Load Cell",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Sensors, Actuators and Safety"
+    },
+    {
+      "term": "Logic Error",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Python Programming"
+    },
+    {
+      "term": "Machine Learning",
+      "related_terms": [
+        "Training Data",
+        "Neural Network"
+      ],
+      "contrasts_with": [],
+      "category": "AI Literacy"
+    },
+    {
+      "term": "Machine Module",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Pico Physical Computing"
+    },
+    {
+      "term": "Magnitude Check",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Verification"
+    },
+    {
+      "term": "Main Program File",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Pico Physical Computing"
+    },
+    {
+      "term": "Manufacturing Process",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Design and Capstone"
+    },
+    {
+      "term": "Mass and Weight",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Engineering Analysis"
+    },
+    {
+      "term": "Material Property",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Design and Capstone"
+    },
+    {
+      "term": "Materials Selection",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Design and Capstone"
+    },
+    {
+      "term": "Mathematical Model",
+      "related_terms": [
+        "Model Assumptions",
+        "Model Validity Range"
+      ],
+      "contrasts_with": [],
+      "category": "Engineering Analysis"
+    },
+    {
+      "term": "Mean",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Measurement and Data"
+    },
+    {
+      "term": "Measurable Requirement",
+      "related_terms": [
+        "Requirement",
+        "Design Verification Test"
+      ],
+      "contrasts_with": [],
+      "category": "Design and Capstone"
+    },
+    {
+      "term": "Measurement",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Measurement and Data"
+    },
+    {
+      "term": "Measurement Resolution",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Measurement and Data"
+    },
+    {
+      "term": "Measurement Uncertainty",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Measurement and Data"
+    },
+    {
+      "term": "Mechanical Engineering",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Engineering Foundations"
+    },
+    {
+      "term": "Microcontroller",
+      "related_terms": [
+        "Raspberry Pi Pico"
+      ],
+      "contrasts_with": [],
+      "category": "Pico Physical Computing"
+    },
+    {
+      "term": "MicroPython",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Pico Physical Computing"
+    },
+    {
+      "term": "MicroPython Firmware",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Pico Physical Computing"
+    },
+    {
+      "term": "Millisecond Timing",
+      "related_terms": [],
+      "contrasts_with": [
+        "Time Delay"
+      ],
+      "category": "Pico Physical Computing"
+    },
+    {
+      "term": "Minimal Failing Example",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Python Programming"
+    },
+    {
+      "term": "Misconception Diagnosis",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Learning with AI"
+    },
+    {
+      "term": "Misleading Plot",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Measurement and Data"
+    },
+    {
+      "term": "Missing Constraint",
+      "related_terms": [
+        "Constraints in a Prompt"
+      ],
+      "contrasts_with": [],
+      "category": "Verification"
+    },
+    {
+      "term": "Model Assumptions",
+      "related_terms": [
+        "Engineering Assumption"
+      ],
+      "contrasts_with": [],
+      "category": "Engineering Analysis"
+    },
+    {
+      "term": "Model Validity Range",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Engineering Analysis"
+    },
+    {
+      "term": "Model Version",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "AI Literacy"
+    },
+    {
+      "term": "Model vs Measurement Gap",
+      "related_terms": [
+        "Error Source Analysis"
+      ],
+      "contrasts_with": [],
+      "category": "Measurement and Data"
+    },
+    {
+      "term": "Module Import",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Python Programming"
+    },
+    {
+      "term": "Moment of a Force",
+      "related_terms": [
+        "Joint Torque"
+      ],
+      "contrasts_with": [],
+      "category": "Engineering Analysis"
+    },
+    {
+      "term": "Motor Driver",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Sensors, Actuators and Safety"
+    },
+    {
+      "term": "Moving Average Filter",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Measurement and Data"
+    },
+    {
+      "term": "Multimodal Input",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "AI Literacy"
+    },
+    {
+      "term": "Need Statement",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Design and Capstone"
+    },
+    {
+      "term": "Neural Network",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "AI Literacy"
+    },
+    {
+      "term": "Newtons Law of Cooling",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Engineering Analysis"
+    },
+    {
+      "term": "Newtons Second Law",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Engineering Analysis"
+    },
+    {
+      "term": "Next-Token Prediction",
+      "related_terms": [
+        "Probabilistic Output"
+      ],
+      "contrasts_with": [],
+      "category": "AI Literacy"
+    },
+    {
+      "term": "Ohms Law",
+      "related_terms": [
+        "Voltage",
+        "Electric Current",
+        "Resistance"
+      ],
+      "contrasts_with": [],
+      "category": "Sensors, Actuators and Safety"
+    },
+    {
+      "term": "Onboard LED",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Pico Physical Computing"
+    },
+    {
+      "term": "Onboard Temperature Sensor",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Sensors, Actuators and Safety"
+    },
+    {
+      "term": "Order of Magnitude",
+      "related_terms": [
+        "Magnitude Check",
+        "Fermi Estimate"
+      ],
+      "contrasts_with": [],
+      "category": "Engineering Foundations"
+    },
+    {
+      "term": "Outdated Pico Advice",
+      "related_terms": [
+        "Board Differences",
+        "Training Cutoff Date"
+      ],
+      "contrasts_with": [],
+      "category": "Pico Physical Computing"
+    },
+    {
+      "term": "Outlier",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Measurement and Data"
+    },
+    {
+      "term": "Output Format Request",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Prompting and Context"
+    },
+    {
+      "term": "Parametric Model",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Design and Capstone"
+    },
+    {
+      "term": "Pendulum Period",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Engineering Analysis"
+    },
+    {
+      "term": "Physical Quantity",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Engineering Foundations"
+    },
+    {
+      "term": "Pico Voltage Limits",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Sensors, Actuators and Safety"
+    },
+    {
+      "term": "Pinout Diagram",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Pico Physical Computing"
+    },
+    {
+      "term": "Potentiometer",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Sensors, Actuators and Safety"
+    },
+    {
+      "term": "Power",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Engineering Analysis"
+    },
+    {
+      "term": "Precision",
+      "related_terms": [],
+      "contrasts_with": [
+        "Accuracy"
+      ],
+      "category": "Measurement and Data"
+    },
+    {
+      "term": "Predict-Ask-Check Loop",
+      "related_terms": [
+        "Prediction Before Asking",
+        "Predict-Measure-Explain Loop"
+      ],
+      "contrasts_with": [],
+      "category": "Verification"
+    },
+    {
+      "term": "Predict-Measure-Explain Loop",
+      "related_terms": [
+        "Predict-Ask-Check Loop"
+      ],
+      "contrasts_with": [],
+      "category": "Measurement and Data"
+    },
+    {
+      "term": "Prediction Before Asking",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Verification"
+    },
+    {
+      "term": "Primary Source",
+      "related_terms": [
+        "Datasheet",
+        "Source Reliability"
+      ],
+      "contrasts_with": [],
+      "category": "Verification"
+    },
+    {
+      "term": "Print Debugging",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Python Programming"
+    },
+    {
+      "term": "Print Statement",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Python Programming"
+    },
+    {
+      "term": "Probabilistic Output",
+      "related_terms": [
+        "Next-Token Prediction",
+        "Prompt Comparison"
+      ],
+      "contrasts_with": [],
+      "category": "AI Literacy"
+    },
+    {
+      "term": "Problem Decomposition",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Engineering Foundations"
+    },
+    {
+      "term": "Productive Struggle",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Learning with AI"
+    },
+    {
+      "term": "Professional Responsibility",
+      "related_terms": [
+        "Accountability for AI Output",
+        "Engineering Code of Ethics"
+      ],
+      "contrasts_with": [],
+      "category": "Engineering Foundations"
+    },
+    {
+      "term": "Prompt",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Prompting and Context"
+    },
+    {
+      "term": "Prompt Comparison",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Prompting and Context"
+    },
+    {
+      "term": "Prompt Goal Statement",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Prompting and Context"
+    },
+    {
+      "term": "Prompt Template",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Prompting and Context"
+    },
+    {
+      "term": "Prototype",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Design and Capstone"
+    },
+    {
+      "term": "Public Safety",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Engineering Foundations"
+    },
+    {
+      "term": "Pull-Up Resistor Setting",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Pico Physical Computing"
+    },
+    {
+      "term": "Pulse Width Modulation",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Pico Physical Computing"
+    },
+    {
+      "term": "Python Language",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Python Programming"
+    },
+    {
+      "term": "Random Error",
+      "related_terms": [],
+      "contrasts_with": [
+        "Systematic Error"
+      ],
+      "category": "Measurement and Data"
+    },
+    {
+      "term": "Raspberry Pi Pico",
+      "related_terms": [
+        "Raspberry Pi Pico 2 W",
+        "Board Differences"
+      ],
+      "contrasts_with": [],
+      "category": "Pico Physical Computing"
+    },
+    {
+      "term": "Raspberry Pi Pico 2 W",
+      "related_terms": [
+        "Board Differences"
+      ],
+      "contrasts_with": [],
+      "category": "Pico Physical Computing"
+    },
+    {
+      "term": "Reasoning Model",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "AI Literacy"
+    },
+    {
+      "term": "Reference Standard",
+      "related_terms": [
+        "Calibration"
+      ],
+      "contrasts_with": [],
+      "category": "Measurement and Data"
+    },
+    {
+      "term": "Reference Verification",
+      "related_terms": [
+        "Invented Reference"
+      ],
+      "contrasts_with": [],
+      "category": "Verification"
+    },
+    {
+      "term": "REPL",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Pico Physical Computing"
+    },
+    {
+      "term": "Requirement",
+      "related_terms": [],
+      "contrasts_with": [
+        "Constraint"
+      ],
+      "category": "Engineering Foundations"
+    },
+    {
+      "term": "Resistance",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Sensors, Actuators and Safety"
+    },
+    {
+      "term": "Retrieval Practice",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Learning with AI"
+    },
+    {
+      "term": "Robot Arm",
+      "related_terms": [
+        "Links and Joints"
+      ],
+      "contrasts_with": [],
+      "category": "Robot Arm Systems"
+    },
+    {
+      "term": "Robot Repeatability",
+      "related_terms": [
+        "Precision",
+        "Accuracy"
+      ],
+      "contrasts_with": [],
+      "category": "Robot Arm Systems"
+    },
+    {
+      "term": "Role Prompting",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Prompting and Context"
+    },
+    {
+      "term": "Runtime Error",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Python Programming"
+    },
+    {
+      "term": "Safety-Critical Decision",
+      "related_terms": [
+        "Stakes-Based Verification",
+        "Human in the Loop"
+      ],
+      "contrasts_with": [],
+      "category": "Ethics and Responsibility"
+    },
+    {
+      "term": "Sampling Rate",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Measurement and Data"
+    },
+    {
+      "term": "Scalar and Vector",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Engineering Analysis"
+    },
+    {
+      "term": "Scientific Notation",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Engineering Foundations"
+    },
+    {
+      "term": "Self-Consistency Check",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Verification"
+    },
+    {
+      "term": "Sensor",
+      "related_terms": [],
+      "contrasts_with": [
+        "Actuator"
+      ],
+      "category": "Sensors, Actuators and Safety"
+    },
+    {
+      "term": "Servo Motor",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Sensors, Actuators and Safety"
+    },
+    {
+      "term": "Servo Power Supply",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Robot Arm Systems"
+    },
+    {
+      "term": "Short Circuit",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Sensors, Actuators and Safety"
+    },
+    {
+      "term": "SI Base Units",
+      "related_terms": [],
+      "contrasts_with": [
+        "Derived Units"
+      ],
+      "category": "Engineering Foundations"
+    },
+    {
+      "term": "Sign and Direction Check",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Verification"
+    },
+    {
+      "term": "Signal Noise",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Measurement and Data"
+    },
+    {
+      "term": "Significant Figures",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Engineering Foundations"
+    },
+    {
+      "term": "Simulation",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Measurement and Data"
+    },
+    {
+      "term": "Smooth Motion Profile",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Robot Arm Systems"
+    },
+    {
+      "term": "Socratic Tutoring Prompt",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Learning with AI"
+    },
+    {
+      "term": "Source Reliability",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Verification"
+    },
+    {
+      "term": "Special Value Check",
+      "related_terms": [],
+      "contrasts_with": [
+        "Limiting Case Check"
+      ],
+      "category": "Verification"
+    },
+    {
+      "term": "Stakes-Based Verification",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Verification"
+    },
+    {
+      "term": "Standard Deviation",
+      "related_terms": [
+        "Mean",
+        "Random Error"
+      ],
+      "contrasts_with": [],
+      "category": "Measurement and Data"
+    },
+    {
+      "term": "Static Equilibrium",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Engineering Analysis"
+    },
+    {
+      "term": "Step-by-Step Request",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Prompting and Context"
+    },
+    {
+      "term": "Stress and Strain",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Engineering Analysis"
+    },
+    {
+      "term": "Structured Problem Solving",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Engineering Foundations"
+    },
+    {
+      "term": "Study Plan with AI",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Learning with AI"
+    },
+    {
+      "term": "Switch Debouncing",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Pico Physical Computing"
+    },
+    {
+      "term": "Syntax Error",
+      "related_terms": [
+        "Runtime Error",
+        "Logic Error"
+      ],
+      "contrasts_with": [],
+      "category": "Python Programming"
+    },
+    {
+      "term": "Systematic Error",
+      "related_terms": [],
+      "contrasts_with": [
+        "Random Error"
+      ],
+      "category": "Measurement and Data"
+    },
+    {
+      "term": "Team AI Agreement",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Communication"
+    },
+    {
+      "term": "Team Collaboration",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Communication"
+    },
+    {
+      "term": "Technical Presentation",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Communication"
+    },
+    {
+      "term": "Technical Writing",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Communication"
+    },
+    {
+      "term": "Temperature and Heat",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Engineering Analysis"
+    },
+    {
+      "term": "Test Case",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Python Programming"
+    },
+    {
+      "term": "Thonny Editor",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Python Programming"
+    },
+    {
+      "term": "Time Delay",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Pico Physical Computing"
+    },
+    {
+      "term": "Token",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "AI Literacy"
+    },
+    {
+      "term": "Trade Study",
+      "related_terms": [
+        "Decision Matrix"
+      ],
+      "contrasts_with": [],
+      "category": "Design and Capstone"
+    },
+    {
+      "term": "Training Cutoff Date",
+      "related_terms": [
+        "Outdated Pico Advice"
+      ],
+      "contrasts_with": [],
+      "category": "AI Literacy"
+    },
+    {
+      "term": "Training Data",
+      "related_terms": [
+        "Training Cutoff Date",
+        "AI Bias"
+      ],
+      "contrasts_with": [],
+      "category": "AI Literacy"
+    },
+    {
+      "term": "Transducer Equation",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Sensors, Actuators and Safety"
+    },
+    {
+      "term": "Two-Joint Arm Prototype",
+      "related_terms": [
+        "Forward Kinematics",
+        "Joint Angle and Limits"
+      ],
+      "contrasts_with": [],
+      "category": "Robot Arm Systems"
+    },
+    {
+      "term": "Ultrasonic Distance Sensor",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Sensors, Actuators and Safety"
+    },
+    {
+      "term": "Unaided Competence Check",
+      "related_terms": [
+        "Retrieval Practice"
+      ],
+      "contrasts_with": [],
+      "category": "Learning with AI"
+    },
+    {
+      "term": "Uncertainty Propagation",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Measurement and Data"
+    },
+    {
+      "term": "Unit Check",
+      "related_terms": [
+        "Dimensional Analysis"
+      ],
+      "contrasts_with": [],
+      "category": "Verification"
+    },
+    {
+      "term": "Unit Conversion",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Engineering Foundations"
+    },
+    {
+      "term": "Unit of Measure",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Engineering Foundations"
+    },
+    {
+      "term": "Units in a Prompt",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Prompting and Context"
+    },
+    {
+      "term": "US Customary Units",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Engineering Foundations"
+    },
+    {
+      "term": "Variable",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Python Programming"
+    },
+    {
+      "term": "Vector Components",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Engineering Analysis"
+    },
+    {
+      "term": "Verification Checklist",
+      "related_terms": [
+        "Verification Log",
+        "Stakes-Based Verification"
+      ],
+      "contrasts_with": [],
+      "category": "Verification"
+    },
+    {
+      "term": "Verification Log",
+      "related_terms": [
+        "AI Use Log"
+      ],
+      "contrasts_with": [],
+      "category": "Verification"
+    },
+    {
+      "term": "Verification Report",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Communication"
+    },
+    {
+      "term": "Version Saving",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Python Programming"
+    },
+    {
+      "term": "Voltage",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Sensors, Actuators and Safety"
+    },
+    {
+      "term": "Voltage Divider",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Sensors, Actuators and Safety"
+    },
+    {
+      "term": "Web Search Tool",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "AI Literacy"
+    },
+    {
+      "term": "Weight Sensitivity Check",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Design and Capstone"
+    },
+    {
+      "term": "When Not to Use AI",
+      "related_terms": [
+        "Course AI Policy",
+        "Safety-Critical Decision"
+      ],
+      "contrasts_with": [],
+      "category": "Learning with AI"
+    },
+    {
+      "term": "While Loop",
+      "related_terms": [],
+      "contrasts_with": [
+        "For Loop"
+      ],
+      "category": "Python Programming"
+    },
+    {
+      "term": "Wi-Fi on Pico 2 W",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Pico Physical Computing"
+    },
+    {
+      "term": "Work and Energy",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Engineering Analysis"
+    },
+    {
+      "term": "Worked Example in a Prompt",
+      "related_terms": [],
+      "contrasts_with": [],
+      "category": "Prompting and Context"
+    }
+  ]
+}

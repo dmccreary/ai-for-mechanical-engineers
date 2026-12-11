@@ -63,6 +63,7 @@ nav:
       - Concept Taxonomy: learning-graph/concept-taxonomy.md
       - Graph Quality Analysis: learning-graph/quality-metrics.md
       - Taxonomy Distribution: learning-graph/taxonomy-distribution.md
+      - Glossary Quality Report: learning-graph/glossary-quality-report.md
       - Mascot Test Page: learning-graph/mascot-test.md
       - Math Test Page: learning-graph/math-test.md
 
@@ -132,6 +133,7 @@ nav:
       - "Voltage Divider Pin Safety": sims/voltage-divider-pin-safety/index.md
       - "Wiring Plan Checker": sims/wiring-plan-checker/index.md
 
+  - Glossary: glossary.md
   - References: references.md
   - License: license.md
   - Contact: contact.md
