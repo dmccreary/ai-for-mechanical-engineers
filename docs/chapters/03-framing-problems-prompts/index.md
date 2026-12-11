@@ -178,6 +178,10 @@ The simulation below lets you change the link mass and the arm angle and watch t
 
 #### Diagram: Assumption Sensitivity Explorer
 
+<iframe src="../../sims/assumption-sensitivity-explorer/main.html" width="100%" height="652px" scrolling="no"></iframe>
+
+[Run Assumption Sensitivity Explorer Fullscreen](../../sims/assumption-sensitivity-explorer/main.html){ .md-button .md-button--primary }
+
 <details markdown="1">
 <summary>Assumption Sensitivity Explorer</summary>
 Type: microsim
@@ -312,6 +316,10 @@ With all the fields defined, you can state when a problem is ready to calculate.
 
 #### Diagram: Problem Frame Readiness Judge
 
+<iframe src="../../sims/problem-frame-readiness-judge/main.html" width="100%" height="592px" scrolling="no"></iframe>
+
+[Run Problem Frame Readiness Judge Fullscreen](../../sims/problem-frame-readiness-judge/main.html){ .md-button .md-button--primary }
+
 <details markdown="1">
 <summary>Problem Frame Readiness Judge</summary>
 Type: microsim
@@ -399,6 +407,10 @@ Decomposition has a second payoff for this course. Each subproblem is small enou
 The next simulation gives you the six subproblems and asks you to place each in its round.
 
 #### Diagram: Decomposition Dependency Builder
+
+<iframe src="../../sims/decomposition-dependency-builder/main.html" width="100%" height="627px" scrolling="no"></iframe>
+
+[Run Decomposition Dependency Builder Fullscreen](../../sims/decomposition-dependency-builder/main.html){ .md-button .md-button--primary }
 
 <details markdown="1">
 <summary>Decomposition Dependency Builder</summary>
@@ -493,6 +505,10 @@ The 3D Printing Course covers the habit of sketching in design work in its secti
 The simulation below shows the arm at three angles and asks you to read the distance and compute the torque.
 
 #### Diagram: Arm Sketch Distance Reader
+
+<iframe src="../../sims/arm-sketch-distance-reader/main.html" width="100%" height="572px" scrolling="no"></iframe>
+
+[Run Arm Sketch Distance Reader Fullscreen](../../sims/arm-sketch-distance-reader/main.html){ .md-button .md-button--primary }
 
 <details markdown="1">
 <summary>Arm Sketch Distance Reader</summary>
@@ -795,6 +811,10 @@ Format: A table of the givens in SI units, then the numbered steps, then one las
 The last simulation gives you eight altered prompts and asks which part of the prompt each one weakens.
 
 #### Diagram: Prompt Element Diagnoser
+
+<iframe src="../../sims/prompt-element-diagnoser/main.html" width="100%" height="567px" scrolling="no"></iframe>
+
+[Run Prompt Element Diagnoser Fullscreen](../../sims/prompt-element-diagnoser/main.html){ .md-button .md-button--primary }
 
 <details markdown="1">
 <summary>Prompt Element Diagnoser</summary>

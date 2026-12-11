@@ -1,9 +1,9 @@
 {
   "title": "Energy Ledger Explorer",
-  "description": "The learner will calculate the work done by each force on a sliding sled, its final speed, and the mechanical power and efficiency of a lifting servo for six cases, with each answer within 2% of the model value, and will state whether a claimed efficiency is physically possible.",
+  "description": "Calculate the work done by each force on a sliding sled, its final speed, and the output power, input power, and efficiency of a lifting servo, then see each case as an energy or power ledger and judge whether a claimed efficiency is possible.",
   "creator": "AI for Mechanical Engineers",
   "author": "Dan McCreary",
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "subject": [
     "AI for Mechanical Engineers"
   ],
@@ -15,9 +15,27 @@
   "library": "p5.js",
   "bloomLevel": "Apply",
   "bloomVerb": "calculate",
-  "completion_status": "scaffold",
+  "completion_status": "built",
   "chapter_number": 9,
   "chapter_title": "Mechanics Models Checked with AI",
   "chapter_dir": "09-mechanics-models-ai",
-  "chapter_rel_dir": "chapters/09-mechanics-models-ai"
+  "chapter_rel_dir": "chapters/09-mechanics-models-ai",
+  "canvasHeight": 625,
+  "educational": {
+    "learningObjective": "The learner will calculate the work done by each force on a sliding sled, its final speed, and the mechanical power and efficiency of a lifting servo for six cases, with each answer within 2% of the model value, and will state whether a claimed efficiency is physically possible.",
+    "bloomLevel": "Apply",
+    "bloomVerb": "calculate",
+    "gradeLevel": "Undergraduate (first year)",
+    "duration": "15 minutes"
+  },
+  "pedagogical": {
+    "instructionalStrategy": "Calculate linked values for each case with two attempts, then check them against an energy or power ledger drawn as bars, built from the learner's own values after a wrong try and from the model when the case ends; a final case breaks conservation of energy",
+    "assessmentQuestions": [
+      "Why do the weight and the normal force do no work on the sled?",
+      "In case 2 the pull does more work than in case 1, yet the sled ends slower. Why?",
+      "In case 5 the work on the pod is the same as in case 4, 0.0491 J. Why does the output power double?",
+      "In case 4 the servo loses 0.402 W. About how much heat is that in one minute?",
+      "What should an engineer do with the case 6 readings, since they give an efficiency of 196%?"
+    ]
+  }
 }

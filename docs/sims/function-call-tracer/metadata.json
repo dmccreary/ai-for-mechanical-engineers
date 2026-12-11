@@ -1,9 +1,9 @@
 {
   "title": "Function Call Tracer",
-  "description": "The learner will calculate the value returned by each of 8 function calls and judge whether each result makes sense, with at least 7 of 8 values within 1% and at least 7 of 8 judgments correct on the first attempt.",
+  "description": "Calculate the value each of 8 Python function calls returns, then judge whether the result makes sense against a hand expectation, before the sim reveals the answer.",
   "creator": "AI for Mechanical Engineers",
   "author": "Dan McCreary",
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "subject": [
     "AI for Mechanical Engineers"
   ],
@@ -15,9 +15,25 @@
   "library": "p5.js",
   "bloomLevel": "Apply",
   "bloomVerb": "calculate",
-  "completion_status": "scaffold",
+  "completion_status": "built",
   "chapter_number": 7,
   "chapter_title": "Python Fundamentals with Thonny",
   "chapter_dir": "07-python-fundamentals",
-  "chapter_rel_dir": "chapters/07-python-fundamentals"
+  "chapter_rel_dir": "chapters/07-python-fundamentals",
+  "canvasHeight": 625,
+  "educational": {
+    "learningObjective": "The learner will calculate the value returned by each of 8 function calls and judge whether each result makes sense, with at least 7 of 8 values within 1% and at least 7 of 8 judgments correct on the first attempt.",
+    "bloomLevel": "Apply",
+    "bloomVerb": "calculate",
+    "gradeLevel": "Undergraduate (first year)",
+    "duration": "10 minutes"
+  },
+  "pedagogical": {
+    "instructionalStrategy": "Trace each call by hand, commit a number and a sense judgment against a hand expectation, then compare with the value Python returns",
+    "assessmentQuestions": [
+      "Why does joint_torque_nm(0.020, 150) return a number instead of an error, and how does the parameter name warn you?",
+      "Swapping the two arguments of joint_torque_nm gives the same torque, but swapping those of stress_pa does not. Why?",
+      "In joint_torque_nm(0.020, mm_to_m(150)), which call runs first, and what value does distance_m receive?"
+    ]
+  }
 }

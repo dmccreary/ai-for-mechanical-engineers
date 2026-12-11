@@ -1,9 +1,9 @@
 {
   "title": "AI Snippet Inspector",
-  "description": "The learner will judge whether each of 9 short assistant-written Python programs is correct, gives a wrong answer, or stops with an error, and will identify the faulty line in each faulty program, with at least 7 of 9 fully correct on the first attempt.",
+  "description": "Judge whether each of nine short assistant-written Python programs is correct, gives a wrong answer, or stops with an error, and find the faulty line, before seeing the output.",
   "creator": "AI for Mechanical Engineers",
   "author": "Dan McCreary",
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "subject": [
     "AI for Mechanical Engineers"
   ],
@@ -15,9 +15,25 @@
   "library": "p5.js",
   "bloomLevel": "Evaluate",
   "bloomVerb": "judge",
-  "completion_status": "scaffold",
+  "completion_status": "built",
   "chapter_number": 7,
   "chapter_title": "Python Fundamentals with Thonny",
   "chapter_dir": "07-python-fundamentals",
-  "chapter_rel_dir": "chapters/07-python-fundamentals"
+  "chapter_rel_dir": "chapters/07-python-fundamentals",
+  "canvasHeight": 600,
+  "educational": {
+    "learningObjective": "The learner will judge whether each of 9 short assistant-written Python programs is correct, gives a wrong answer, or stops with an error, and will identify the faulty line in each faulty program, with at least 7 of 9 fully correct on the first attempt.",
+    "bloomLevel": "Evaluate",
+    "bloomVerb": "judge",
+    "gradeLevel": "Undergraduate (first year)",
+    "duration": "15 minutes"
+  },
+  "pedagogical": {
+    "instructionalStrategy": "Commit a verdict and a faulty line against a stated request and hand estimate before the output is revealed; correct and faulty programs are mixed",
+    "assessmentQuestions": [
+      "Program 3 runs without an error. Why is it still wrong, and which check catches it?",
+      "How can you tell from the output alone that the range in program 6 stops one value short?",
+      "Why does a program that stops with an error do less harm than one that runs and gives a wrong answer?"
+    ]
+  }
 }

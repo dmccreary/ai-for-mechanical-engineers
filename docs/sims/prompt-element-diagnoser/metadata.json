@@ -1,6 +1,6 @@
 {
   "title": "Prompt Element Diagnoser",
-  "description": "The learner will differentiate the ten parts of a prompt by naming which part is weakened or missing in each of 8 altered prompts, with at least 7 of the 8 correct.",
+  "description": "Read eight altered versions of the chapter's torque prompt, each with one line changed or removed, and name the prompt part that was weakened.",
   "creator": "AI for Mechanical Engineers",
   "author": "Dan McCreary",
   "date": "2026-12-09",
@@ -15,9 +15,25 @@
   "library": "p5.js",
   "bloomLevel": "Analyze",
   "bloomVerb": "differentiate",
-  "completion_status": "scaffold",
+  "completion_status": "built",
   "chapter_number": 3,
   "chapter_title": "Framing Engineering Problems and Writing Prompts",
   "chapter_dir": "03-framing-problems-prompts",
-  "chapter_rel_dir": "chapters/03-framing-problems-prompts"
+  "chapter_rel_dir": "chapters/03-framing-problems-prompts",
+  "canvasHeight": 565,
+  "educational": {
+    "learningObjective": "The learner will differentiate the ten parts of a prompt by naming which part is weakened or missing in each of 8 altered prompts, with at least 7 of the 8 correct.",
+    "bloomLevel": "Analyze",
+    "bloomVerb": "differentiate",
+    "gradeLevel": "Undergraduate (first year)",
+    "duration": "10 minutes"
+  },
+  "pedagogical": {
+    "instructionalStrategy": "Classify, commit, then read feedback",
+    "assessmentQuestions": [
+      "The Requirement and Constraint lines both belong to one part. What job does each line do?",
+      "\"Method: give only the final answer\" and \"Format: answer however you like\" both change the reply's shape. How do the two parts differ?",
+      "Why is a missing assumptions line harder to notice in a reply than a missing units line?"
+    ]
+  }
 }

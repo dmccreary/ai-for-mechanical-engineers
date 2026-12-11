@@ -1,9 +1,9 @@
 {
   "title": "Actuator Chain Fault Finder",
-  "description": "The learner will attribute each of nine servo and motor symptoms to the failing link in the command-to-motion chain and to a hardware, software, or assumption fault, using the supplied meter readings, in 7 of 9 scenarios.",
+  "description": "Attribute nine servo and DC motor symptoms to the failing link in the command-to-motion chain and to a hardware, software, or assumption fault, using illustrative meter readings.",
   "creator": "AI for Mechanical Engineers",
   "author": "Dan McCreary",
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "subject": [
     "AI for Mechanical Engineers"
   ],
@@ -15,9 +15,25 @@
   "library": "p5.js",
   "bloomLevel": "Analyze",
   "bloomVerb": "attribute",
-  "completion_status": "scaffold",
+  "completion_status": "built",
   "chapter_number": 12,
   "chapter_title": "Sensors, Actuators, and Fault Isolation",
   "chapter_dir": "12-sensors-actuators",
-  "chapter_rel_dir": "chapters/12-sensors-actuators"
+  "chapter_rel_dir": "chapters/12-sensors-actuators",
+  "canvasHeight": 580,
+  "educational": {
+    "learningObjective": "The learner will attribute each of nine servo and motor symptoms to the failing link in the command-to-motion chain and to a hardware, software, or assumption fault, using the supplied meter readings, in 7 of 9 scenarios.",
+    "bloomLevel": "Analyze",
+    "bloomVerb": "attribute",
+    "gradeLevel": "Undergraduate (first year)",
+    "duration": "12 minutes"
+  },
+  "pedagogical": {
+    "instructionalStrategy": "Compare readings with the predicted working chain, commit to a link and a fault category, then read the reason with the failing link marked",
+    "assessmentQuestions": [
+      "Scenarios 1, 3, and 8 have the same symptom. Which reading separates each one from the others?",
+      "In scenario 4 the code runs without an error and the meter reads exactly what the code commands. Why is the fault an assumption and not software?",
+      "In scenario 7 the supply reads 6.0 V with the motor free. Why is that reading not enough to clear the supply?"
+    ]
+  }
 }

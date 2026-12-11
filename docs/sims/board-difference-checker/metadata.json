@@ -1,6 +1,6 @@
 {
   "title": "Board Difference Checker",
-  "description": "The learner will judge which of four categories each of 12 statements about the Raspberry Pi Pico and Pico 2 W belongs to, with at least 10 of 12 correct on the first attempt.",
+  "description": "Sort twelve assistant-style statements about the Raspberry Pi Pico and Pico 2 W into works on both boards, original Pico only, Pico 2 W only, or do not use in this course.",
   "creator": "AI for Mechanical Engineers",
   "author": "Dan McCreary",
   "date": "2026-12-09",
@@ -15,9 +15,25 @@
   "library": "p5.js",
   "bloomLevel": "Evaluate",
   "bloomVerb": "judge",
-  "completion_status": "scaffold",
+  "completion_status": "built",
   "chapter_number": 10,
   "chapter_title": "Raspberry Pi Pico and MicroPython",
   "chapter_dir": "10-pico-micropython",
-  "chapter_rel_dir": "chapters/10-pico-micropython"
+  "chapter_rel_dir": "chapters/10-pico-micropython",
+  "canvasHeight": 540,
+  "educational": {
+    "learningObjective": "The learner will judge which of four categories each of 12 statements about the Raspberry Pi Pico and Pico 2 W belongs to, with at least 10 of 12 correct on the first attempt.",
+    "bloomLevel": "Evaluate",
+    "bloomVerb": "judge",
+    "gradeLevel": "Undergraduate (first year)",
+    "duration": "10 minutes"
+  },
+  "pedagogical": {
+    "instructionalStrategy": "Judge, commit, then read feedback",
+    "assessmentQuestions": [
+      "Pin(25, Pin.OUT) runs without an error on the original Pico. Why is it still in Do not use in this course?",
+      "Why is \"The board has 520 KB of RAM\" true for one board only, and how would you confirm it on the board in your hand?",
+      "A program uses the network module. What happens if you run it on the original Pico, and which category does that put it in?"
+    ]
+  }
 }

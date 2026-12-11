@@ -1,6 +1,6 @@
 {
   "title": "Training Data Coverage Explorer",
-  "description": "The learner will differentiate between a prediction made inside the range of the training data and one made outside it, by choosing a training range and identifying the current above which the model's prediction departs from the servo's true torque by more than 10%.",
+  "description": "Choose how much of a servo's range a straight-line model trains on, then find the current where its prediction error passes 10%.",
   "creator": "AI for Mechanical Engineers",
   "author": "Dan McCreary",
   "date": "2026-12-09",
@@ -15,9 +15,25 @@
   "library": "p5.js",
   "bloomLevel": "Analyze",
   "bloomVerb": "differentiate",
-  "completion_status": "scaffold",
+  "completion_status": "built",
   "chapter_number": 2,
   "chapter_title": "How AI Assistants Work and Where They Fail",
   "chapter_dir": "02-how-ai-assistants-work",
-  "chapter_rel_dir": "chapters/02-how-ai-assistants-work"
+  "chapter_rel_dir": "chapters/02-how-ai-assistants-work",
+  "canvasHeight": 640,
+  "educational": {
+    "learningObjective": "The learner will differentiate between a prediction made inside the range of the training data and one made outside it, by choosing a training range and identifying the current above which the model's prediction departs from the servo's true torque by more than 10%.",
+    "bloomLevel": "Analyze",
+    "bloomVerb": "differentiate",
+    "gradeLevel": "Undergraduate (first year)",
+    "duration": "15 minutes"
+  },
+  "pedagogical": {
+    "instructionalStrategy": "Explore, predict, then commit and check",
+    "assessmentQuestions": [
+      "The prediction at 1.5 A is accurate even though it is outside the training range. Why does that not make the model trustworthy at 2.2 A?",
+      "Adding the points on the flat part of the curve made the low-current predictions worse. What does this say about the claim that more data always fixes extrapolation?",
+      "An assistant gives you a precise number for a part released after its training data was collected. How is that like asking this model about 2.2 A?"
+    ]
+  }
 }

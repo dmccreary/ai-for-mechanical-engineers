@@ -1,9 +1,9 @@
 {
   "title": "Calibration Line Explorer",
-  "description": "The learner will calculate corrected values for 3 raw kitchen-scale readings from a calibration line, each within 0.3 g, after naming the kind of error in the calibration data, and then decide whether a fourth reading lies inside the calibrated range.",
+  "description": "Fit a calibration line to five kitchen-scale points by eye and by least squares, then use it in reverse to correct raw readings and decide where the calibration is valid.",
   "creator": "AI for Mechanical Engineers",
   "author": "Dan McCreary",
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "subject": [
     "AI for Mechanical Engineers"
   ],
@@ -15,9 +15,25 @@
   "library": "p5.js",
   "bloomLevel": "Apply",
   "bloomVerb": "calculate",
-  "completion_status": "scaffold",
+  "completion_status": "built",
   "chapter_number": 13,
   "chapter_title": "Measurement, Uncertainty, and Calibration",
   "chapter_dir": "13-measurement-uncertainty",
-  "chapter_rel_dir": "chapters/13-measurement-uncertainty"
+  "chapter_rel_dir": "chapters/13-measurement-uncertainty",
+  "canvasHeight": 614,
+  "educational": {
+    "learningObjective": "The learner will calculate corrected values for 3 raw kitchen-scale readings from a calibration line, each within 0.3 g, after naming the kind of error in the calibration data, and then decide whether a fourth reading lies inside the calibrated range.",
+    "bloomLevel": "Apply",
+    "bloomVerb": "calculate",
+    "gradeLevel": "Undergraduate (first year)",
+    "duration": "10 minutes"
+  },
+  "pedagogical": {
+    "instructionalStrategy": "Explore offset and gain against the sum of squared gaps, reveal the least-squares line, then apply its inverse to commit corrected values",
+    "assessmentQuestions": [
+      "With the gain fixed at 1.000, why can no offset bring the sum of squared gaps near 0.30 g²?",
+      "A classmate corrects a 250 g reading as 1.005 × 250 + 0.7. What did they do wrong, and what value do they get?",
+      "Why would averaging 100 readings at each reference mass not change the fitted gain and offset by much?"
+    ]
+  }
 }

@@ -1,6 +1,6 @@
 {
   "title": "Next Move Chooser",
-  "description": "The learner will recommend the best next move for each of 10 prompt-revision situations drawn from the sensor-pod arm project, with at least 8 of the 10 recommendations correct.",
+  "description": "Recommend the best of seven prompt-revision moves for ten situations from the sensor-pod arm project, from adding a given to stopping and measuring.",
   "creator": "AI for Mechanical Engineers",
   "author": "Dan McCreary",
   "date": "2026-12-09",
@@ -15,9 +15,25 @@
   "library": "p5.js",
   "bloomLevel": "Evaluate",
   "bloomVerb": "recommend",
-  "completion_status": "scaffold",
+  "completion_status": "built",
   "chapter_number": 4,
   "chapter_title": "Context, Privacy, and Prompt Iteration",
   "chapter_dir": "04-context-privacy-iteration",
-  "chapter_rel_dir": "chapters/04-context-privacy-iteration"
+  "chapter_rel_dir": "chapters/04-context-privacy-iteration",
+  "canvasHeight": 500,
+  "educational": {
+    "learningObjective": "The learner will recommend the best next move for each of 10 prompt-revision situations drawn from the sensor-pod arm project, with at least 8 of the 10 recommendations correct.",
+    "bloomLevel": "Evaluate",
+    "bloomVerb": "recommend",
+    "gradeLevel": "Undergraduate (first year)",
+    "duration": "12 minutes"
+  },
+  "pedagogical": {
+    "instructionalStrategy": "Recommend, commit, then read feedback",
+    "assessmentQuestions": [
+      "Situations 8 and 9 both give a torque far from 0.0736 N·m. Why does one call for adding a given and the other for a follow-up question?",
+      "In situation 4, why does correcting the units inside the same chat not fix the problem?",
+      "In situation 10, what new evidence would asking for \"a more careful answer\" provide?"
+    ]
+  }
 }

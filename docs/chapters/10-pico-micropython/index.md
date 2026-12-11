@@ -405,6 +405,10 @@ Blocking has a cost. Suppose a loop checks a button once and then sleeps 2 s. A 
 
 #### Diagram: Blink Timeline Predictor
 
+<iframe src="../../sims/blink-timeline-predictor/main.html" width="100%" height="602px" scrolling="no"></iframe>
+
+[Run Blink Timeline Predictor Fullscreen](../../sims/blink-timeline-predictor/main.html){ .md-button .md-button--primary }
+
 <details markdown="1">
 <summary>Blink Timeline Predictor</summary>
 Type: microsim
@@ -696,6 +700,10 @@ Predict that the LED is visibly dimmer than with `led.value(1)`. Then try 10 per
 
 #### Diagram: Duty Cycle and ADC Calculator
 
+<iframe src="../../sims/duty-cycle-adc-calculator/main.html" width="100%" height="572px" scrolling="no"></iframe>
+
+[Run Duty Cycle and ADC Calculator Fullscreen](../../sims/duty-cycle-adc-calculator/main.html){ .md-button .md-button--primary }
+
 <details markdown="1">
 <summary>Duty Cycle and ADC Calculator</summary>
 Type: microsim
@@ -762,6 +770,10 @@ Exploration controls, unlocked after challenge 7:
 You now have every kind of connection used in the course's first labs: a digital output, a digital input with a pull-up, an analog input, and a PWM output. Before any new circuit is powered, check its wiring plan with the rules above. The Pico lab rules are short: only 3.3 V signals on pins, wire buttons to ground and use `Pin.PULL_UP`, use a resistor with every LED, give servos and motors a separate supply that shares ground, and read the pin number from the pinout table, not from memory. An assistant's wiring advice is a claim like any other, and the checks are the same.
 
 #### Diagram: Wiring Plan Checker
+
+<iframe src="../../sims/wiring-plan-checker/main.html" width="100%" height="502px" scrolling="no"></iframe>
+
+[Run Wiring Plan Checker Fullscreen](../../sims/wiring-plan-checker/main.html){ .md-button .md-button--primary }
 
 <details markdown="1">
 <summary>Wiring Plan Checker</summary>
@@ -904,6 +916,10 @@ while True:
 Predict whether it runs. It probably runs without an error message, which is exactly the trap, as Chapter 8 warned. Apply the checks. The LED line uses `Pin(25)`, which will not light the LED on the board you named. The button uses `Pin.PULL_DOWN`, and it reads 1 when pressed, so it assumes a button wired to 3.3 V, and our rule is to wire to ground and use a pull-up. The fix is the program from the Digital Input section: `Pin("LED", Pin.OUT)`, `Pin.PULL_UP`, and the test `button.value() == 0`. Then tell the assistant what was wrong and ask it to explain, so that the next reply names the board's rules.
 
 #### Diagram: Board Difference Checker
+
+<iframe src="../../sims/board-difference-checker/main.html" width="100%" height="542px" scrolling="no"></iframe>
+
+[Run Board Difference Checker Fullscreen](../../sims/board-difference-checker/main.html){ .md-button .md-button--primary }
 
 <details markdown="1">
 <summary>Board Difference Checker</summary>

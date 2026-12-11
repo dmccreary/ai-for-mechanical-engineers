@@ -1,9 +1,9 @@
 {
   "title": "Model Validity Range Explorer",
-  "description": "The learner will judge, for twelve cases drawn from two models, whether each model is valid at a 2% tolerance, getting at least 10 of the 12 right, and will identify which cases change their verdict when the tolerance is relaxed to 5%.",
+  "description": "Judge whether the small-angle pendulum model and the constant-g weight model are valid at a 2% tolerance for twelve cases, find the cases whose verdict changes at 5%, and see both error curves against the two tolerance lines.",
   "creator": "AI for Mechanical Engineers",
   "author": "Dan McCreary",
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "subject": [
     "AI for Mechanical Engineers"
   ],
@@ -15,9 +15,26 @@
   "library": "p5.js",
   "bloomLevel": "Evaluate",
   "bloomVerb": "judge",
-  "completion_status": "scaffold",
+  "completion_status": "built",
   "chapter_number": 9,
   "chapter_title": "Mechanics Models Checked with AI",
   "chapter_dir": "09-mechanics-models-ai",
-  "chapter_rel_dir": "chapters/09-mechanics-models-ai"
+  "chapter_rel_dir": "chapters/09-mechanics-models-ai",
+  "canvasHeight": 565,
+  "educational": {
+    "learningObjective": "The learner will judge, for twelve cases drawn from two models, whether each model is valid at a 2% tolerance, getting at least 10 of the 12 right, and will identify which cases change their verdict when the tolerance is relaxed to 5%.",
+    "bloomLevel": "Evaluate",
+    "bloomVerb": "judge",
+    "gradeLevel": "Undergraduate (first year)",
+    "duration": "15 minutes"
+  },
+  "pedagogical": {
+    "instructionalStrategy": "Judge each case against a stated tolerance on a single committed attempt, then relax the tolerance and select the cases whose verdict changes, followed by error curves with both tolerance lines for exploration",
+    "assessmentQuestions": [
+      "Case 4 has an error of 1.71%. Is the model valid at 2%? Would it still be valid at 1%?",
+      "Why can no case change from Valid to Not valid when the tolerance is relaxed?",
+      "An assistant says the pendulum period does not depend on the amplitude. For what range of amplitudes is that a fair statement at 2%?",
+      "Gravity at 400 km is about 89% of its surface value. Why do astronauts on a space station still float?"
+    ]
+  }
 }

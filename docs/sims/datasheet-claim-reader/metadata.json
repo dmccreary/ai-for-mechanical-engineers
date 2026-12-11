@@ -1,6 +1,6 @@
 {
   "title": "Datasheet Claim Reader",
-  "description": "The learner will use an illustrative servo data sheet to answer six questions by selecting the row that applies to the stated condition and then choosing the correct verdict, with at least 5 of 6 correct on the first attempt.",
+  "description": "Use an illustrative servo data sheet to answer six questions by picking the row whose condition applies and then the verdict it supports.",
   "creator": "AI for Mechanical Engineers",
   "author": "Dan McCreary",
   "date": "2026-12-09",
@@ -15,9 +15,25 @@
   "library": "p5.js",
   "bloomLevel": "Apply",
   "bloomVerb": "use",
-  "completion_status": "scaffold",
+  "completion_status": "built",
   "chapter_number": 5,
   "chapter_title": "Verifying AI Output",
   "chapter_dir": "05-verifying-ai-output",
-  "chapter_rel_dir": "chapters/05-verifying-ai-output"
+  "chapter_rel_dir": "chapters/05-verifying-ai-output",
+  "canvasHeight": 650,
+  "educational": {
+    "learningObjective": "The learner will use an illustrative servo data sheet to answer six questions by selecting the row that applies to the stated condition and then choosing the correct verdict, with at least 5 of 6 correct on the first attempt.",
+    "bloomLevel": "Apply",
+    "bloomVerb": "use",
+    "gradeLevel": "Undergraduate (first year)",
+    "duration": "10 minutes"
+  },
+  "pedagogical": {
+    "instructionalStrategy": "Select evidence and answer, commit, then read feedback",
+    "assessmentQuestions": [
+      "The lab supply is 5.0 V. Why do you design with the 0.15 N·m row and not with 0.18 N·m or the 0.165 N·m average?",
+      "A servo would probably survive 7.0 V. Why is that still not a supply you should design with?",
+      "What does the empty Min column in the stall torque rows tell you about the 0.15 N·m value?"
+    ]
+  }
 }

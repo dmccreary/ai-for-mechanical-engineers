@@ -244,6 +244,10 @@ The simulation lets you practice both checks. For three pairs of formulas (the d
 
 #### Diagram: Limiting Case Probe
 
+<iframe src="../../sims/limiting-case-probe/main.html" width="100%" height="652px" scrolling="no"></iframe>
+
+[Run Limiting Case Probe Fullscreen](../../sims/limiting-case-probe/main.html){ .md-button .md-button--primary }
+
 <details markdown="1">
 <summary>Limiting Case Probe</summary>
 Type: microsim
@@ -459,6 +463,10 @@ The simulation below gives you a data sheet and six questions, each with conditi
 
 #### Diagram: Datasheet Claim Reader
 
+<iframe src="../../sims/datasheet-claim-reader/main.html" width="100%" height="652px" scrolling="no"></iframe>
+
+[Run Datasheet Claim Reader Fullscreen](../../sims/datasheet-claim-reader/main.html){ .md-button .md-button--primary }
+
 <details markdown="1">
 <summary>Datasheet Claim Reader</summary>
 Type: microsim
@@ -566,6 +574,10 @@ A source with a commercial interest is not automatically wrong, but it needs mor
 The simulation below lets you sort twelve sources in three scenarios by how far each can be trusted for its claim.
 
 #### Diagram: Source Trail Ranker
+
+<iframe src="../../sims/source-trail-ranker/main.html" width="100%" height="607px" scrolling="no"></iframe>
+
+[Run Source Trail Ranker Fullscreen](../../sims/source-trail-ranker/main.html){ .md-button .md-button--primary }
 
 <details markdown="1">
 <summary>Source Trail Ranker</summary>
@@ -750,6 +762,10 @@ You will rarely run all ten. Level 1 uses items 1, 3, and 4. The rest are added 
 The simulation below gives you ten claims, each wrong in a different way, and asks which check would expose each one.
 
 #### Diagram: Check Selector Drill
+
+<iframe src="../../sims/check-selector-drill/main.html" width="100%" height="532px" scrolling="no"></iframe>
+
+[Run Check Selector Drill Fullscreen](../../sims/check-selector-drill/main.html){ .md-button .md-button--primary }
 
 <details markdown="1">
 <summary>Check Selector Drill</summary>

@@ -1,64 +1,52 @@
 ---
 title: "Context Window Slider"
-description: "The learner will calculate the exchange number at which a conversation overflows a given context window, and state which early instruction is lost."
-status: scaffold
+description: "Predict the exchange at which a chat overflows its context window, then watch the first message, with the units and board, slide out of view."
+image: /sims/context-window-slider/context-window-slider.png
+og:image: /sims/context-window-slider/context-window-slider.png
+status: built
 library: p5.js
 bloom_level: Apply
 ---
 
 # Context Window Slider
 
-
-
-<iframe src="main.html" width="100%" height="600"></iframe>
+<iframe src="main.html" width="100%" height="632px" scrolling="no"></iframe>
 
 [Run MicroSim in Fullscreen](main.html){ .md-button .md-button--primary }
 
-## Specification
+To embed this MicroSim in another page:
 
-The full specification below is extracted from
-[Chapter 2: How AI Assistants Work and Where They Fail](../../chapters/02-how-ai-assistants-work/index.md).
-
-```text
-Type: microsim
-**sim-id:** context-window-slider<br/>
-**Library:** p5.js<br/>
-**Status:** Specified<br/>
-**Bloom Level:** Apply<br/>
-**Bloom Verb:** calculate<br/>
-**Learning Objective:** The learner will calculate the exchange number at which a conversation overflows a given context window, and state which early instruction is lost.
-
-**Prerequisites:** token, context window, conversation memory, context overflow (all defined in the sections above).
-
-**Evidence of Mastery:** For 3 different window sizes and per-exchange token counts, the learner types the overflow exchange number before the animation runs. Mastery is 3 of 3 within one exchange of the computed value.
-
-**Misconceptions:** (1) The assistant remembers the whole chat forever. (2) A bigger window removes the need to restate key facts. (3) The assistant warns you when something is dropped.
-
-**Instructional Rationale:** The calculation is simple, but seeing the oldest messages fade out makes the cost of overflow concrete, and it ties a number to the behavior that learners otherwise notice only as odd answers.
-
-**Content:**
-
-A horizontal tape of message blocks. Each exchange adds a block of a chosen token size. A bracket shows the window, drawn as a fixed-width frame. Blocks that slide out of the left edge fade to gray. Message 1 is labeled "Use SI units. Board: Pico 2 W." Three scenarios: (window 8,000, 600 per exchange), (window 4,000, 500 per exchange), (window 16,000, 1,200 per exchange).
-
-**Controls:**
-
-- Select a scenario.
-- Input "Overflow exchange" for the learner's prediction.
-- Button "Add exchange" and button "Run to the end".
-
-**Learner Activity:**
-
-1. The learner calculates the exchange at which the total first exceeds the window and enters it.
-2. The learner presses Run to the end and watches the tape slide.
-3. The sim reports which message dropped first and shows a sample question and the assistant's likely drifted answer, such as the answer in feet and pounds.
-
-**Feedback:** "Correct: overflow at exchange n" or "Not quite: divide the window size by the tokens per exchange." After the run: "The first message, with your units and board, is no longer visible to the model."
-
-**Starting State:** The first scenario, one message on the tape, no prediction entered.
-
-**Chapter Anchors:** The 8,000-token window, 600 tokens per exchange, the overflow at exchange 14, and the first message that names SI units and the Pico 2 W.
+```html
+<iframe src="https://dmccreary.github.io/ai-for-mechanical-engineers/sims/context-window-slider/main.html" width="100%" height="632px" scrolling="no"></iframe>
 ```
 
-## Related Resources
+## Description
 
-- [Chapter 2: How AI Assistants Work and Where They Fail](../../chapters/02-how-ai-assistants-work/index.md)
+A conversation is drawn as a tape of exchange blocks. Each block is as wide as the tokens it uses, and a fixed frame marks the context window. Message 1, at the start of exchange 1, says "Use SI units. Board: Pico 2 W." When the conversation grows longer than the window, the oldest tokens slide out of the frame and turn gray, and message 1 is the first thing lost.
+
+The three scenarios are a window of 8,000 tokens at 600 tokens per exchange (the chapter's example), 4,000 at 500, and 16,000 at 1,200. The overflow exchange is the first exchange whose running total exceeds the window: divide the window by the tokens per exchange, keep the whole number of exchanges that fit, and add one.
+
+## How to Use
+
+1. Choose a scenario and calculate the exchange at which the conversation first overflows. Type it in **Overflow exchange**.
+2. Press **Add exchange** to add one exchange at a time, or **Run to the end** to watch the tape slide. Your first press locks in your prediction.
+3. When the tape reaches the overflow, read the feedback. At the end, read which message was lost and the drifted answer that follows. **Reset** clears the current scenario so you can try it again.
+
+## Lesson Plan
+
+**Learning objective** (Apply): The learner will calculate the exchange number at which a conversation overflows a given context window, and state which early instruction is lost.
+
+**Time:** about 10 minutes.
+
+**Activity:** Students calculate all three overflow exchanges on paper before opening the sim, then check each scenario. Mastery is 3 of 3 within one exchange. Pairs then compare scenarios 1 and 3: the window doubled, so why did the overflow happen at the same exchange?
+
+**Check for understanding:**
+
+- In the 4,000-token scenario, 4,000 / 500 is exactly 8. Why is the overflow at exchange 9 and not 8?
+- After the overflow, the assistant answers in ft·lbf. What did it lose, and how would you have noticed?
+- Name two habits that protect a long chat from losing your first instructions.
+
+## References
+
+- [Chapter 2: Context Overflow](../../chapters/02-how-ai-assistants-work/index.md#context-overflow)
+- [Chapter 2: Context Window](../../chapters/02-how-ai-assistants-work/index.md#context-window)

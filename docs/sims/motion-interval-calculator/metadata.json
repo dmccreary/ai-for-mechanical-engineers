@@ -1,9 +1,9 @@
 {
   "title": "Motion Interval Calculator",
-  "description": "The learner will calculate displacement, distance traveled, average velocity, average speed, acceleration, final velocity, and distance covered for eight one-dimensional hand motions, with each answer within 2% of the model value and with the correct sign.",
+  "description": "Calculate displacement, distance, average velocity, average speed, acceleration, and final velocity for eight one-dimensional motions, then watch the motion with velocity and acceleration arrows.",
   "creator": "AI for Mechanical Engineers",
   "author": "Dan McCreary",
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "subject": [
     "AI for Mechanical Engineers"
   ],
@@ -15,9 +15,26 @@
   "library": "p5.js",
   "bloomLevel": "Apply",
   "bloomVerb": "calculate",
-  "completion_status": "scaffold",
+  "completion_status": "built",
   "chapter_number": 9,
   "chapter_title": "Mechanics Models Checked with AI",
   "chapter_dir": "09-mechanics-models-ai",
-  "chapter_rel_dir": "chapters/09-mechanics-models-ai"
+  "chapter_rel_dir": "chapters/09-mechanics-models-ai",
+  "canvasHeight": 645,
+  "educational": {
+    "learningObjective": "The learner will calculate displacement, distance traveled, average velocity, average speed, acceleration, final velocity, and distance covered for eight one-dimensional hand motions, with each answer within 2% of the model value and with the correct sign.",
+    "bloomLevel": "Apply",
+    "bloomVerb": "calculate",
+    "gradeLevel": "Undergraduate (first year)",
+    "duration": "15 minutes"
+  },
+  "pedagogical": {
+    "instructionalStrategy": "Commit signed values first, then watch the motion with velocity and acceleration arrows; two attempts per challenge with targeted feedback",
+    "assessmentQuestions": [
+      "A hand moves out 0.150 m and back in 1.10 s. Why is its average speed 0.273 m/s while its average velocity is zero?",
+      "In challenge 5 the hand is still moving toward +x. Why is its acceleration negative?",
+      "In challenge 7 the acceleration is negative the whole time. When is the hand slowing down, and when is it speeding up?",
+      "Why is the pod's final velocity negative but the distance it fell positive?"
+    ]
+  }
 }

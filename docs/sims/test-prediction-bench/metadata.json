@@ -1,9 +1,9 @@
 {
   "title": "Test Prediction Bench",
-  "description": "The learner will judge whether each of 15 test cases, applied to 3 short functions, will pass or fail, by reading each function and comparing its code with the hand-worked expected value, with at least 12 of 15 judgments correct on the first attempt.",
+  "description": "Judge whether each of 15 test cases on three short Python functions will pass or fail, by working each call through the code before seeing what Python returns.",
   "creator": "AI for Mechanical Engineers",
   "author": "Dan McCreary",
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "subject": [
     "AI for Mechanical Engineers"
   ],
@@ -15,9 +15,25 @@
   "library": "p5.js",
   "bloomLevel": "Evaluate",
   "bloomVerb": "judge",
-  "completion_status": "scaffold",
+  "completion_status": "built",
   "chapter_number": 8,
   "chapter_title": "Errors, AI-Generated Code, and Debugging",
   "chapter_dir": "08-errors-ai-code-debugging",
-  "chapter_rel_dir": "chapters/08-errors-ai-code-debugging"
+  "chapter_rel_dir": "chapters/08-errors-ai-code-debugging",
+  "canvasHeight": 570,
+  "educational": {
+    "learningObjective": "The learner will judge whether each of 15 test cases, applied to 3 short functions, will pass or fail, by reading each function and comparing its code with the hand-worked expected value, with at least 12 of 15 judgments correct on the first attempt.",
+    "bloomLevel": "Evaluate",
+    "bloomVerb": "judge",
+    "gradeLevel": "Undergraduate (first year)",
+    "duration": "15 minutes"
+  },
+  "pedagogical": {
+    "instructionalStrategy": "Commit a Pass or Fail judgment for each test by reading the code against a hand-worked expected value before the real Python 3.11 output is revealed; two buggy functions whose bugs most tests miss are mixed with one correct function",
+    "assessmentQuestions": [
+      "Four of the five tests on holds_marker pass. Why does that not show that the function is correct?",
+      "Why does a test with one payload pass on total_torque_nm even though the function has a bug?",
+      "What makes test 6 able to catch the unit bug when test 10, with a heavier mass, cannot?"
+    ]
+  }
 }

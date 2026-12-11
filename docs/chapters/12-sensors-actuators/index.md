@@ -323,6 +323,10 @@ The simulation below practices the three-way split on nine faults.
 
 #### Diagram: Actuator Chain Fault Finder
 
+<iframe src="../../sims/actuator-chain-fault-finder/main.html" width="100%" height="582px" scrolling="no"></iframe>
+
+[Run Actuator Chain Fault Finder Fullscreen](../../sims/actuator-chain-fault-finder/main.html){ .md-button .md-button--primary }
+
 <details markdown="1">
 <summary>Actuator Chain Fault Finder</summary>
 Type: microsim

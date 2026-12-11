@@ -177,6 +177,10 @@ The simulation below lets you climb the ladder on two torque problems.
 
 #### Diagram: Hint Ladder Climber
 
+<iframe src="../../sims/hint-ladder-climber/main.html" width="100%" height="647px" scrolling="no"></iframe>
+
+[Run Hint Ladder Climber Fullscreen](../../sims/hint-ladder-climber/main.html){ .md-button .md-button--primary }
+
 <details markdown="1">
 <summary>Hint Ladder Climber</summary>
 Type: microsim
@@ -366,6 +370,10 @@ The simulation below mixes cases from the whole chapter, including good tutor us
 
 #### Diagram: Learning Use Sorter
 
+<iframe src="../../sims/learning-use-sorter/main.html" width="100%" height="612px" scrolling="no"></iframe>
+
+[Run Learning Use Sorter Fullscreen](../../sims/learning-use-sorter/main.html){ .md-button .md-button--primary }
+
 <details markdown="1">
 <summary>Learning Use Sorter</summary>
 Type: microsim
@@ -455,6 +463,10 @@ The log is broader than the verification log from [Chapter 5](../05-verifying-ai
 The simulation below gives you eight entries and asks which part, if any, is missing.
 
 #### Diagram: AI Log Gap Finder
+
+<iframe src="../../sims/ai-log-gap-finder/main.html" width="100%" height="627px" scrolling="no"></iframe>
+
+[Run AI Log Gap Finder Fullscreen](../../sims/ai-log-gap-finder/main.html){ .md-button .md-button--primary }
 
 <details markdown="1">
 <summary>AI Log Gap Finder</summary>

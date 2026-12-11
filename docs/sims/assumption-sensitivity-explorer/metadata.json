@@ -1,6 +1,6 @@
 {
   "title": "Assumption Sensitivity Explorer",
-  "description": "The learner will examine how the assumptions \"the link has no mass\" and \"the arm is horizontal\" change the required shoulder torque, by predicting the pass or fail verdict at a link mass of 25 g and then finding the largest link mass that still passes, within 3 g.",
+  "description": "Predict whether a 25 g link flips the shoulder-torque verdict and find the break-even link mass, then move the link mass and arm angle to see which assumptions matter.",
   "creator": "AI for Mechanical Engineers",
   "author": "Dan McCreary",
   "date": "2026-12-09",
@@ -15,9 +15,25 @@
   "library": "p5.js",
   "bloomLevel": "Analyze",
   "bloomVerb": "examine",
-  "completion_status": "scaffold",
+  "completion_status": "built",
   "chapter_number": 3,
   "chapter_title": "Framing Engineering Problems and Writing Prompts",
   "chapter_dir": "03-framing-problems-prompts",
-  "chapter_rel_dir": "chapters/03-framing-problems-prompts"
+  "chapter_rel_dir": "chapters/03-framing-problems-prompts",
+  "canvasHeight": 650,
+  "educational": {
+    "learningObjective": "The learner will examine how the assumptions \"the link has no mass\" and \"the arm is horizontal\" change the required shoulder torque, by predicting the pass or fail verdict at a link mass of 25 g and then finding the largest link mass that still passes, within 3 g.",
+    "bloomLevel": "Analyze",
+    "bloomVerb": "examine",
+    "gradeLevel": "Undergraduate (first year)",
+    "duration": "10 minutes"
+  },
+  "pedagogical": {
+    "instructionalStrategy": "Predict, commit, then explore with sliders",
+    "assessmentQuestions": [
+      "The massless-link assumption made the calculation easier. In which direction did it move the answer, and why is that the dangerous direction?",
+      "A printed link weighs 20 g. Does the design pass with the arm horizontal? By how much?",
+      "Why does a design that passes at 0 degrees also pass at every raised angle?"
+    ]
+  }
 }

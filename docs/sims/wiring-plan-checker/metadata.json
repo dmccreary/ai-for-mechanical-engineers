@@ -1,6 +1,6 @@
 {
   "title": "Wiring Plan Checker",
-  "description": "The learner will judge whether each of 11 described Pico wiring plans is acceptable under the course's Pico wiring rules, with at least 10 of 11 correct on the first attempt.",
+  "description": "Judge eleven described Raspberry Pi Pico wiring plans as acceptable or not under the course's wiring rules, with the Pico pin table beside each plan.",
   "creator": "AI for Mechanical Engineers",
   "author": "Dan McCreary",
   "date": "2026-12-09",
@@ -15,9 +15,25 @@
   "library": "p5.js",
   "bloomLevel": "Evaluate",
   "bloomVerb": "judge",
-  "completion_status": "scaffold",
+  "completion_status": "built",
   "chapter_number": 10,
   "chapter_title": "Raspberry Pi Pico and MicroPython",
   "chapter_dir": "10-pico-micropython",
-  "chapter_rel_dir": "chapters/10-pico-micropython"
+  "chapter_rel_dir": "chapters/10-pico-micropython",
+  "canvasHeight": 500,
+  "educational": {
+    "learningObjective": "The learner will judge whether each of 11 described Pico wiring plans is acceptable under the course's Pico wiring rules, with at least 10 of 11 correct on the first attempt.",
+    "bloomLevel": "Evaluate",
+    "bloomVerb": "judge",
+    "gradeLevel": "Undergraduate (first year)",
+    "duration": "10 minutes"
+  },
+  "pedagogical": {
+    "instructionalStrategy": "Judge, commit, then read feedback",
+    "assessmentQuestions": [
+      "Plan 2 and plan 1 use the same potentiometer and the same analog pin. Which single wire makes plan 2 unsafe?",
+      "The code says Pin(15). Which physical pin should the LED's resistor connect to, and which GP pin is on physical pin 15?",
+      "Why is a servo on VBUS rejected even though VBUS is a power pin and not a GPIO pin?"
+    ]
+  }
 }

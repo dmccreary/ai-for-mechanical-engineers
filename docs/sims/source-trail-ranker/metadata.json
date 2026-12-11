@@ -1,9 +1,9 @@
 {
   "title": "Source Trail Ranker",
-  "description": "The learner will assess twelve sources across three scenarios by placing each in one of three bins (settles it, confirm first, lead only), with at least 10 of 12 placed correctly on the first attempt.",
+  "description": "Sort twelve sources in three scenarios into Settles it, Confirm first, or Lead only, by how far each can be trusted for a stated engineering claim.",
   "creator": "AI for Mechanical Engineers",
   "author": "Dan McCreary",
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "subject": [
     "AI for Mechanical Engineers"
   ],
@@ -15,9 +15,25 @@
   "library": "p5.js",
   "bloomLevel": "Evaluate",
   "bloomVerb": "assess",
-  "completion_status": "scaffold",
+  "completion_status": "built",
   "chapter_number": 5,
   "chapter_title": "Verifying AI Output",
   "chapter_dir": "05-verifying-ai-output",
-  "chapter_rel_dir": "chapters/05-verifying-ai-output"
+  "chapter_rel_dir": "chapters/05-verifying-ai-output",
+  "canvasHeight": 605,
+  "educational": {
+    "learningObjective": "The learner will assess twelve sources across three scenarios by placing each in one of three bins (settles it, confirm first, lead only), with at least 10 of 12 placed correctly on the first attempt.",
+    "bloomLevel": "Evaluate",
+    "bloomVerb": "assess",
+    "gradeLevel": "Undergraduate (first year)",
+    "duration": "10 minutes"
+  },
+  "pedagogical": {
+    "instructionalStrategy": "Sort into bins, commit, then read feedback",
+    "assessmentQuestions": [
+      "An assistant gives 7.2 V for the SV-9, and the data sheet also says 7.2 V. Why is the assistant reply still only a lead?",
+      "Why does a distributor's listing that names the data sheet revision rank above a seller's copy that does not name the maker?",
+      "The Learning MicroPython book is trustworthy. Why does it still not settle the voltage on your own module's echo pin?"
+    ]
+  }
 }

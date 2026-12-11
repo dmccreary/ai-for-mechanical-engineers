@@ -1,9 +1,9 @@
 {
   "title": "Free-Body Diagram Auditor",
-  "description": "The learner will judge nine assistant-written descriptions of free-body diagrams as correct or in error, and name the kind of error in each faulty one, getting at least 7 of the 9 right.",
+  "description": "Judge nine assistant-written descriptions of free-body diagrams for a pulled sled and a one-link arm as correct or in error, name the kind of error, and compare each with the correct diagram drawn to scale.",
   "creator": "AI for Mechanical Engineers",
   "author": "Dan McCreary",
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "subject": [
     "AI for Mechanical Engineers"
   ],
@@ -15,9 +15,26 @@
   "library": "p5.js",
   "bloomLevel": "Evaluate",
   "bloomVerb": "judge",
-  "completion_status": "scaffold",
+  "completion_status": "built",
   "chapter_number": 9,
   "chapter_title": "Mechanics Models Checked with AI",
   "chapter_dir": "09-mechanics-models-ai",
-  "chapter_rel_dir": "chapters/09-mechanics-models-ai"
+  "chapter_rel_dir": "chapters/09-mechanics-models-ai",
+  "canvasHeight": 625,
+  "educational": {
+    "learningObjective": "The learner will judge nine assistant-written descriptions of free-body diagrams as correct or in error, and name the kind of error in each faulty one, getting at least 7 of the 9 right.",
+    "bloomLevel": "Evaluate",
+    "bloomVerb": "judge",
+    "gradeLevel": "Undergraduate (first year)",
+    "duration": "15 minutes"
+  },
+  "pedagogical": {
+    "instructionalStrategy": "Judge each assistant claim against the six steps of a free-body diagram and commit a verdict and error kind on a single attempt, then compare the described and correct diagrams drawn to scale",
+    "assessmentQuestions": [
+      "In item 2, the normal force equals the weight. Which force in the scenario makes that wrong, and by how much?",
+      "Why is a \"force of motion\" of 1.73 N an extra force and not a missing one?",
+      "The sled pushes down on the bench with 3.905 N. Why does that force not cancel the normal force on the sled's diagram?",
+      "For the arm, which two checks catch a pivot force of 0.491 N and a clockwise servo torque?"
+    ]
+  }
 }

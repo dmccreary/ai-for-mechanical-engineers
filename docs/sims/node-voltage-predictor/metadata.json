@@ -1,9 +1,9 @@
 {
   "title": "Node Voltage Predictor",
-  "description": "The learner will calculate the voltage at a marked point, across a resistor, or the current in a series resistor circuit from a 3.3 V supply, to within the stated tolerances, in 6 of 8 challenges.",
+  "description": "Calculate the voltage at a point, the voltage across a resistor, and the current in series resistor circuits from a 3.3 V supply in eight checked challenges, then move the ground marker to see which numbers change.",
   "creator": "AI for Mechanical Engineers",
   "author": "Dan McCreary",
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "subject": [
     "AI for Mechanical Engineers"
   ],
@@ -15,9 +15,25 @@
   "library": "p5.js",
   "bloomLevel": "Apply",
   "bloomVerb": "calculate",
-  "completion_status": "scaffold",
+  "completion_status": "built",
   "chapter_number": 11,
   "chapter_title": "Electricity and Circuit Safety",
   "chapter_dir": "11-electricity-circuit-safety",
-  "chapter_rel_dir": "chapters/11-electricity-circuit-safety"
+  "chapter_rel_dir": "chapters/11-electricity-circuit-safety",
+  "canvasHeight": 595,
+  "educational": {
+    "learningObjective": "The learner will calculate the voltage at a marked point, across a resistor, or the current in a series resistor circuit from a 3.3 V supply, to within the stated tolerances, in 6 of 8 challenges.",
+    "bloomLevel": "Apply",
+    "bloomVerb": "calculate",
+    "gradeLevel": "Undergraduate (first year)",
+    "duration": "10 minutes"
+  },
+  "pedagogical": {
+    "instructionalStrategy": "Calculate, commit, then check against the model answer",
+    "assessmentQuestions": [
+      "A classmate says each resistor in a 1 kΩ and 2 kΩ chain gets 3.3 V. What does each one really get, and how do you know the answers add up?",
+      "In challenge 8 the voltage at point A drops from 3.3 V to 1.1 V. Did the current change? Why or why not?",
+      "A meter reads 1.98 V between the middle of a 2.2 kΩ and 3.3 kΩ chain and ground. Which resistor is on top?"
+    ]
+  }
 }

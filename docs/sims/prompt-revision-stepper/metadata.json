@@ -1,6 +1,6 @@
 {
   "title": "Prompt Revision Stepper",
-  "description": "The learner will classify the defect in each of 4 replies in a prompt revision log by comparing the reply with a hand estimate of 0.0736 N·m, with at least 3 of the 4 classifications correct.",
+  "description": "Step through a four-version prompt revision log for the sensor-pod torque and classify the defect in each reply against the 0.0736 N·m hand estimate.",
   "creator": "AI for Mechanical Engineers",
   "author": "Dan McCreary",
   "date": "2026-12-09",
@@ -15,9 +15,25 @@
   "library": "p5.js",
   "bloomLevel": "Understand",
   "bloomVerb": "classify",
-  "completion_status": "scaffold",
+  "completion_status": "built",
   "chapter_number": 4,
   "chapter_title": "Context, Privacy, and Prompt Iteration",
   "chapter_dir": "04-context-privacy-iteration",
-  "chapter_rel_dir": "chapters/04-context-privacy-iteration"
+  "chapter_rel_dir": "chapters/04-context-privacy-iteration",
+  "canvasHeight": 585,
+  "educational": {
+    "learningObjective": "The learner will classify the defect in each of 4 replies in a prompt revision log by comparing the reply with a hand estimate of 0.0736 N·m, with at least 3 of the 4 classifications correct.",
+    "bloomLevel": "Understand",
+    "bloomVerb": "classify",
+    "gradeLevel": "Undergraduate (first year)",
+    "duration": "8 minutes"
+  },
+  "pedagogical": {
+    "instructionalStrategy": "Step through a revision log, classify, commit, then read feedback",
+    "assessmentQuestions": [
+      "The version 2 reply says 73.6. Give two readings of that number, one that fails the requirement and one that meets it.",
+      "The version 3 arithmetic is correct. Why is the reply still not acceptable?",
+      "Why does the log stop at version 4 instead of asking for \"a more careful answer\"?"
+    ]
+  }
 }

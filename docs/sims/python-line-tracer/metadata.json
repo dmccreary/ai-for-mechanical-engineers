@@ -1,9 +1,9 @@
 {
   "title": "Python Line Tracer",
-  "description": "The learner will execute two short Python programs by hand, line by line, typing the value each assignment stores and the numbers each print statement shows, with at least 13 of 15 entries within 1% of the correct value on the first attempt.",
+  "description": "Run two short Python programs by hand, line by line, typing the value each assignment stores and the numbers each print statement shows before the sim runs the line.",
   "creator": "AI for Mechanical Engineers",
   "author": "Dan McCreary",
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "subject": [
     "AI for Mechanical Engineers"
   ],
@@ -15,9 +15,25 @@
   "library": "p5.js",
   "bloomLevel": "Apply",
   "bloomVerb": "execute",
-  "completion_status": "scaffold",
+  "completion_status": "built",
   "chapter_number": 7,
   "chapter_title": "Python Fundamentals with Thonny",
   "chapter_dir": "07-python-fundamentals",
-  "chapter_rel_dir": "chapters/07-python-fundamentals"
+  "chapter_rel_dir": "chapters/07-python-fundamentals",
+  "canvasHeight": 620,
+  "educational": {
+    "learningObjective": "The learner will execute two short Python programs by hand, line by line, typing the value each assignment stores and the numbers each print statement shows, with at least 13 of 15 entries within 1% of the correct value on the first attempt.",
+    "bloomLevel": "Apply",
+    "bloomVerb": "execute",
+    "gradeLevel": "Undergraduate (first year)",
+    "duration": "10 minutes"
+  },
+  "pedagogical": {
+    "instructionalStrategy": "Predict each line's stored value before the sim runs it, then compare with the updated variable table",
+    "assessmentQuestions": [
+      "After line 5 of Program A, distance_m holds 0.3. Why does torque_nm still hold 0.02943?",
+      "A classmate says total_mm = total_mm + reading_mm can never be true. What does the line actually do?",
+      "Does print(average_mm) change the value stored in average_mm? How does the sim show this?"
+    ]
+  }
 }

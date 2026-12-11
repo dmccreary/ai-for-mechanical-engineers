@@ -1,6 +1,6 @@
 {
   "title": "Arm Sketch Distance Reader",
-  "description": "The learner will calculate the horizontal distance and the pod torque from an engineering sketch of the arm at three angles, with at least 5 of the 6 answers within tolerance.",
+  "description": "Read the horizontal distance from the shoulder axis to the pod's weight line on a sketch of the arm at 0°, 30°, and 60°, and calculate the pod's torque at each angle.",
   "creator": "AI for Mechanical Engineers",
   "author": "Dan McCreary",
   "date": "2026-12-09",
@@ -15,9 +15,25 @@
   "library": "p5.js",
   "bloomLevel": "Apply",
   "bloomVerb": "calculate",
-  "completion_status": "scaffold",
+  "completion_status": "built",
   "chapter_number": 3,
   "chapter_title": "Framing Engineering Problems and Writing Prompts",
   "chapter_dir": "03-framing-problems-prompts",
-  "chapter_rel_dir": "chapters/03-framing-problems-prompts"
+  "chapter_rel_dir": "chapters/03-framing-problems-prompts",
+  "canvasHeight": 570,
+  "educational": {
+    "learningObjective": "The learner will calculate the horizontal distance and the pod torque from an engineering sketch of the arm at three angles, with at least 5 of the 6 answers within tolerance.",
+    "bloomLevel": "Apply",
+    "bloomVerb": "calculate",
+    "gradeLevel": "Undergraduate (first year)",
+    "duration": "10 minutes"
+  },
+  "pedagogical": {
+    "instructionalStrategy": "Read the sketch, calculate, commit, then compare worked answers",
+    "assessmentQuestions": [
+      "Why is the link length the right distance only when the arm is horizontal?",
+      "The arm rises from 0 degrees to 60 degrees. By what factor does the torque fall, and why?",
+      "A teammate uses 0.150 m at every angle. Is their torque answer too high or too low at 30 degrees, and is that the safe direction for a requirement check?"
+    ]
+  }
 }

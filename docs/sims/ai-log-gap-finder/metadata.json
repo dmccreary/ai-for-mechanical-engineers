@@ -1,9 +1,9 @@
 {
   "title": "AI Log Gap Finder",
-  "description": "The learner will distinguish, for each of 8 AI use log entries, whether the entry is complete or which one of its six required parts is missing or too vague to count, with at least 7 of 8 correct.",
+  "description": "Read eight AI use log entries and decide whether each is complete or which one of its six required parts is missing or too vague to count.",
   "creator": "AI for Mechanical Engineers",
   "author": "Dan McCreary",
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "subject": [
     "AI for Mechanical Engineers"
   ],
@@ -15,9 +15,25 @@
   "library": "p5.js",
   "bloomLevel": "Analyze",
   "bloomVerb": "distinguish",
-  "completion_status": "scaffold",
+  "completion_status": "built",
   "chapter_number": 6,
   "chapter_title": "Learning with AI and Academic Integrity",
   "chapter_dir": "06-learning-with-ai-integrity",
-  "chapter_rel_dir": "chapters/06-learning-with-ai-integrity"
+  "chapter_rel_dir": "chapters/06-learning-with-ai-integrity",
+  "canvasHeight": 625,
+  "educational": {
+    "learningObjective": "The learner will distinguish, for each of 8 AI use log entries, whether the entry is complete or which one of its six required parts is missing or too vague to count, with at least 7 of 8 correct.",
+    "bloomLevel": "Analyze",
+    "bloomVerb": "distinguish",
+    "gradeLevel": "Undergraduate (first year)",
+    "duration": "10 minutes"
+  },
+  "pedagogical": {
+    "instructionalStrategy": "Compare each field with a criterion, commit once, then read feedback",
+    "assessmentQuestions": [
+      "Entry 3 has text in all six fields. Why does it still fail, and what would a passing check say?",
+      "Why does a log need a version and not only the name of the assistant?",
+      "Entry 6 records a careful check but no decision. What could a reader not tell from it?"
+    ]
+  }
 }

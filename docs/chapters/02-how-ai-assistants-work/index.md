@@ -145,6 +145,10 @@ The simulation below lets you choose how much of the servo's range to train on a
 
 #### Diagram: Training Data Coverage Explorer
 
+<iframe src="../../sims/training-data-coverage-explorer/main.html" width="100%" height="642px" scrolling="no"></iframe>
+
+[Run Training Data Coverage Explorer Fullscreen](../../sims/training-data-coverage-explorer/main.html){ .md-button .md-button--primary }
+
 <details markdown="1">
 <summary>Training Data Coverage Explorer</summary>
 Type: microsim
@@ -310,6 +314,10 @@ Once you know that text is chopped into tokens, the question becomes how the mod
 
 #### Diagram: Token Splitter and Estimator
 
+<iframe src="../../sims/token-splitter-estimator/main.html" width="100%" height="582px" scrolling="no"></iframe>
+
+[Run Token Splitter and Estimator Fullscreen](../../sims/token-splitter-estimator/main.html){ .md-button .md-button--primary }
+
 <details markdown="1">
 <summary>Token Splitter and Estimator</summary>
 Type: microsim
@@ -395,6 +403,10 @@ Randomness also gives you a cheap test. If you ask the same question three times
 
 #### Diagram: Next-Token Sampler
 
+<iframe src="../../sims/next-token-sampler/main.html" width="100%" height="642px" scrolling="no"></iframe>
+
+[Run Next-Token Sampler Fullscreen](../../sims/next-token-sampler/main.html){ .md-button .md-button--primary }
+
 <details markdown="1">
 <summary>Next-Token Sampler</summary>
 Type: microsim
@@ -477,6 +489,10 @@ Some products add a separate saved memory that carries facts about you from one 
 A second cause of drift is the opposite of overflow. A very long chat can hold information that is still inside the window but buried, and the model may not weigh it well. A fresh chat with a short, complete summary of the facts is often the better fix.
 
 #### Diagram: Context Window Slider
+
+<iframe src="../../sims/context-window-slider/main.html" width="100%" height="632px" scrolling="no"></iframe>
+
+[Run Context Window Slider Fullscreen](../../sims/context-window-slider/main.html){ .md-button .md-button--primary }
 
 <details markdown="1">
 <summary>Context Window Slider</summary>
@@ -680,6 +696,10 @@ An invented reference often mixes real and false parts. The authors may be real 
 Chapter 5 covers a complete routine for checking sources, and Chapter 6 explains why submitting an unchecked reference is an academic-integrity problem and not a typing error.
 
 #### Diagram: Claim Checker
+
+<iframe src="../../sims/claim-checker/main.html" width="100%" height="572px" scrolling="no"></iframe>
+
+[Run Claim Checker Fullscreen](../../sims/claim-checker/main.html){ .md-button .md-button--primary }
 
 <details markdown="1">
 <summary>Claim Checker</summary>

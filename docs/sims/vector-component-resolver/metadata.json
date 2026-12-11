@@ -1,9 +1,9 @@
 {
   "title": "Vector Component Resolver",
-  "description": "The learner will calculate the x and z components of a vector and the components, magnitude, and direction of the sum of two vectors for six challenge cases, with each answer within 2% of the model value.",
+  "description": "Label eight quantities as scalar or vector, then resolve vectors into x and z components and add two vectors by components, with each answer checked against a drawing.",
   "creator": "AI for Mechanical Engineers",
   "author": "Dan McCreary",
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "subject": [
     "AI for Mechanical Engineers"
   ],
@@ -15,9 +15,26 @@
   "library": "p5.js",
   "bloomLevel": "Apply",
   "bloomVerb": "calculate",
-  "completion_status": "scaffold",
+  "completion_status": "built",
   "chapter_number": 9,
   "chapter_title": "Mechanics Models Checked with AI",
   "chapter_dir": "09-mechanics-models-ai",
-  "chapter_rel_dir": "chapters/09-mechanics-models-ai"
+  "chapter_rel_dir": "chapters/09-mechanics-models-ai",
+  "canvasHeight": 625,
+  "educational": {
+    "learningObjective": "The learner will calculate the x and z components of a vector and the components, magnitude, and direction of the sum of two vectors for six challenge cases, with each answer within 2% of the model value.",
+    "bloomLevel": "Apply",
+    "bloomVerb": "calculate",
+    "gradeLevel": "Undergraduate (first year)",
+    "duration": "15 minutes"
+  },
+  "pedagogical": {
+    "instructionalStrategy": "Commit numbers first, then compare them with the drawn vectors; two attempts per challenge with targeted feedback",
+    "assessmentQuestions": [
+      "Without a calculator, which component of a 2.0 N force at 30° is larger, and how do you know?",
+      "The hand's velocity is 0.18 m/s at 120°. What does the negative x component tell you about the motion?",
+      "Two links of 0.10 m each give a hand distance of 0.1732 m, not 0.20 m. When would adding the lengths give the right answer?",
+      "Why does the sum of two 5.0 N forces at 0° and 180° have no direction?"
+    ]
+  }
 }

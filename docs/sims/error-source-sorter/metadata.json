@@ -1,9 +1,9 @@
 {
   "title": "Error Source Sorter",
-  "description": "The learner will distinguish random error from systematic error in each of 10 described measurement situations, with at least 8 of 10 correct on the first attempt.",
+  "description": "Sort ten measurement situations into random error or systematic error by asking whether the error changes from reading to reading or repeats.",
   "creator": "AI for Mechanical Engineers",
   "author": "Dan McCreary",
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "subject": [
     "AI for Mechanical Engineers"
   ],
@@ -15,9 +15,25 @@
   "library": "p5.js",
   "bloomLevel": "Analyze",
   "bloomVerb": "distinguish",
-  "completion_status": "scaffold",
+  "completion_status": "built",
   "chapter_number": 13,
   "chapter_title": "Measurement, Uncertainty, and Calibration",
   "chapter_dir": "13-measurement-uncertainty",
-  "chapter_rel_dir": "chapters/13-measurement-uncertainty"
+  "chapter_rel_dir": "chapters/13-measurement-uncertainty",
+  "canvasHeight": 450,
+  "educational": {
+    "learningObjective": "The learner will distinguish random error from systematic error in each of 10 described measurement situations, with at least 8 of 10 correct on the first attempt.",
+    "bloomLevel": "Analyze",
+    "bloomVerb": "distinguish",
+    "gradeLevel": "Undergraduate (first year)",
+    "duration": "8 minutes"
+  },
+  "pedagogical": {
+    "instructionalStrategy": "Commit to a kind of error for each situation, then read the reason that names the pattern across repeated readings",
+    "assessmentQuestions": [
+      "Item 1 shows five identical readings. Why is a standard deviation of zero not evidence that the scale is accurate?",
+      "Would taking 100 readings fix the parallax habit in item 3? What would fix it?",
+      "The stretched tape in item 8 and the caliper zero offset in item 6 are both systematic. How does a gain error differ from an offset error as the measured length grows?"
+    ]
+  }
 }

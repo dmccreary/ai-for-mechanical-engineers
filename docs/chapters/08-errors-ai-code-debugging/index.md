@@ -227,9 +227,13 @@ One known answer finds it. Chapter 1 gives the area of a 2 mm pin as \( 3.14 \ti
     ![Gage thinking](../../img/mascot/thinking.png){ class="mascot-admonition-img" }
     A crash tells you something is wrong. A clean run tells you only that Python could follow the instructions, not that the instructions mean what you meant. The only defense against a logic error is an answer you got some other way, which is why Chapter 5 had you predict before you ask.
 
-The next specification practices sorting the three kinds.
+The next MicroSim practices sorting the three kinds.
 
 #### Diagram: Error Kind Sorter
+
+<iframe src="../../sims/error-kind-sorter/main.html" width="100%" height="502px" scrolling="no"></iframe>
+
+[Run Error Kind Sorter Fullscreen](../../sims/error-kind-sorter/main.html){ .md-button .md-button--primary }
 
 <details markdown="1">
 <summary>Error Kind Sorter</summary>
@@ -534,9 +538,13 @@ Read the result carefully. Two of the five tests pass, and the function is still
     ![Gage tip](../../img/mascot/tip.png){ class="mascot-admonition-img" }
     Test with numbers you can work out in your head, such as 0, 1, 10, 100, two identical items, or a 3-4-5 triangle. Write the expected answer in your notebook before you run anything, so the program cannot talk you into believing its own output.
 
-The specification below practices predicting which tests a function will fail.
+The MicroSim below practices predicting which tests a function will fail.
 
 #### Diagram: Test Prediction Bench
+
+<iframe src="../../sims/test-prediction-bench/main.html" width="100%" height="572px" scrolling="no"></iframe>
+
+[Run Test Prediction Bench Fullscreen](../../sims/test-prediction-bench/main.html){ .md-button .md-button--primary }
 
 <details markdown="1">
 <summary>Test Prediction Bench</summary>
@@ -676,9 +684,13 @@ The fix works only when all the payloads are identical. For three different payl
     ![Gage warning](../../img/mascot/warning.png){ class="mascot-admonition-img" }
     Assistants sometimes make an error go away instead of finding its cause, by wrapping the failing line in a try-and-ignore block, returning 0 when something fails, or hard-coding the answer your example expects. Ask "what was the cause?" with every fix, and rerun every test, not just the one that failed.
 
-The specification below practices building a request that an assistant can act on.
+The MicroSim below practices building a request that an assistant can act on.
 
 #### Diagram: Debug Request Builder
+
+<iframe src="../../sims/debug-request-builder/main.html" width="100%" height="502px" scrolling="no"></iframe>
+
+[Run Debug Request Builder Fullscreen](../../sims/debug-request-builder/main.html){ .md-button .md-button--primary }
 
 <details markdown="1">
 <summary>Debug Request Builder</summary>

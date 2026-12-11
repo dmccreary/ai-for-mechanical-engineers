@@ -1,9 +1,9 @@
 {
   "title": "Expression Type Predictor",
-  "description": "The learner will infer the value and the data type that Python produces for each of 12 expressions, choosing the correct result for at least 10 of the 12 on the first attempt.",
+  "description": "Predict the value and the data type Python gives for 12 expressions, choosing one of four results before the Python shell shows the answer and its type.",
   "creator": "AI for Mechanical Engineers",
   "author": "Dan McCreary",
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "subject": [
     "AI for Mechanical Engineers"
   ],
@@ -15,9 +15,25 @@
   "library": "p5.js",
   "bloomLevel": "Understand",
   "bloomVerb": "infer",
-  "completion_status": "scaffold",
+  "completion_status": "built",
   "chapter_number": 7,
   "chapter_title": "Python Fundamentals with Thonny",
   "chapter_dir": "07-python-fundamentals",
-  "chapter_rel_dir": "chapters/07-python-fundamentals"
+  "chapter_rel_dir": "chapters/07-python-fundamentals",
+  "canvasHeight": 490,
+  "educational": {
+    "learningObjective": "The learner will infer the value and the data type that Python produces for each of 12 expressions, choosing the correct result for at least 10 of the 12 on the first attempt.",
+    "bloomLevel": "Understand",
+    "bloomVerb": "infer",
+    "gradeLevel": "Undergraduate (first year)",
+    "duration": "10 minutes"
+  },
+  "pedagogical": {
+    "instructionalStrategy": "Predict the value and type before the shell runs the expression; each wrong option matches one named misconception",
+    "assessmentQuestions": [
+      "Why does 8 / 2 give 4.0 and not 4? Which operator gives a whole number?",
+      "An assistant writes area_mm2 = side_mm ^ 2. What does Python compute, and what should the line say?",
+      "Why should a program never test whether two floats are exactly equal, as in 0.1 + 0.2 == 0.3?"
+    ]
+  }
 }

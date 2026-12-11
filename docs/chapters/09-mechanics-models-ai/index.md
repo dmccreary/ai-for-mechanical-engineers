@@ -192,6 +192,10 @@ The first simulation gives you six vectors to resolve and add, each with a check
 
 #### Diagram: Vector Component Resolver
 
+<iframe src="../../sims/vector-component-resolver/main.html" width="100%" height="627px" scrolling="no"></iframe>
+
+[Run Vector Component Resolver Fullscreen](../../sims/vector-component-resolver/main.html){ .md-button .md-button--primary }
+
 <details markdown="1">
 <summary>Vector Component Resolver</summary>
 Type: microsim
@@ -322,6 +326,10 @@ Gravity produces the most familiar acceleration. An object in free fall gains 9.
 The next simulation drills the arithmetic with signs, because a sign slip in motion problems is easy to make and easy to miss.
 
 #### Diagram: Motion Interval Calculator
+
+<iframe src="../../sims/motion-interval-calculator/main.html" width="100%" height="647px" scrolling="no"></iframe>
+
+[Run Motion Interval Calculator Fullscreen](../../sims/motion-interval-calculator/main.html){ .md-button .md-button--primary }
 
 <details markdown="1">
 <summary>Motion Interval Calculator</summary>
@@ -508,6 +516,10 @@ The next simulation lets you vary the pull, the angle, and the friction coeffici
 
 #### Diagram: Sled Acceleration Predictor
 
+<iframe src="../../sims/sled-acceleration-predictor/main.html" width="100%" height="652px" scrolling="no"></iframe>
+
+[Run Sled Acceleration Predictor Fullscreen](../../sims/sled-acceleration-predictor/main.html){ .md-button .md-button--primary }
+
 <details markdown="1">
 <summary>Sled Acceleration Predictor</summary>
 Type: microsim
@@ -662,6 +674,10 @@ An **AI diagram error** is a mistake in a free-body diagram or a force list that
 The simulation below gives you nine descriptions of free-body diagrams, each right or wrong in a specific way.
 
 #### Diagram: Free-Body Diagram Auditor
+
+<iframe src="../../sims/free-body-diagram-auditor/main.html" width="100%" height="627px" scrolling="no"></iframe>
+
+[Run Free-Body Diagram Auditor Fullscreen](../../sims/free-body-diagram-auditor/main.html){ .md-button .md-button--primary }
 
 <details markdown="1">
 <summary>Free-Body Diagram Auditor</summary>
@@ -857,6 +873,10 @@ For the lift above, \( \eta = 0.0981 / 0.50 = 0.196 \), or 19.6%. The other 0.40
 The simulation below drills the energy bookkeeping and the power arithmetic, and ends with a claim that breaks conservation of energy.
 
 #### Diagram: Energy Ledger Explorer
+
+<iframe src="../../sims/energy-ledger-explorer/main.html" width="100%" height="627px" scrolling="no"></iframe>
+
+[Run Energy Ledger Explorer Fullscreen](../../sims/energy-ledger-explorer/main.html){ .md-button .md-button--primary }
 
 <details markdown="1">
 <summary>Energy Ledger Explorer</summary>
@@ -1077,6 +1097,10 @@ An assistant will often state a formula with no range at all. Ask for it directl
 The last simulation asks you to apply a tolerance to twelve cases from the two models above.
 
 #### Diagram: Model Validity Range Explorer
+
+<iframe src="../../sims/model-validity-range-explorer/main.html" width="100%" height="567px" scrolling="no"></iframe>
+
+[Run Model Validity Range Explorer Fullscreen](../../sims/model-validity-range-explorer/main.html){ .md-button .md-button--primary }
 
 <details markdown="1">
 <summary>Model Validity Range Explorer</summary>

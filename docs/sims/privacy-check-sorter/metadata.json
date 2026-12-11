@@ -1,6 +1,6 @@
 {
   "title": "Privacy Check Sorter",
-  "description": "The learner will judge which of three outcomes applies to each of 12 items a student might paste into an assistant, with at least 10 of the 12 judgments correct.",
+  "description": "Judge twelve items a student might paste into an AI assistant as send as it is, send after removing the private part, or do not send.",
   "creator": "AI for Mechanical Engineers",
   "author": "Dan McCreary",
   "date": "2026-12-09",
@@ -15,9 +15,25 @@
   "library": "p5.js",
   "bloomLevel": "Evaluate",
   "bloomVerb": "judge",
-  "completion_status": "scaffold",
+  "completion_status": "built",
   "chapter_number": 4,
   "chapter_title": "Context, Privacy, and Prompt Iteration",
   "chapter_dir": "04-context-privacy-iteration",
-  "chapter_rel_dir": "chapters/04-context-privacy-iteration"
+  "chapter_rel_dir": "chapters/04-context-privacy-iteration",
+  "canvasHeight": 520,
+  "educational": {
+    "learningObjective": "The learner will judge which of three outcomes applies to each of 12 items a student might paste into an assistant, with at least 10 of the 12 judgments correct.",
+    "bloomLevel": "Evaluate",
+    "bloomVerb": "judge",
+    "gradeLevel": "Undergraduate (first year)",
+    "duration": "10 minutes"
+  },
+  "pedagogical": {
+    "instructionalStrategy": "Judge, commit, then read feedback",
+    "assessmentQuestions": [
+      "Removing your own name from a confidential internship drawing does not make it safe to send. Which test does it still fail, and why does a placeholder not help?",
+      "An access token and a Wi-Fi password are both secrets. Why is the script with a Wi-Fi password \"send after removing\", while the token is \"do not send\"?",
+      "Three pages of a textbook are not private. Why are they still not \"send as it is\"?"
+    ]
+  }
 }

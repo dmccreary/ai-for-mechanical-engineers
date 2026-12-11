@@ -1,6 +1,6 @@
 {
   "title": "Limiting Case Probe",
-  "description": "The learner will judge which of two candidate formulas to keep in each of three scenarios, after choosing the limiting-case or special-value tests to run, with all three judgments correct.",
+  "description": "Choose limiting-case and special-value tests to decide which of two candidate formulas to keep for a voltage divider, an arm torque, and a pendulum period.",
   "creator": "AI for Mechanical Engineers",
   "author": "Dan McCreary",
   "date": "2026-12-09",
@@ -15,9 +15,25 @@
   "library": "p5.js",
   "bloomLevel": "Evaluate",
   "bloomVerb": "judge",
-  "completion_status": "scaffold",
+  "completion_status": "built",
   "chapter_number": 5,
   "chapter_title": "Verifying AI Output",
   "chapter_dir": "05-verifying-ai-output",
-  "chapter_rel_dir": "chapters/05-verifying-ai-output"
+  "chapter_rel_dir": "chapters/05-verifying-ai-output",
+  "canvasHeight": 650,
+  "educational": {
+    "learningObjective": "The learner will judge which of two candidate formulas to keep in each of three scenarios, after choosing the limiting-case or special-value tests to run, with all three judgments correct.",
+    "bloomLevel": "Evaluate",
+    "bloomVerb": "judge",
+    "gradeLevel": "Undergraduate (first year)",
+    "duration": "10 minutes"
+  },
+  "pedagogical": {
+    "instructionalStrategy": "Choose tests, commit, then read feedback",
+    "assessmentQuestions": [
+      "Why does the test at 45° fail to catch a sine swapped for a cosine, while the test at 60° catches it?",
+      "Equal resistors give 2.5 V from both divider formulas. What does that tell you about the formulas, and what does it not tell you?",
+      "Formula B for the pendulum passes all four tests. Is it proved correct? What would you do next?"
+    ]
+  }
 }

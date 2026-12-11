@@ -245,6 +245,10 @@ The next simulation gives you ten situations and asks which kind of error domina
 
 #### Diagram: Error Source Sorter
 
+<iframe src="../../sims/error-source-sorter/main.html" width="100%" height="452px" scrolling="no"></iframe>
+
+[Run Error Source Sorter Fullscreen](../../sims/error-source-sorter/main.html){ .md-button .md-button--primary }
+
 <details markdown="1">
 <summary>Error Source Sorter</summary>
 Type: microsim
@@ -368,6 +372,10 @@ The next simulation lets you turn three sets of readings into reported results.
 
 #### Diagram: Measurement Result Builder
 
+<iframe src="../../sims/measurement-result-builder/main.html" width="100%" height="567px" scrolling="no"></iframe>
+
+[Run Measurement Result Builder Fullscreen](../../sims/measurement-result-builder/main.html){ .md-button .md-button--primary }
+
 <details markdown="1">
 <summary>Measurement Result Builder</summary>
 Type: microsim
@@ -483,6 +491,10 @@ Earlier chapters promised three more calibrations. Each follows the five steps w
 The next simulation lets you fit the scale's line by eye and then use it.
 
 #### Diagram: Calibration Line Explorer
+
+<iframe src="../../sims/calibration-line-explorer/main.html" width="100%" height="616px" scrolling="no"></iframe>
+
+[Run Calibration Line Explorer Fullscreen](../../sims/calibration-line-explorer/main.html){ .md-button .md-button--primary }
 
 <details markdown="1">
 <summary>Calibration Line Explorer</summary>

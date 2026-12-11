@@ -1,6 +1,6 @@
 {
   "title": "Problem Frame Readiness Judge",
-  "description": "The learner will judge whether each of 8 problem cards is ready to decide, and name the faulty field of each card that is not, with at least 7 of the 8 judgments correct.",
+  "description": "Judge eight problem cards for the sensor-pod arm as ready to decide or name the field that is the problem: givens, unknown, assumptions, or requirement.",
   "creator": "AI for Mechanical Engineers",
   "author": "Dan McCreary",
   "date": "2026-12-09",
@@ -15,9 +15,25 @@
   "library": "p5.js",
   "bloomLevel": "Evaluate",
   "bloomVerb": "judge",
-  "completion_status": "scaffold",
+  "completion_status": "built",
   "chapter_number": 3,
   "chapter_title": "Framing Engineering Problems and Writing Prompts",
   "chapter_dir": "03-framing-problems-prompts",
-  "chapter_rel_dir": "chapters/03-framing-problems-prompts"
+  "chapter_rel_dir": "chapters/03-framing-problems-prompts",
+  "canvasHeight": 590,
+  "educational": {
+    "learningObjective": "The learner will judge whether each of 8 problem cards is ready to decide, and name the faulty field of each card that is not, with at least 7 of the 8 judgments correct.",
+    "bloomLevel": "Evaluate",
+    "bloomVerb": "judge",
+    "gradeLevel": "Undergraduate (first year)",
+    "duration": "10 minutes"
+  },
+  "pedagogical": {
+    "instructionalStrategy": "Judge, commit, then read feedback",
+    "assessmentQuestions": [
+      "Card 7 has the right numbers. Why is it still not ready, and what could go wrong in the calculation?",
+      "\"Whether the arm works well\" is a fair question to ask. Why is it not a valid unknown?",
+      "Card 8 states its assumption clearly. Why is a stated assumption still a problem here?"
+    ]
+  }
 }

@@ -3,127 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- microsim-scaffold-stub -->
-    <title>Next-Token Sampler</title>
+    <meta name="schema" content="https://dmccreary.github.io/intelligent-textbooks/ns/microsim/v1">
+    <title>Next-Token Sampler MicroSim</title>
+    <script src="https://cdn.jsdelivr.net/npm/p5@2.3.2/lib/p5.js"></script>
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: #f8f9fa;
-            color: #212529;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, Helvetica, sans-serif;
         }
-        #container {
-            width: 100%;
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 20px;
-            background: white;
-        }
-        h1 {
-            font-size: 22px;
-            margin-bottom: 10px;
-            color: #1a3a6c;
-        }
-        .placeholder {
-            border: 2px dashed #adb5bd;
-            border-radius: 8px;
-            padding: 40px 20px;
-            text-align: center;
-            color: #6c757d;
-            margin: 20px 0;
-            min-height: 400px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-        }
-        .placeholder .badge {
-            display: inline-block;
-            background: #ffc107;
-            color: #212529;
-            padding: 4px 12px;
-            border-radius: 12px;
-            font-size: 12px;
-            font-weight: 600;
-            margin-bottom: 12px;
-        }
-        .placeholder h2 {
-            font-size: 18px;
-            color: #495057;
-            margin-bottom: 8px;
-        }
-        .placeholder p {
-            font-size: 14px;
-            max-width: 480px;
-        }
-        .meta {
-            margin-top: 20px;
-            font-size: 13px;
-            color: #6c757d;
-            border-top: 1px solid #dee2e6;
-            padding-top: 12px;
-        }
-        .meta strong { color: #495057; }
+        button { cursor: pointer; }
+        button:disabled { cursor: default; }
     </style>
+    <script src="next-token-sampler.js"></script>
 </head>
 <body>
-    <div id="container">
-        <h1>Next-Token Sampler</h1>
-        <div class="placeholder">
-            <span class="badge">SCAFFOLD</span>
-            <h2>MicroSim Not Yet Implemented</h2>
-            <p>This MicroSim has been scaffolded from its specification but the
-            interactive content has not been built yet. See the chapter source
-            and the <code>index.md</code> in this directory for the full spec.</p>
-        </div>
-        <div class="meta">
-            <p><strong>Sim ID:</strong> next-token-sampler</p>
-            <p><strong>Library:</strong> p5.js</p>
-            <p><strong>Bloom Level:</strong> Understand</p>
-            <p><strong>Learning Objective:</strong> The learner will predict how changing the temperature changes the spread of sampled next tokens, by ordering the temperature settings from least to most varied output before seeing the results.</p>
-        </div>
-    </div>
-
-    <!--
-    SPECIFICATION (from chapter index.md):
-
-    Type: microsim
-    **sim-id:** next-token-sampler<br/>
-    **Library:** p5.js<br/>
-    **Status:** Specified<br/>
-    **Bloom Level:** Understand<br/>
-    **Bloom Verb:** predict<br/>
-    **Learning Objective:** The learner will predict how changing the temperature changes the spread of sampled next tokens, by ordering the temperature settings from least to most varied output before seeing the results.
-    
-    **Prerequisites:** next-token prediction, probabilistic output, temperature (all defined in the sections "Next-Token Prediction" and "Probabilistic Output" above).
-    
-    **Evidence of Mastery:** The learner orders three temperature settings (low, medium, high) by expected variety before running 50 samples at each, and the order matches the observed number of distinct tokens. Running the samples without committing an order first is not evidence.
-    
-    **Misconceptions:** (1) The model looks up a stored answer. (2) The same question always gives the same answer. (3) A high-probability token is always the correct one.
-    
-    **Instructional Rationale:** An Understand-level idea about distributions is easier to hold when the learner draws repeatedly and watches a histogram fill in. The prediction step prevents passive watching.
-    
-    **Content:**
-    
-    Two preset prompts, each with an illustrative probability table stated as illustrative. Prompt A: "The SI unit of force is the" with ` newton` 0.92, ` pound` 0.03, ` dyne` 0.02, ` kilogram` 0.02, other 0.01. Prompt B: "The best material for a robot arm link is" with ` aluminum` 0.40, ` carbon` 0.35, ` steel` 0.15, ` plastic` 0.10. A bar chart shows the probabilities.
-    
-    **Controls:**
-    
-    - Select "Prompt A" or "Prompt B".
-    - Slider "Temperature" with three labeled stops: low (0.2), medium (1.0), high (2.0). Temperature reshapes the probabilities by raising each to the power \( 1/T \) and renormalizing.
-    - Button "Draw 50 samples", which fills a histogram of the tokens drawn.
-    
-    **Learner Activity:**
-    
-    1. The learner picks a prompt and writes their predicted order of the three temperatures by variety.
-    2. The learner draws 50 samples at each temperature.
-    3. The sim shows the histograms and the count of distinct tokens for each, and compares with the learner's order.
-    
-    **Feedback:** "Your order matches: higher temperature gave more variety" or "Not quite: low temperature gave the least variety. At low temperature the top token takes almost all the probability." For Prompt A the sim adds: "Even at high temperature the top token is common because 0.92 is large."
-    
-    **Starting State:** Prompt A, medium temperature, empty histogram.
-    
-    **Chapter Anchors:** The "SI unit of force" table with 0.92, 0.03, 0.02, 0.02, 0.01 and the statement that two runs of an uncertain question can disagree.
-    -->
+    <main></main>
 </body>
 </html>

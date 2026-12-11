@@ -1,9 +1,9 @@
 {
   "title": "Breadboard Connection Tracer",
-  "description": "The learner will distinguish seven breadboard builds as lighting with a current limit, staying dark from an open circuit, forming a short circuit, or lighting without a current limit, by tracing which holes share a strip, in 6 of 7 builds.",
+  "description": "Trace seven breadboard builds of a Pico LED circuit through their strips, rails, and jumpers, and decide whether each lights with a current limit, stays dark, shorts, or lights with no current limit.",
   "creator": "AI for Mechanical Engineers",
   "author": "Dan McCreary",
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "subject": [
     "AI for Mechanical Engineers"
   ],
@@ -15,9 +15,25 @@
   "library": "p5.js",
   "bloomLevel": "Analyze",
   "bloomVerb": "distinguish",
-  "completion_status": "scaffold",
+  "completion_status": "built",
   "chapter_number": 11,
   "chapter_title": "Electricity and Circuit Safety",
   "chapter_dir": "11-electricity-circuit-safety",
-  "chapter_rel_dir": "chapters/11-electricity-circuit-safety"
+  "chapter_rel_dir": "chapters/11-electricity-circuit-safety",
+  "canvasHeight": 650,
+  "educational": {
+    "learningObjective": "The learner will distinguish seven breadboard builds as lighting with a current limit, staying dark from an open circuit, forming a short circuit, or lighting without a current limit, by tracing which holes share a strip, in 6 of 7 builds.",
+    "bloomLevel": "Analyze",
+    "bloomVerb": "distinguish",
+    "gradeLevel": "Undergraduate (first year)",
+    "duration": "12 minutes"
+  },
+  "pedagogical": {
+    "instructionalStrategy": "Trace the strips, commit to an outcome, then confirm with strip highlighting",
+    "assessmentQuestions": [
+      "Rows 9c and 9g share a row number. Why are they not connected?",
+      "Build 6 lights. Why is it still marked unsafe, and what one part fixes it?",
+      "A classmate says the reversed LED in build 5 was destroyed by 3.3 V. What really happens, and what should they check?"
+    ]
+  }
 }

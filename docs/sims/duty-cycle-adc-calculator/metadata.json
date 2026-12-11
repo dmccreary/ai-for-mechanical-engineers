@@ -1,6 +1,6 @@
 {
   "title": "Duty Cycle and ADC Calculator",
-  "description": "The learner will calculate the `duty_u16` value for a stated duty cycle and the voltage for a stated ADC reading, to within the stated tolerances, in 6 of 7 challenges.",
+  "description": "Calculate the Pico's PWM duty_u16 value for a duty cycle and the pin voltage for an ADC reading in seven checked challenges, then explore both conversions with sliders.",
   "creator": "AI for Mechanical Engineers",
   "author": "Dan McCreary",
   "date": "2026-12-09",
@@ -15,9 +15,25 @@
   "library": "p5.js",
   "bloomLevel": "Apply",
   "bloomVerb": "calculate",
-  "completion_status": "scaffold",
+  "completion_status": "built",
   "chapter_number": 10,
   "chapter_title": "Raspberry Pi Pico and MicroPython",
   "chapter_dir": "10-pico-micropython",
-  "chapter_rel_dir": "chapters/10-pico-micropython"
+  "chapter_rel_dir": "chapters/10-pico-micropython",
+  "canvasHeight": 570,
+  "educational": {
+    "learningObjective": "The learner will calculate the duty_u16 value for a stated duty cycle and the voltage for a stated ADC reading, to within the stated tolerances, in 6 of 7 challenges.",
+    "bloomLevel": "Apply",
+    "bloomVerb": "calculate",
+    "gradeLevel": "Undergraduate (first year)",
+    "duration": "10 minutes"
+  },
+  "pedagogical": {
+    "instructionalStrategy": "Calculate, check with two attempts, then explore with sliders",
+    "assessmentQuestions": [
+      "A classmate sets duty_u16(50) for a 50 percent duty cycle. What does the pin do, and what value should it be?",
+      "Why is the pin voltage never 0.825 V during a 25 percent PWM signal, even though the average is 0.825 V?",
+      "A reading of 40000 converts to 2.014 V. Why might a multimeter on the same pin show a slightly different value?"
+    ]
+  }
 }

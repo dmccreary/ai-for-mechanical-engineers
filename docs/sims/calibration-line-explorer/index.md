@@ -1,87 +1,63 @@
 ---
 title: "Calibration Line Explorer"
-description: "The learner will calculate corrected values for 3 raw kitchen-scale readings from a calibration line, each within 0.3 g, after naming the kind of error in the calibration data, and then decide whether a fourth reading lies inside the calibrated range."
-status: scaffold
+description: "Fit a calibration line to five kitchen-scale points by eye and by least squares, then use it in reverse to correct raw readings and decide where the calibration is valid."
+image: /sims/calibration-line-explorer/calibration-line-explorer.png
+og:image: /sims/calibration-line-explorer/calibration-line-explorer.png
+status: built
 library: p5.js
 bloom_level: Apply
 ---
 
 # Calibration Line Explorer
 
-
-
-<iframe src="main.html" width="100%" height="600"></iframe>
+<iframe src="main.html" width="100%" height="616px" scrolling="no"></iframe>
 
 [Run MicroSim in Fullscreen](main.html){ .md-button .md-button--primary }
 
-## Specification
+To embed this MicroSim in another page:
 
-The full specification below is extracted from
-[Chapter 13: Measurement, Uncertainty, and Calibration](../../chapters/13-measurement-uncertainty/index.md).
+```html
+<iframe src="https://dmccreary.github.io/ai-for-mechanical-engineers/sims/calibration-line-explorer/main.html" width="100%" height="616px" scrolling="no"></iframe>
+```
 
-```text
-Type: microsim
-**sim-id:** calibration-line-explorer<br/>
-**Library:** p5.js<br/>
-**Status:** Specified<br/>
-**Bloom Level:** Apply<br/>
-**Bloom Verb:** calculate<br/>
-**Learning Objective:** The learner will calculate corrected values for 3 raw kitchen-scale readings from a calibration line, each within 0.3 g, after naming the kind of error in the calibration data, and then decide whether a fourth reading lies inside the calibrated range.
+## Description
 
-**Prerequisites:** reference standard, systematic error, calibration, offset, gain, least-squares line, calibrated range (all defined in the chapter sections above this block).
-
-**Evidence of Mastery:** The learner commits 5 answers: (1) the kind of error in the calibration data, (2 to 4) the corrected values for three raw readings, and (5) whether a fourth reading is inside the calibrated range. A corrected value is correct when it is within 0.3 g of the model value in Content. Mastery is 4 of 5 correct on the first attempt. Moving the offset and gain controls is exploration and is not evidence.
-
-**Misconceptions:** (1) Averaging more readings fixes an offset. (2) A calibration line works at any reading, even far outside the points used to make it. (3) Calibration reduces scatter.
-
-**Instructional Rationale:** Calculating a correction (an Apply verb) needs the learner to use the line in the inverse direction, so the learner types corrected values before the sim shows them. Adjusting the line by eye first lets the learner see that the offset and gain together make the sum of squared gaps small, which is what the fit does.
-
-**Content:**
-
-Calibration data (illustrative values from the chapter's kitchen-scale example):
+A kitchen scale was checked against five reference masses (illustrative values from the chapter):
 
 | Reference mass (g) | 100 | 200 | 300 | 400 | 500 |
 |---|---|---|---|---|---|
 | Scale reading (g) | 101 | 202 | 302 | 403 | 503 |
 
-Model: predicted reading = gain × reference + offset. The learner can change two quantities:
+The line *reading = gain × reference + offset* models the scale. Two sliders set the **offset** (−2.0 to +2.0 g) and the **gain** (0.980 to 1.020), and the sim shows the sum of squared gaps between the readings and the line. A plot of reading against reference cannot show gaps of 1 to 3 g on a 600 g scale, so a zoomed plot shows each reading minus its reference, with the line and the gaps drawn in orange and the calibrated range of 100 to 500 g shaded. On narrow screens only the zoomed plot appears.
 
-| Quantity | Min | Max | Step | Default | Unit |
-|---|---|---|---|---|---|
-| Offset | −2.0 | 2.0 | 0.1 | 0.0 | g |
-| Gain | 0.980 | 1.020 | 0.001 | 1.000 | none |
+At the defaults (offset 0.0 g, gain 1.000) the sum is 27.00 g². With the gain held at 1.000, no offset on the slider gets below 3.00 g² (the best offset, 2.2 g, would give 2.80 g²). **Show Least-Squares Line** sets the fitted values, gain 1.005 and offset 0.7 g, where the sum is 0.30 g², and draws that line dashed.
 
-The sim shows the sum of squared gaps between the readings and the predicted readings, in g². At the defaults it is 27 g². At offset 0.7 g and gain 1.005, the least-squares values, it is 0.30 g².
+Five questions follow, in fixed order: the kind of error in the data, the corrected values for raw readings of 250, 350, and 450 g using \( \text{true} = (\text{reading} - \text{offset}) / \text{gain} \), and whether a 1200 g reading lies inside the calibrated range. The model corrections are 248.06, 347.56, and 447.06 g, and a typed value within 0.3 g counts as correct.
 
-Questions, in this fixed order:
+## How to Use
 
-| # | Question | Correct answer | Why (shown as feedback) |
-|---|---|---|---|
-| 1 | The errors are +1, +2, +2, +3, +3 g. Is the error mainly an offset, mainly a gain error, or both? | Both | The error is nonzero at 100 g, so there is an offset, and it grows with the load, so there is a gain error. |
-| 2 | The scale reads 250 g. What is the corrected value? | 248.1 g | (250 − 0.7) / 1.005 = 248.06 g. |
-| 3 | The scale reads 350 g. What is the corrected value? | 347.6 g | (350 − 0.7) / 1.005 = 347.56 g. |
-| 4 | The scale reads 450 g. What is the corrected value? | 447.1 g | (450 − 0.7) / 1.005 = 447.06 g. |
-| 5 | The scale reads 1200 g. Is the calibration valid here? | No, outside the range | The calibration points run from 100 g to 500 g, so a correction at 1200 g is an extrapolation that the data does not support. Calibrate with larger masses first. |
+1. Study the five points and answer question 1 before touching the sliders: choose **Mainly offset**, **Mainly gain**, or **Both**, then press **Check**.
+2. Move the **Offset** and **Gain** sliders and watch the line and the sum of squared gaps. Try to make the sum as small as you can.
+3. Press **Show Least-Squares Line**. Questions 2 to 4 need it, because the corrections use its gain and offset.
+4. For questions 2 to 4, type the corrected value in grams and press **Check** or Enter. For question 5, choose **Valid** or **Not valid** and press **Check**. Each question has one try.
+5. The summary shows your count out of 5 and each question you missed. Mastery is 4 of 5. Press **Try again** to restart at question 1.
 
-**Provenance:** The data are the chapter's illustrative kitchen-scale values. The least-squares offset and gain were computed with Python 3.11 and checked with `numpy.polyfit`. The sim labels the data "illustrative".
+## Lesson Plan
 
-**Rules:** Corrected value = (reading − offset) / gain, using the least-squares values 0.7 g and 1.005 after the learner presses Show Least-Squares Line. The calibrated range is 100 g to 500 g inclusive. A reading inside the range is valid, and a reading outside it is not. A typed corrected value is correct when it is within 0.3 g of the model value.
+**Learning objective** (Apply): The learner will calculate corrected values for 3 raw kitchen-scale readings from a calibration line, each within 0.3 g, after naming the kind of error in the calibration data, and then decide whether a fourth reading lies inside the calibrated range.
 
-**Learner Activity:**
+**Time:** about 10 minutes.
 
-1. The learner studies the five points and answers question 1 before touching the controls.
-2. The learner changes the offset and gain and watches the line and the sum of squared gaps. The learner should notice that no offset alone, with the gain at 1.000, brings the sum below 2.8 g².
-3. The learner presses Show Least-Squares Line. The controls move to 0.7 g and 1.005 and the sum shows 0.30 g².
-4. The learner answers questions 2, 3, and 4 by typing a corrected value and pressing Check.
-5. The learner answers question 5 by choosing Valid or Not valid.
+**Activity:** Students answer question 1, then spend two minutes with the sliders trying to beat the least-squares sum, writing down their best offset and gain. After pressing Show Least-Squares Line they compute the three corrections by hand before typing them, and finish by running the chapter's least-squares Python program to confirm the gain and offset.
 
-**Feedback:** Five questions, fixed order, one attempt each, and the first attempt is the score. Correct: "Correct: <value>. <Why>". Incorrect: "Not quite: <Why>". A running count "Correct: n of 5" is shown. The summary says "Mastery reached" when the count is 4 or more, and otherwise says "Redo the correction steps and try again"; trying again restarts at question 1.
+**Check for understanding:**
 
-**Starting State:** The five calibration points on a plot of reading against reference, a line with offset 0.0 g and gain 1.000, the sum of squared gaps reading 27 g², and the question "Is the error mainly an offset, mainly a gain error, or both?"
+- With the gain fixed at 1.000, why can no offset bring the sum of squared gaps near 0.30 g²?
+- A classmate corrects a 250 g reading as 1.005 × 250 + 0.7. What did they do wrong, and what value do they get?
+- Why would averaging 100 readings at each reference mass not change the fitted gain and offset by much?
 
-**Chapter Anchors:** The five reference masses and readings (100/101, 200/202, 300/302, 400/403, 500/503 g), the fitted line (gain 1.005, offset 0.7 g), the corrections 503 → 499.8 g and 250 → 248.1 g, and the calibrated range of 100 to 500 g all appear in the chapter text.
-```
+## References
 
-## Related Resources
-
-- [Chapter 13: Measurement, Uncertainty, and Calibration](../../chapters/13-measurement-uncertainty/index.md)
+- [Chapter 13: Calibration](../../chapters/13-measurement-uncertainty/index.md#calibration)
+- [Chapter 13: Systematic Error](../../chapters/13-measurement-uncertainty/index.md#systematic-error)
+- [Chapter 13: Reference Standard](../../chapters/13-measurement-uncertainty/index.md#reference-standard)

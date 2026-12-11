@@ -1,9 +1,9 @@
 {
   "title": "Voltage Divider Pin Safety",
-  "description": "The learner will calculate the output voltage of a loaded or unloaded voltage divider and choose a resistor pair that keeps a signal within the safe window for a Pico pin, to within the stated tolerances, in 6 of 7 challenges.",
+  "description": "Calculate loaded and unloaded voltage divider outputs, then choose the resistor pair whose worst-case output with 5% resistors stays inside the 2.5 V to 3.3 V window for a Pico pin.",
   "creator": "AI for Mechanical Engineers",
   "author": "Dan McCreary",
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "subject": [
     "AI for Mechanical Engineers"
   ],
@@ -15,9 +15,25 @@
   "library": "p5.js",
   "bloomLevel": "Apply",
   "bloomVerb": "calculate",
-  "completion_status": "scaffold",
+  "completion_status": "built",
   "chapter_number": 11,
   "chapter_title": "Electricity and Circuit Safety",
   "chapter_dir": "11-electricity-circuit-safety",
-  "chapter_rel_dir": "chapters/11-electricity-circuit-safety"
+  "chapter_rel_dir": "chapters/11-electricity-circuit-safety",
+  "canvasHeight": 610,
+  "educational": {
+    "learningObjective": "The learner will calculate the output voltage of a loaded or unloaded voltage divider and choose a resistor pair that keeps a signal within the safe window for a Pico pin, to within the stated tolerances, in 6 of 7 challenges.",
+    "bloomLevel": "Apply",
+    "bloomVerb": "calculate",
+    "gradeLevel": "Undergraduate (first year)",
+    "duration": "12 minutes"
+  },
+  "pedagogical": {
+    "instructionalStrategy": "Calculate or choose, commit, then check against the model answer and the worst-case chart",
+    "assessmentQuestions": [
+      "The 1 kΩ over 2 kΩ divider gives 3.33 V nominal. Why does the window rule reject it, when 3.33 V is only 0.03 V over the limit?",
+      "Swap R1 and R2 in the 2.2 kΩ and 3.3 kΩ divider at 5 V. What is the output now, and is it safe?",
+      "Why does a 10 kΩ load across R2 lower the output, and why does a 100 kΩ load barely change it?"
+    ]
+  }
 }

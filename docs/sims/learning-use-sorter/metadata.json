@@ -1,9 +1,9 @@
 {
   "title": "Learning Use Sorter",
-  "description": "The learner will judge whether each of 12 described uses of an AI assistant is tutor use, answer-machine use, or a case for working without AI, with at least 10 of 12 correct on the first placement.",
+  "description": "Judge twelve uses of an AI assistant as tutor use, answer-machine use, or a case for working without AI, then check all placements at once.",
   "creator": "AI for Mechanical Engineers",
   "author": "Dan McCreary",
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "subject": [
     "AI for Mechanical Engineers"
   ],
@@ -15,9 +15,25 @@
   "library": "p5.js",
   "bloomLevel": "Evaluate",
   "bloomVerb": "judge",
-  "completion_status": "scaffold",
+  "completion_status": "built",
   "chapter_number": 6,
   "chapter_title": "Learning with AI and Academic Integrity",
   "chapter_dir": "06-learning-with-ai-integrity",
-  "chapter_rel_dir": "chapters/06-learning-with-ai-integrity"
+  "chapter_rel_dir": "chapters/06-learning-with-ai-integrity",
+  "canvasHeight": 610,
+  "educational": {
+    "learningObjective": "The learner will judge whether each of 12 described uses of an AI assistant is tutor use, answer-machine use, or a case for working without AI, with at least 10 of 12 correct on the first placement.",
+    "bloomLevel": "Evaluate",
+    "bloomVerb": "judge",
+    "gradeLevel": "Undergraduate (first year)",
+    "duration": "10 minutes"
+  },
+  "pedagogical": {
+    "instructionalStrategy": "Sort into bins, check once, then read the reasons",
+    "assessmentQuestions": [
+      "A student disclosed that an assistant produced their lab readings. Why does disclosure not move this case out of answer-machine use?",
+      "Using an assistant only to check a finished answer sounds harmless. In which situation from the chapter is it still the wrong choice?",
+      "Why does a first attempt at a new topic belong in Work without AI rather than Tutor use?"
+    ]
+  }
 }

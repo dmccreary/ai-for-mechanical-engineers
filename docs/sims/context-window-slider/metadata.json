@@ -1,6 +1,6 @@
 {
   "title": "Context Window Slider",
-  "description": "The learner will calculate the exchange number at which a conversation overflows a given context window, and state which early instruction is lost.",
+  "description": "Predict the exchange at which a chat overflows its context window, then watch the first message, with the units and board, slide out of view.",
   "creator": "AI for Mechanical Engineers",
   "author": "Dan McCreary",
   "date": "2026-12-09",
@@ -15,9 +15,25 @@
   "library": "p5.js",
   "bloomLevel": "Apply",
   "bloomVerb": "calculate",
-  "completion_status": "scaffold",
+  "completion_status": "built",
   "chapter_number": 2,
   "chapter_title": "How AI Assistants Work and Where They Fail",
   "chapter_dir": "02-how-ai-assistants-work",
-  "chapter_rel_dir": "chapters/02-how-ai-assistants-work"
+  "chapter_rel_dir": "chapters/02-how-ai-assistants-work",
+  "canvasHeight": 630,
+  "educational": {
+    "learningObjective": "The learner will calculate the exchange number at which a conversation overflows a given context window, and state which early instruction is lost.",
+    "bloomLevel": "Apply",
+    "bloomVerb": "calculate",
+    "gradeLevel": "Undergraduate (first year)",
+    "duration": "10 minutes"
+  },
+  "pedagogical": {
+    "instructionalStrategy": "Calculate, commit, then watch the result",
+    "assessmentQuestions": [
+      "In the 4,000-token scenario, 4,000 / 500 is exactly 8. Why is the overflow at exchange 9 and not 8?",
+      "After the overflow, the assistant answers in ft·lbf. What did it lose, and how would you have noticed?",
+      "Name two habits that protect a long chat from losing your first instructions."
+    ]
+  }
 }

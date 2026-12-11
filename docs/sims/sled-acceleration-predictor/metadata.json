@@ -1,9 +1,9 @@
 {
   "title": "Sled Acceleration Predictor",
-  "description": "The learner will calculate the normal force, the friction force, and the acceleration of a 0.50 kg sled pulled by a string, for six combinations of pull force, pull angle, and friction coefficient, with each value within 0.05 of the model value.",
+  "description": "Calculate the normal force, friction force, and acceleration of a 0.50 kg sled pulled by a string at an angle, then release it and compare your numbers with the labeled free-body diagram.",
   "creator": "AI for Mechanical Engineers",
   "author": "Dan McCreary",
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "subject": [
     "AI for Mechanical Engineers"
   ],
@@ -15,9 +15,26 @@
   "library": "p5.js",
   "bloomLevel": "Apply",
   "bloomVerb": "calculate",
-  "completion_status": "scaffold",
+  "completion_status": "built",
   "chapter_number": 9,
   "chapter_title": "Mechanics Models Checked with AI",
   "chapter_dir": "09-mechanics-models-ai",
-  "chapter_rel_dir": "chapters/09-mechanics-models-ai"
+  "chapter_rel_dir": "chapters/09-mechanics-models-ai",
+  "canvasHeight": 650,
+  "educational": {
+    "learningObjective": "The learner will calculate the normal force, the friction force, and the acceleration of a 0.50 kg sled pulled by a string, for six combinations of pull force, pull angle, and friction coefficient, with each value within 0.05 of the model value.",
+    "bloomLevel": "Apply",
+    "bloomVerb": "calculate",
+    "gradeLevel": "Undergraduate (first year)",
+    "duration": "15 minutes"
+  },
+  "pedagogical": {
+    "instructionalStrategy": "Commit three linked values (normal force, friction, acceleration) before the release, then compare with a labeled free-body diagram; free exploration with sliders after the challenges",
+    "assessmentQuestions": [
+      "Why is N less than the sled's weight in challenge 1 but equal to it in challenge 2?",
+      "In challenge 5, why is the friction force 1.30 N and not μN = 2.08 N?",
+      "A classmate uses N = mg in challenge 1 and gets 0.52 m/s². Which step of the setup went wrong?",
+      "With no friction the sled in challenge 1 would accelerate at 3.46 m/s². Why is that a useful check on 1.12 m/s²?"
+    ]
+  }
 }

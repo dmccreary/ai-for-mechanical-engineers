@@ -1,9 +1,9 @@
 {
   "title": "Measurement Result Builder",
-  "description": "The learner will calculate the mean, sample standard deviation, standard error of the mean, and combined uncertainty for each of 3 sets of readings, and write each result as value ± uncertainty with its unit, with at least 13 of 16 answers correct on the first attempt.",
+  "description": "Carry three sets of readings from the mean through the sample standard deviation, the standard error of the mean, and the combined uncertainty to a reported result written as value ± uncertainty with its unit.",
   "creator": "AI for Mechanical Engineers",
   "author": "Dan McCreary",
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "subject": [
     "AI for Mechanical Engineers"
   ],
@@ -15,9 +15,25 @@
   "library": "p5.js",
   "bloomLevel": "Apply",
   "bloomVerb": "calculate",
-  "completion_status": "scaffold",
+  "completion_status": "built",
   "chapter_number": 13,
   "chapter_title": "Measurement, Uncertainty, and Calibration",
   "chapter_dir": "13-measurement-uncertainty",
-  "chapter_rel_dir": "chapters/13-measurement-uncertainty"
+  "chapter_rel_dir": "chapters/13-measurement-uncertainty",
+  "canvasHeight": 565,
+  "educational": {
+    "learningObjective": "The learner will calculate the mean, sample standard deviation, standard error of the mean, and combined uncertainty for each of 3 sets of readings, and write each result as value ± uncertainty with its unit, with at least 13 of 16 answers correct on the first attempt.",
+    "bloomLevel": "Apply",
+    "bloomVerb": "calculate",
+    "gradeLevel": "Undergraduate (first year)",
+    "duration": "15 minutes"
+  },
+  "pedagogical": {
+    "instructionalStrategy": "Step through the chain from readings to a reported result, committing each number before the model value and its calculation appear",
+    "assessmentQuestions": [
+      "numpy.std gives 0.0200 mm for set 1 and statistics.stdev gives 0.0224 mm. Which one belongs in the SEM, and why?",
+      "With 100 caliper readings, which term of u_c shrinks and which does not? Is 41.28 ± 0.02 mm likely to change?",
+      "Why is 41.280 ± 0.02 mm not an acceptable way to report set 1?"
+    ]
+  }
 }

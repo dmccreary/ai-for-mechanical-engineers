@@ -1,6 +1,6 @@
 {
   "title": "Next-Token Sampler",
-  "description": "The learner will predict how changing the temperature changes the spread of sampled next tokens, by ordering the temperature settings from least to most varied output before seeing the results.",
+  "description": "Predict how temperature changes the variety of a model's next token, then draw 50 samples at low, medium, and high temperature to check.",
   "creator": "AI for Mechanical Engineers",
   "author": "Dan McCreary",
   "date": "2026-12-09",
@@ -15,9 +15,25 @@
   "library": "p5.js",
   "bloomLevel": "Understand",
   "bloomVerb": "predict",
-  "completion_status": "scaffold",
+  "completion_status": "built",
   "chapter_number": 2,
   "chapter_title": "How AI Assistants Work and Where They Fail",
   "chapter_dir": "02-how-ai-assistants-work",
-  "chapter_rel_dir": "chapters/02-how-ai-assistants-work"
+  "chapter_rel_dir": "chapters/02-how-ai-assistants-work",
+  "canvasHeight": 640,
+  "educational": {
+    "learningObjective": "The learner will predict how changing the temperature changes the spread of sampled next tokens, by ordering the temperature settings from least to most varied output before seeing the results.",
+    "bloomLevel": "Understand",
+    "bloomVerb": "predict",
+    "gradeLevel": "Undergraduate (first year)",
+    "duration": "10 minutes"
+  },
+  "pedagogical": {
+    "instructionalStrategy": "Predict, observe, then explain",
+    "assessmentQuestions": [
+      "At low temperature Prompt A gives \"newton\" almost every time. Does that make \"newton\" correct, or only likely?",
+      "Why can two runs of Prompt B give different answers when two runs of Prompt A almost never do?",
+      "If three runs of an assistant agree, what can you conclude, and what can you not?"
+    ]
+  }
 }

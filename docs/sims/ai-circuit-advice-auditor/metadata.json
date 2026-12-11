@@ -1,9 +1,9 @@
 {
   "title": "AI Circuit Advice Auditor",
-  "description": "The learner will judge ten statements from an assistant's wiring and circuit advice as accept or reject, and name the fault in each rejected statement, using Ohm's law, power, and the Pico voltage limits, in 8 of 10 statements.",
+  "description": "Judge ten statements of wiring and circuit advice, written in an assistant's style, as Accept or Reject, and name the fault in each rejected one using Ohm's law, power, and the Pico limits.",
   "creator": "AI for Mechanical Engineers",
   "author": "Dan McCreary",
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "subject": [
     "AI for Mechanical Engineers"
   ],
@@ -15,9 +15,25 @@
   "library": "p5.js",
   "bloomLevel": "Evaluate",
   "bloomVerb": "judge",
-  "completion_status": "scaffold",
+  "completion_status": "built",
   "chapter_number": 11,
   "chapter_title": "Electricity and Circuit Safety",
   "chapter_dir": "11-electricity-circuit-safety",
-  "chapter_rel_dir": "chapters/11-electricity-circuit-safety"
+  "chapter_rel_dir": "chapters/11-electricity-circuit-safety",
+  "canvasHeight": 590,
+  "educational": {
+    "learningObjective": "The learner will judge ten statements from an assistant's wiring and circuit advice as accept or reject, and name the fault in each rejected statement, using Ohm's law, power, and the Pico voltage limits, in 8 of 10 statements.",
+    "bloomLevel": "Evaluate",
+    "bloomVerb": "judge",
+    "gradeLevel": "Undergraduate (first year)",
+    "duration": "12 minutes"
+  },
+  "pedagogical": {
+    "instructionalStrategy": "Judge against stated rules, commit, then read feedback that names the misconception",
+    "assessmentQuestions": [
+      "Statement 6 computes 0.44 W correctly. Why is it still rejected, and what resistor rating or resistance would fix it?",
+      "Statement 7 says 2.27 mA. Which fault is that, and how does the volts-over-kilohms habit catch it?",
+      "Why is 'the plug fits' never evidence that two supplies match?"
+    ]
+  }
 }

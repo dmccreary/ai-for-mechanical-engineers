@@ -250,6 +250,10 @@ The name also tells you what to ask when you review code: does every quantity en
 
 #### Diagram: Python Line Tracer
 
+<iframe src="../../sims/python-line-tracer/main.html" width="100%" height="622px" scrolling="no"></iframe>
+
+[Run Python Line Tracer Fullscreen](../../sims/python-line-tracer/main.html){ .md-button .md-button--primary }
+
 <details markdown="1">
 <summary>Python Line Tracer</summary>
 Type: microsim
@@ -404,9 +408,13 @@ Output:
 
 Check each against a hand estimate. The average of 150 and 152 must lie between them, so the answer 226.0 cannot be right. The cause is precedence: division runs before addition, so the first line computes 150 + (152 / 2) = 150 + 76 = 226. Parentheses force the addition first, giving 302 / 2 = 151. A between-the-values test like this takes five seconds and catches a whole family of bracket mistakes. It is the magnitude check from Chapter 5, applied to code.
 
-The next specification lets you practice predicting both the value and the type of Python expressions.
+The next MicroSim lets you practice predicting both the value and the type of Python expressions.
 
 #### Diagram: Expression Type Predictor
+
+<iframe src="../../sims/expression-type-predictor/main.html" width="100%" height="492px" scrolling="no"></iframe>
+
+[Run Expression Type Predictor Fullscreen](../../sims/expression-type-predictor/main.html){ .md-button .md-button--primary }
 
 <details markdown="1">
 <summary>Expression Type Predictor</summary>
@@ -658,6 +666,10 @@ The first call gives about 1.6 GPa, as in Chapter 1. The second swaps the argume
 
 #### Diagram: Function Call Tracer
 
+<iframe src="../../sims/function-call-tracer/main.html" width="100%" height="627px" scrolling="no"></iframe>
+
+[Run Function Call Tracer Fullscreen](../../sims/function-call-tracer/main.html){ .md-button .md-button--primary }
+
 <details markdown="1">
 <summary>Function Call Tracer</summary>
 Type: microsim
@@ -856,9 +868,13 @@ with the answer I should expect for 0.020 kg at 0.150 m.
     ![Gage tip](../../img/mascot/tip.png){ class="mascot-admonition-img" }
     Ending the prompt with "show the answer I should expect" gives you a number to compare with your own prediction. If the assistant's expected value and the value the code actually prints disagree, you have found the bug before you used any result.
 
-The specification below turns this reading into practice on nine short programs.
+The MicroSim below turns this reading into practice on nine short programs.
 
 #### Diagram: AI Snippet Inspector
+
+<iframe src="../../sims/ai-snippet-inspector/main.html" width="100%" height="602px" scrolling="no"></iframe>
+
+[Run AI Snippet Inspector Fullscreen](../../sims/ai-snippet-inspector/main.html){ .md-button .md-button--primary }
 
 <details markdown="1">
 <summary>AI Snippet Inspector</summary>

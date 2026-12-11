@@ -197,6 +197,10 @@ Run this check on the filled template before you press send.
 
 #### Diagram: Privacy Check Sorter
 
+<iframe src="../../sims/privacy-check-sorter/main.html" width="100%" height="522px" scrolling="no"></iframe>
+
+[Run Privacy Check Sorter Fullscreen](../../sims/privacy-check-sorter/main.html){ .md-button .md-button--primary }
+
 <details markdown="1">
 <summary>Privacy Check Sorter</summary>
 Type: microsim
@@ -298,6 +302,10 @@ Most defects fall into a few kinds, and each kind has a usual fix.
 The simulation below replays this log. You classify the defect in each reply before the sim names it.
 
 #### Diagram: Prompt Revision Stepper
+
+<iframe src="../../sims/prompt-revision-stepper/main.html" width="100%" height="587px" scrolling="no"></iframe>
+
+[Run Prompt Revision Stepper Fullscreen](../../sims/prompt-revision-stepper/main.html){ .md-button .md-button--primary }
 
 <details markdown="1">
 <summary>Prompt Revision Stepper</summary>
@@ -433,6 +441,10 @@ When a reply is not yet right, the table matches the situation to the move that 
 | The reply is within tolerance of your estimate and uses only stated assumptions | Stop revising and verify by measurement | Iterative Refinement |
 
 #### Diagram: Next Move Chooser
+
+<iframe src="../../sims/next-move-chooser/main.html" width="100%" height="502px" scrolling="no"></iframe>
+
+[Run Next Move Chooser Fullscreen](../../sims/next-move-chooser/main.html){ .md-button .md-button--primary }
 
 <details markdown="1">
 <summary>Next Move Chooser</summary>

@@ -167,9 +167,13 @@ Power matters because a resistor must survive the heat it produces. Common small
 
 **Step 3: Compare with the rating.** A 1/4 W resistor is rated for 0.25 W, so this circuit runs the part at its limit. It will get hot enough to burn a finger, and it leaves no margin. The fix is a larger resistance, a higher-rated part, or a lower voltage. Always leave margin, such as running a part at half its rating.
 
-The robot arm book walks through the same relationships in its [Ohm's law](https://dmccreary.github.io/robot-arm/chapters/03-electricity-power-and-safety/#ohms-law) and [Electrical power](https://dmccreary.github.io/robot-arm/chapters/03-electricity-power-and-safety/#electrical-power) sections. Two MicroSims let you change the numbers and watch: the [Ohm's Law Calculator](https://dmccreary.github.io/learning-micropython/sims/ohms-law-calculator/) and the [Ohm's Law Explorer](https://dmccreary.github.io/robot-arm/sims/ohms-law-explorer/). The next specification checks that you can calculate without them.
+The robot arm book walks through the same relationships in its [Ohm's law](https://dmccreary.github.io/robot-arm/chapters/03-electricity-power-and-safety/#ohms-law) and [Electrical power](https://dmccreary.github.io/robot-arm/chapters/03-electricity-power-and-safety/#electrical-power) sections. Two MicroSims let you change the numbers and watch: the [Ohm's Law Calculator](https://dmccreary.github.io/learning-micropython/sims/ohms-law-calculator/) and the [Ohm's Law Explorer](https://dmccreary.github.io/robot-arm/sims/ohms-law-explorer/). The next MicroSim checks that you can calculate without them.
 
 #### Diagram: Node Voltage Predictor
+
+<iframe src="../../sims/node-voltage-predictor/main.html" width="100%" height="597px" scrolling="no"></iframe>
+
+[Run Node Voltage Predictor Fullscreen](../../sims/node-voltage-predictor/main.html){ .md-button .md-button--primary }
 
 <details markdown="1">
 <summary>Node Voltage Predictor</summary>
@@ -336,9 +340,13 @@ where:
 
 The pair from Chapter 10 is common, and a meter on your own build tells you what it really delivers. We prefer 2.2 kΩ and 3.3 kΩ, because its worst case stays under 3.3 V. A potentiometer is a divider whose R1 and R2 change as you turn the knob, and so is the sensor in the next section.
 
-The specification below lets you practice divider calculations and choose safe pairs with the worst-case check.
+The MicroSim below lets you practice divider calculations and choose safe pairs with the worst-case check.
 
 #### Diagram: Voltage Divider Pin Safety
+
+<iframe src="../../sims/voltage-divider-pin-safety/main.html" width="100%" height="612px" scrolling="no"></iframe>
+
+[Run Voltage Divider Pin Safety Fullscreen](../../sims/voltage-divider-pin-safety/main.html){ .md-button .md-button--primary }
 
 <details markdown="1">
 <summary>Voltage Divider Pin Safety</summary>
@@ -500,9 +508,13 @@ The companion book describes the board in [The Breadboard](https://dmccreary.git
 
 **Step 3: Predict a one-hole mistake.** If the LED anode were in row 9, hole g, it would sit across the gap from the resistor's leg. The loop is open, so the LED stays dark. No part is harmed, and a continuity test between the two legs stays silent.
 
-The next specification gives you seven variations to trace, including one that is a short circuit and one that is unsafe even though it lights.
+The next MicroSim gives you seven variations to trace, including one that is a short circuit and one that is unsafe even though it lights.
 
 #### Diagram: Breadboard Connection Tracer
+
+<iframe src="../../sims/breadboard-connection-tracer/main.html" width="100%" height="652px" scrolling="no"></iframe>
+
+[Run Breadboard Connection Tracer Fullscreen](../../sims/breadboard-connection-tracer/main.html){ .md-button .md-button--primary }
 
 <details markdown="1">
 <summary>Breadboard Connection Tracer</summary>
@@ -635,6 +647,10 @@ An **AI wiring advice check** is the electrical safety check applied to a wiring
 Run the checks. The ground join is correct. The LED path has no resistor, and the claim that 3.3 V cannot hurt an LED is false, because nothing limits the current; the fix is 330 Ω in series (3.9 mA). The sensor runs from 5 V, so its Echo wire is a 5 V signal on a pin that allows 3.3 V; the fix is 2.2 kΩ from Echo to GP3 and 3.3 kΩ from GP3 to GND (3.00 V). Send the two faults back, ask for a corrected plan with every value listed, and check that plan the same way.
 
 #### Diagram: AI Circuit Advice Auditor
+
+<iframe src="../../sims/ai-circuit-advice-auditor/main.html" width="100%" height="592px" scrolling="no"></iframe>
+
+[Run AI Circuit Advice Auditor Fullscreen](../../sims/ai-circuit-advice-auditor/main.html){ .md-button .md-button--primary }
 
 <details markdown="1">
 <summary>AI Circuit Advice Auditor</summary>

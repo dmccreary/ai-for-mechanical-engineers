@@ -3,143 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- microsim-scaffold-stub -->
-    <title>Check Selector Drill</title>
+    <meta name="schema" content="https://dmccreary.github.io/intelligent-textbooks/ns/microsim/v1">
+    <title>Check Selector Drill MicroSim</title>
+    <script src="https://cdn.jsdelivr.net/npm/p5@2.3.2/lib/p5.js"></script>
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: #f8f9fa;
-            color: #212529;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, Helvetica, sans-serif;
         }
-        #container {
-            width: 100%;
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 20px;
-            background: white;
-        }
-        h1 {
-            font-size: 22px;
-            margin-bottom: 10px;
-            color: #1a3a6c;
-        }
-        .placeholder {
-            border: 2px dashed #adb5bd;
-            border-radius: 8px;
-            padding: 40px 20px;
-            text-align: center;
-            color: #6c757d;
-            margin: 20px 0;
-            min-height: 400px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-        }
-        .placeholder .badge {
-            display: inline-block;
-            background: #ffc107;
-            color: #212529;
-            padding: 4px 12px;
-            border-radius: 12px;
-            font-size: 12px;
-            font-weight: 600;
-            margin-bottom: 12px;
-        }
-        .placeholder h2 {
-            font-size: 18px;
-            color: #495057;
-            margin-bottom: 8px;
-        }
-        .placeholder p {
-            font-size: 14px;
-            max-width: 480px;
-        }
-        .meta {
-            margin-top: 20px;
-            font-size: 13px;
-            color: #6c757d;
-            border-top: 1px solid #dee2e6;
-            padding-top: 12px;
-        }
-        .meta strong { color: #495057; }
+        button { cursor: pointer; }
+        button:disabled { cursor: default; }
     </style>
+    <script src="check-selector-drill.js"></script>
 </head>
 <body>
-    <div id="container">
-        <h1>Check Selector Drill</h1>
-        <div class="placeholder">
-            <span class="badge">SCAFFOLD</span>
-            <h2>MicroSim Not Yet Implemented</h2>
-            <p>This MicroSim has been scaffolded from its specification but the
-            interactive content has not been built yet. See the chapter source
-            and the <code>index.md</code> in this directory for the full spec.</p>
-        </div>
-        <div class="meta">
-            <p><strong>Sim ID:</strong> check-selector-drill</p>
-            <p><strong>Library:</strong> p5.js</p>
-            <p><strong>Bloom Level:</strong> Evaluate</p>
-            <p><strong>Learning Objective:</strong> The learner will recommend the single check most likely to expose the error in each of ten assistant claims, choosing from ten named checks, with at least 8 of 10 correct on the first attempt.</p>
-        </div>
-    </div>
-
-    <!--
-    SPECIFICATION (from chapter index.md):
-
-    Type: microsim
-    **sim-id:** check-selector-drill<br/>
-    **Library:** p5.js<br/>
-    **Status:** Specified<br/>
-    **Bloom Level:** Evaluate<br/>
-    **Bloom Verb:** recommend<br/>
-    **Learning Objective:** The learner will recommend the single check most likely to expose the error in each of ten assistant claims, choosing from ten named checks, with at least 8 of 10 correct on the first attempt.
-    
-    **Prerequisites:** AI output as a claim, and the ten checks: unit check, magnitude check, sign and direction check, limiting case check, special value check, conservation law check, self-consistency check, independent method check, assumption list, and source lookup (all defined in the sections above).
-    
-    **Evidence of Mastery:** For each claim the learner commits to one check before the key is revealed. A choice is correct when it matches the Correct check column, or the Also accepted column where one is given. Mastery is 8 of 10 correct. Reading the reasons is not evidence.
-    
-    **Misconceptions:** (1) Every error is found by the same check. (2) Asking the assistant again is a check. (3) A claim with the right unit and a believable size is correct.
-    
-    **Instructional Rationale:** Evaluate-level judgment needs the learner to pick the check that fits the failure, with every claim written in the same confident voice, so that tone gives no clue and the reason must come from the claim.
-    
-    **Content:**
-    
-    The ten checks the learner chooses from, shown in a fixed order: Unit check, Magnitude check, Sign and direction check, Limiting case check, Special value check, Conservation law check, Self-consistency check, Independent method check, Assumption list, Source lookup.
-    
-    Each claim is shown in an assistant's plain, confident style. The key, in fixed order:
-    
-    | # | Claim shown | Correct check | Also accepted | Why (shown as feedback) |
-    |---|---|---|---|---|
-    | 1 | "Output power is torque times speed: 0.050 N·m × 60 rpm = 3.0 W." | Unit check | | rpm is not rad/s. Converting gives 0.314 W, so the claim is about 9.5 times too large. |
-    | 2 | "A solid printed link, 150 mm by 20 mm by 5 mm, has a mass of 187 g." | Magnitude check | | The volume is 15 cm³, so 187 g implies 12.5 g/cm³, denser than lead. |
-    | 3 | "Tilting the arm to 30° above horizontal raises the shoulder torque from 0.092 N·m to 0.106 N·m." | Sign and direction check | | Raising the arm shortens the lever arm, so the torque falls, to 0.0797 N·m. |
-    | 4 | "For the echo divider, V_out = V_in × R1 / (R1 + R2)." | Limiting case check | Special value check | With R2 = 0 it gives 5 V where 0 V is required. The resistors are swapped. |
-    | 5 | "The shoulder torque is 0.092 sin θ N·m, with θ above horizontal." | Special value check | Limiting case check | At θ = 0° it gives 0, where the horizontal torque is 0.092 N·m. |
-    | 6 | "At that load the servo draws about 0.04 A from its 5.0 V supply while delivering 0.314 W to the arm." | Conservation law check | | The input is 0.2 W and the output 0.314 W, an efficiency of 157%. |
-    | 7 | "The total torque is 0.1104 N·m, which is under the 0.09 N·m limit, so the requirement is met." | Self-consistency check | | The verdict contradicts the numbers in the same sentence. |
-    | 8 | "The hand of the arm (links 100 mm and 80 mm, shoulder 30°, elbow 45° from the first link) is 178.5 mm from the shoulder." | Independent method check | | The law of cosines gives 166.5 mm, and the 12 mm gap exposes an angle-convention error. |
-    | 9 | "An echo time of 5.83 ms means the object is 1.000 m away." (The sensor is in a 5 °C garage.) | Assumption list | | The result used 343 m/s, the speed of sound at 20 °C. At 5 °C the distance is 0.975 m. |
-    | 10 | "The SV-9 servo can run from a 9 V battery." | Source lookup | | The data sheet gives an absolute maximum of 7.2 V. |
-    
-    Each check is the correct answer to exactly one claim. Claims 4 and 5 accept both limiting case check and special value check, and the feedback explains the difference.
-    
-    **Provenance:** All ten claims are constructed errors of the kinds described in the chapter's sections, with values taken from those sections. They are not quotations from any assistant. The SV-9 is an illustrative part.
-    
-    **Rules:** Ten claims, fixed order, one attempt each. A choice is correct when it equals the Correct check, or the Also accepted check where given. The key is revealed only after the choice is committed. If a learner picks an accepted alternative, the feedback names the preferred one and explains why.
-    
-    **Learner Activity:**
-    
-    1. The learner reads a claim and the ten check names.
-    2. The learner commits to one check.
-    3. The sim shows the key and the "Why" text, and marks the choice correct or incorrect.
-    4. The learner moves to the next claim. After claim 10, a summary lists the results.
-    
-    **Feedback:** Correct: "Correct: <check>. <Why>". Accepted alternative: "Accepted. <preferred check> is the more direct test here. <Why>". Incorrect: "Not quite. The check that exposes this is <check>. <Why>". The summary shows "x of 10" and says "Mastery reached" at 8 or more. "Ask the assistant again" is not on the list, and the sim says why in the introduction: "Asking again can repeat the same error."
-    
-    **Starting State:** Claim 1 and the ten check names, with the question "Which check would catch this?"
-    
-    **Chapter Anchors:** The ten checks and their names in this chapter; the pod and link values (0.092 N·m horizontal, 0.0797 N·m at 30°); the arm reach of 166.5 mm and the wrong 178.5 mm; the 5.83 ms echo and 0.975 m at 5 °C; the 9 V battery against the 7.2 V maximum.
-    -->
+    <main></main>
 </body>
 </html>

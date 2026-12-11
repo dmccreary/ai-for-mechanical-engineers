@@ -1,9 +1,9 @@
 {
   "title": "Error Kind Sorter",
-  "description": "The learner will classify each of 9 short Python programs as a syntax error, a runtime error, or a logic error, given the program and what it printed, with at least 7 of 9 correct on the first attempt.",
+  "description": "Classify each of nine short Python programs as a syntax error, a runtime error, or a logic error, from the program, what Python printed, and what the programmer expected.",
   "creator": "AI for Mechanical Engineers",
   "author": "Dan McCreary",
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "subject": [
     "AI for Mechanical Engineers"
   ],
@@ -15,9 +15,25 @@
   "library": "p5.js",
   "bloomLevel": "Understand",
   "bloomVerb": "classify",
-  "completion_status": "scaffold",
+  "completion_status": "built",
   "chapter_number": 8,
   "chapter_title": "Errors, AI-Generated Code, and Debugging",
   "chapter_dir": "08-errors-ai-code-debugging",
-  "chapter_rel_dir": "chapters/08-errors-ai-code-debugging"
+  "chapter_rel_dir": "chapters/08-errors-ai-code-debugging",
+  "canvasHeight": 500,
+  "educational": {
+    "learningObjective": "The learner will classify each of 9 short Python programs as a syntax error, a runtime error, or a logic error, given the program and what it printed, with at least 7 of 9 correct on the first attempt.",
+    "bloomLevel": "Understand",
+    "bloomVerb": "classify",
+    "gradeLevel": "Undergraduate (first year)",
+    "duration": "10 minutes"
+  },
+  "pedagogical": {
+    "instructionalStrategy": "Commit one of three error kinds for each program, given its code, its real Python 3.11 output, and the expected result, before the reason is shown; three logic errors that print plausible numbers are mixed among six messages",
+    "assessmentQuestions": [
+      "Item 2 stops on line 2 with a message. Why is it a runtime error and not a syntax error?",
+      "Items 3, 6, and 9 print no message. What did you compare to decide that each one is still an error?",
+      "Python checks the grammar of item 6 and runs it without complaint. Why can it never notice that millimeters were divided by seconds?"
+    ]
+  }
 }

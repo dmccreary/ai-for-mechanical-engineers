@@ -3,139 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- microsim-scaffold-stub -->
-    <title>Problem Frame Readiness Judge</title>
+    <meta name="schema" content="https://dmccreary.github.io/intelligent-textbooks/ns/microsim/v1">
+    <title>Problem Frame Readiness Judge MicroSim</title>
+    <script src="https://cdn.jsdelivr.net/npm/p5@2.3.2/lib/p5.js"></script>
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: #f8f9fa;
-            color: #212529;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, Helvetica, sans-serif;
         }
-        #container {
-            width: 100%;
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 20px;
-            background: white;
-        }
-        h1 {
-            font-size: 22px;
-            margin-bottom: 10px;
-            color: #1a3a6c;
-        }
-        .placeholder {
-            border: 2px dashed #adb5bd;
-            border-radius: 8px;
-            padding: 40px 20px;
-            text-align: center;
-            color: #6c757d;
-            margin: 20px 0;
-            min-height: 400px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-        }
-        .placeholder .badge {
-            display: inline-block;
-            background: #ffc107;
-            color: #212529;
-            padding: 4px 12px;
-            border-radius: 12px;
-            font-size: 12px;
-            font-weight: 600;
-            margin-bottom: 12px;
-        }
-        .placeholder h2 {
-            font-size: 18px;
-            color: #495057;
-            margin-bottom: 8px;
-        }
-        .placeholder p {
-            font-size: 14px;
-            max-width: 480px;
-        }
-        .meta {
-            margin-top: 20px;
-            font-size: 13px;
-            color: #6c757d;
-            border-top: 1px solid #dee2e6;
-            padding-top: 12px;
-        }
-        .meta strong { color: #495057; }
+        button { cursor: pointer; }
+        button:disabled { cursor: default; }
     </style>
+    <script src="problem-frame-readiness-judge.js"></script>
 </head>
 <body>
-    <div id="container">
-        <h1>Problem Frame Readiness Judge</h1>
-        <div class="placeholder">
-            <span class="badge">SCAFFOLD</span>
-            <h2>MicroSim Not Yet Implemented</h2>
-            <p>This MicroSim has been scaffolded from its specification but the
-            interactive content has not been built yet. See the chapter source
-            and the <code>index.md</code> in this directory for the full spec.</p>
-        </div>
-        <div class="meta">
-            <p><strong>Sim ID:</strong> problem-frame-readiness-judge</p>
-            <p><strong>Library:</strong> p5.js</p>
-            <p><strong>Bloom Level:</strong> Evaluate</p>
-            <p><strong>Learning Objective:</strong> The learner will judge whether each of 8 problem cards is ready to decide, and name the faulty field of each card that is not, with at least 7 of the 8 judgments correct.</p>
-        </div>
-    </div>
-
-    <!--
-    SPECIFICATION (from chapter index.md):
-
-    Type: microsim
-    **sim-id:** problem-frame-readiness-judge<br/>
-    **Library:** p5.js<br/>
-    **Status:** Specified<br/>
-    **Bloom Level:** Evaluate<br/>
-    **Bloom Verb:** judge<br/>
-    **Learning Objective:** The learner will judge whether each of 8 problem cards is ready to decide, and name the faulty field of each card that is not, with at least 7 of the 8 judgments correct.
-    
-    **Prerequisites:** given, unknown, engineering assumption, requirement, ready to decide, problem card (all defined in the sections "Structured Problem Solving" through "Checking the Frame" above).
-    
-    **Evidence of Mastery:** For each of the 8 cards the learner commits one of five judgments: "Ready to decide", "Problem is in the givens", "Problem is in the unknown", "Problem is in the assumptions", or "Problem is in the requirement". A judgment is correct when it matches the Answer column in Content. Mastery is 7 of 8 correct on the first commit. Reading the reason after a judgment is feedback and not evidence.
-    
-    **Misconceptions:** (1) A card with numbers is ready, whatever its units. (2) "Is it strong enough?" is a valid unknown. (3) A requirement with the word "strong" in it is testable. (4) Any assumption is acceptable as long as it is stated.
-    
-    **Instructional Rationale:** Evaluate-level judgment needs a criterion applied to a case the learner has not seen. Eight cards that each differ in one field force the learner to apply the four-part "ready to decide" test and to say which field fails, instead of reciting the definitions.
-    
-    **Content:**
-    
-    Every card has four fields: Givens, Unknown, Assumptions, Requirement. The task on every card is the sensor-pod arm: "Decide whether the shoulder servo can hold the sensor pod with the arm stretched out." All values are labeled "illustrative". Cards are shown in this fixed order.
-    
-    | # | Givens | Unknown | Assumptions | Requirement | Answer | Why (shown as feedback) |
-    |---|---|---|---|---|---|---|
-    | 1 | Pod mass 50 g; link length 150 mm; stall torque 0.18 N·m | Shoulder torque with the arm horizontal | Link has no mass; arm held still | Shoulder torque at most 0.09 N·m | Ready to decide | Every field is a quantity or a testable statement, with units and a number. |
-    | 2 | A small pod on a short link; a fairly strong servo | Shoulder torque with the arm horizontal | Link has no mass; arm held still | Shoulder torque at most 0.09 N·m | Problem is in the givens | The givens have no numbers or units, so the relationship \( \tau = m\,g\,d \) cannot be evaluated. |
-    | 3 | Pod mass 50 g; link length 150 mm; stall torque 0.18 N·m | Whether the arm works well | Link has no mass; arm held still | Shoulder torque at most 0.09 N·m | Problem is in the unknown | "Works well" is a judgment and not a quantity. The unknown is the torque. |
-    | 4 | Pod mass 50 g; link length 150 mm; stall torque 0.18 N·m | Shoulder torque with the arm horizontal | (none stated) | Shoulder torque at most 0.09 N·m | Problem is in the assumptions | With no assumptions written down, the calculation still uses some, and nobody can check them. |
-    | 5 | Pod mass 50 g; link length 150 mm; stall torque 0.18 N·m | Shoulder torque with the arm horizontal | Link has no mass; arm held still | The arm should be strong enough | Problem is in the requirement | "Strong enough" has no number, unit, or test, so no result can pass or fail it. |
-    | 6 | Pod mass 80 g; link length 100 mm; stall torque 0.18 N·m | Shoulder torque with the arm horizontal | Link has no mass; arm held still | Shoulder torque at most 0.09 N·m | Ready to decide | All fields are complete. The torque would be 0.080 × 9.81 × 0.100 = 0.078 N·m. |
-    | 7 | Pod mass 50; link length 150; stall torque 0.18 | Shoulder torque with the arm horizontal | Link has no mass; arm held still | Shoulder torque at most 0.09 N·m | Problem is in the givens | The numbers have no units, so grams could be read as kilograms and the answer would be off by a factor of 1000. |
-    | 8 | Pod mass 50 g; link length 150 mm; stall torque 0.18 N·m | The largest shoulder torque the pod can cause | The arm is held pointing straight up | Shoulder torque at most 0.09 N·m | Problem is in the assumptions | Pointing straight up makes the pod's torque zero, which hides the largest torque the unknown asks for. |
-    
-    The answer key has 2 "Ready to decide", 2 "Problem is in the givens", 1 "Problem is in the unknown", 2 "Problem is in the assumptions", and 1 "Problem is in the requirement".
-    
-    **Provenance:** The cards are written for this sim from the chapter's problem card. The values (50 g, 80 g, 150 mm, 100 mm, 0.18 N·m, 0.09 N·m) are the chapter's illustrative values, and the sim labels them "illustrative".
-    
-    **Rules:** Each card has exactly one answer, as in the Answer column. A judgment is correct when it equals that column. The score counts correct first commits only. There is no partial credit.
-    
-    **Learner Activity:**
-    
-    1. The learner reads a card and its four fields, and chooses one of the five judgments.
-    2. The sim reveals whether the judgment is correct and shows the Why sentence for that card.
-    3. The learner moves to the next card. This repeats until all 8 are judged.
-    4. A summary shows the count correct out of 8 and lists each missed card with its correct answer and Why sentence.
-    
-    **Feedback:** Eight cards, fixed order, one attempt each. Correct: "Correct: <answer>. <Why>". Incorrect: "Not quite: <answer>. <Why>". A running count "Correct: n of 8" is shown. The summary says "Mastery reached" when the count is 7 or more, and otherwise shows the four-part "ready to decide" test again with "Review the test and try again". Trying again restarts with all 8 cards.
-    
-    **Starting State:** Card 1 with its four fields and the five judgments, and the question "Is this card ready to decide? If not, which field is the problem?"
-    
-    **Chapter Anchors:** The "ready to decide" test has four parts (a named unknown quantity, givens with numbers and units, written and consistent assumptions, testable requirements). The card values are 50 g, 150 mm, 0.18 N·m, and 0.09 N·m, with the 80 g and 100 mm variant giving 0.078 N·m.
-    -->
+    <main></main>
 </body>
 </html>

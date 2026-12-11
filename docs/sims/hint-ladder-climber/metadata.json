@@ -1,9 +1,9 @@
 {
   "title": "Hint Ladder Climber",
-  "description": "The learner will use a five-rung hint ladder, one rung at a time, to reach a correct torque within 0.0005 N·m on two problems, after first committing an unaided attempt.",
+  "description": "Use a five-rung hint ladder, one rung at a time, after an unaided first attempt, to find the torque of a uniform link's weight on two problems.",
   "creator": "AI for Mechanical Engineers",
   "author": "Dan McCreary",
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "subject": [
     "AI for Mechanical Engineers"
   ],
@@ -15,9 +15,25 @@
   "library": "p5.js",
   "bloomLevel": "Apply",
   "bloomVerb": "use",
-  "completion_status": "scaffold",
+  "completion_status": "built",
   "chapter_number": 6,
   "chapter_title": "Learning with AI and Academic Integrity",
   "chapter_dir": "06-learning-with-ai-integrity",
-  "chapter_rel_dir": "chapters/06-learning-with-ai-integrity"
+  "chapter_rel_dir": "chapters/06-learning-with-ai-integrity",
+  "canvasHeight": 645,
+  "educational": {
+    "learningObjective": "The learner will use a five-rung hint ladder, one rung at a time, to reach a correct torque within 0.0005 N·m on two problems, after first committing an unaided attempt.",
+    "bloomLevel": "Apply",
+    "bloomVerb": "use",
+    "gradeLevel": "Undergraduate (first year)",
+    "duration": "10 minutes"
+  },
+  "pedagogical": {
+    "instructionalStrategy": "Attempt first, then climb a hint ladder one rung at a time",
+    "assessmentQuestions": [
+      "A classmate answers 0.0785 N·m for Problem A. Which rung is the least help that would fix this mistake, and why?",
+      "Why does rung 4 count as more help than rung 2, even though rung 4 is shorter?",
+      "A student always needs rung 5 on torque problems. What does the chapter suggest they do instead of climbing the ladder again?"
+    ]
+  }
 }
